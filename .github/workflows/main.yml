@@ -1,0 +1,37 @@
+name: 定时搜索测活更新 tv.m3u
+
+on:
+  schedule:
+    # 每 6 小时一轮（UTC；GitHub 定时可能延迟数分钟至数十分钟）
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tv
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 搜索公开源 / 测活 / 六类分类 / 每台最优5线
+        run: python scripts/update_tv.py
+      - name: 有变化才提交 tv.m3u / tv.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tv.m3u tv.txt tv-report.json
+          if git diff --cached --quiet; then
+            echo "无变化，不提交"
+            exit 0
+          fi
+          git commit -m "chore: 定时测活更新 tv.m3u/tv.txt ($(date -u +%F))"
+          git push
