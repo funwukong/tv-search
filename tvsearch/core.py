@@ -823,8 +823,8 @@ def check_lines(lines: list[dict], concurrency: int = 32, per_host: int = 4,
 _DOMESTIC_HOST_KW = ("cctv", "cntv", "myqcloud", "aliyuncs", "alicdn", "bdstatic",
                      "miguvideo", "cmvideo", "bestv", "kankanews", "jstv",
                      "1905.com", "chinamobile", "chinaunicom", "chinatelecom")
-_DOMESTIC_SRC_KW = ("fanmingming", "nthack", "vbskycn", "suxuang",
-                    "playlist_china", "countries/cn")
+_DOMESTIC_SRC_KW = ("fanmingming", "vbskycn", "huashijie", "kimentanm",
+                    "china iptv", "hujingguang", "iptv-web", "wangjiayun")
 
 
 def is_domestic_line(line: dict) -> bool:
@@ -833,15 +833,16 @@ def is_domestic_line(line: dict) -> bool:
     host = (urllib.parse.urlsplit(line.get("url", "")).hostname or "").lower()
     if host.endswith(".cn") or any(k in host for k in _DOMESTIC_HOST_KW):
         return True
-    src = (line.get("source_name") or "").lower()
-    return any(k in src for k in _DOMESTIC_SRC_KW)
+    src = ((line.get("source_name") or "") + " " + (line.get("source_url") or "")).lower()
+    return any(k.replace(" ", "") in src.replace(" ", "") for k in _DOMESTIC_SRC_KW)
 
 
 def _res_rank(line: dict) -> tuple:
     """最高分辨率为主：分辨率降序 → 国内源优先 → 余量不足垫底 → 延迟。"""
     margin = line.get("margin")
-    return (-(line.get("height") or 0), -(line.get("width") or 0),
-            0 if is_domestic_line(line) else 1,
+    return (0 if is_domestic_line(line) else 1,
+            1 if "://[" in (line.get("url") or "") else 0,
+            -(line.get("height") or 0), -(line.get("width") or 0),
             1 if (margin is not None and margin < 1.0) else 0,
             line.get("latency_ms") if line.get("latency_ms") is not None else 1e9)
 
@@ -858,8 +859,11 @@ def _fallback_line(ch: dict) -> list[dict]:
     国外台保底须有据（测通过/不可测/国内源/已知分辨率），无据不凑数。"""
     for status in ("ok", "untestable", "suspect", "unknown"):
         cand = [l for l in ch["lines"] if l["status"] == status]
-        if status in ("suspect", "unknown") and ch.get("group") not in _FALLBACK_GROUPS:
-            cand = [l for l in cand if is_domestic_line(l) or l.get("height")]
+        if status in ("suspect", "unknown"):
+            # 海外聚合源保底线国内大面积失效（2026-12-24 真机实证）：
+            # 未测通的线只保留国内向源的，国外源未测通一律不凑数。
+            if ch.get("group") not in ("日本成人台", "台湾松视台"):
+                cand = [l for l in cand if is_domestic_line(l)]
         if cand:
             return [sorted(cand, key=_res_rank)[0]]
     return []
@@ -877,13 +881,16 @@ def output_lines(ch: dict, limit: int = 5) -> list[dict]:
                  and (l.get("width") or 0) >= spec[0]
                  and (l.get("height") or 0) >= spec[1]]
         if ok_hd:
-            return sorted(ok_hd, key=_res_rank)[:limit]
+            dom = [l for l in ok_hd if is_domestic_line(l)]
+            return sorted(dom or ok_hd, key=_res_rank)[:limit]
         return _fallback_line(ch)
     ok = sorted((l for l in ch["lines"] if l["status"] == "ok"), key=_res_rank)
     unt = sorted((l for l in ch["lines"] if l["status"] == "untestable"), key=_res_rank)
     sus = sorted((l for l in ch["lines"] if l["status"] == "suspect" and l.get("last_ok")),
                  key=_res_rank)
-    out = (ok + unt + sus)[:limit]
+    pool = ok + unt + sus
+    dom = [l for l in pool if is_domestic_line(l)]
+    out = (dom or pool)[:limit]
     return out if out else _fallback_line(ch)
 
 

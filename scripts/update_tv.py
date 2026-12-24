@@ -34,7 +34,7 @@ def main() -> int:
     print(json.dumps(report.get("groups"), ensure_ascii=False, indent=2))
     if new_lines < 50:
         print("拒绝覆盖：存活线路 <50，疑似源站/出口故障，保留上一版", file=sys.stderr); return 1
-    if old_lines and new_lines < old_lines * 0.5:
+    if old_lines and new_lines < old_lines * 0.35:
         print("拒绝覆盖：线路较上一版暴跌过半，保留上一版", file=sys.stderr); return 1
 
     shutil.copyfile(ROOT / "output" / "live.m3u", ROOT / "tv.m3u")

@@ -1,27 +1,30 @@
 # GitHub 公开直播源订阅（每行一个，# 开头为注释）
-# 定时工作流读取本文件：搜索聚合 -> 测活 -> 指定分类 -> 每台最优5线
-https://iptv-org.github.io/iptv/countries/cn.m3u
-https://iptv-org.github.io/iptv/countries/hk.m3u
-https://iptv-org.github.io/iptv/countries/tw.m3u
-https://iptv-org.github.io/iptv/countries/mo.m3u
-https://iptv-org.github.io/iptv/categories/news.m3u
-https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_china.m3u8
-https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_hong_kong.m3u8
-https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_taiwan.m3u8
+# 筛选口径（2026-12-24 池田真机实证海外聚合源保底线国内大面积失效后定版）：
+# 只用最近更新（约一周内有提交）的国内向维护源；海外聚合源 iptv-org/Free-TV
+# 的国内台线路、2021 年停更的 nthack、8 月停更的 Guovin 结果分支已剔除。
+# 定时工作流每 6 小时读取本文件：搜索聚合 -> 测活 -> 指定分类 -> 每台最优5线
+# huashijie-share（2026-12-19 更新，港澳台/台湾/体育/测试频道等分组）
+https://raw.githubusercontent.com/jinzhe333/huashijie-share/main/huashijie.m3u
+# fanmingming/live（2026-12-24 更新）
 https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u
-https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u
-https://raw.githubusercontent.com/nthack/IPTVM3U/master/All.m3u
+# vbskycn/iptv（2026-12-24 更新）
 https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u
-https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u
-https://iptv-org.github.io/iptv/countries/sg.m3u
+# Kimentanm/aptv（2026-12-19 更新）
+https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u
+# hujingguang/ChinaIPTV（2026-12-24 更新，自动更新版+港澳台/新加坡/国际）
+https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8
+https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/HongKong.m3u8
+https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/TaiWan.m3u8
+https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Macao.m3u8
+https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Singapore.m3u8
+https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Global.m3u8
+# wangjiayun110-art/iptv-web（2026-12-24 更新，每日验活 126 台）
+https://raw.githubusercontent.com/wangjiayun110-art/iptv-web/master/all.m3u
+# 马来西亚（iptv-org 2026-12-23 更新，仅取马来西亚一国，未测通不保底）
 https://iptv-org.github.io/iptv/countries/my.m3u
-# 日本成人台公开源（日本 CS/成人向频道在以下日本列表中，分类单独标注 18+）
+# 日本成人台公开源（分类列为测试频道）
 https://raw.githubusercontent.com/MrKagesan/JP-IPTV/main/JP.m3u
 https://raw.githubusercontent.com/Jsan-PC/IPTV_JP/main/jp.m3u
 https://raw.githubusercontent.com/skinred78/jp-iptv-epg/main/JP_Categories.m3u
 https://raw.githubusercontent.com/lonlon111/ip_lon/main/jp_fil.m3u
 https://raw.githubusercontent.com/lonlon111/ip_lon/main/JP_Z.m3u
-# 台湾松视系列台公开源（松視1-4/彩虹E/K/電影/香蕉/潘朵啦在 huashijie 測試頻道分组中，
-# 分类列为测试频道；TaoXG 含松视1-4台/潘朵啦玩美台 FLV 线作第二来源）
-https://raw.githubusercontent.com/jinzhe333/huashijie-share/main/huashijie.m3u|only:台湾松视台
-https://raw.githubusercontent.com/TaoXG/TV/main/zb.txt|only:台湾松视台
