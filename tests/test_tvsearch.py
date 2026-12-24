@@ -29,6 +29,17 @@ class ClassifyTest(unittest.TestCase):
             ("Channel 5 (Ukraine)", "", "其他"), ("Radio Uno Tacna", "", "其他"),
             ("Xinjiang TV 1", "", "其他"),
             ("东方卫视", "央视卫视", "卫视"), ("湖南卫视", "央视", "卫视"),
+            # 日本成人台单独分组（18+）；裸 NSFW/国外成人不进本组
+            ("V Paradise", "CS放送", "日本成人台"), ("Pigoo (NSFW)", "CS", "日本成人台"),
+            ("おとなの歓楽街 by MEN’S NECO", "RAKUTEN", "日本成人台"),
+            ("セクシーエンタメチャンネル", "", "日本成人台"),
+            ("刺激ストロング", "", "日本成人台"),
+            ("アイドル・グラビア", "", "日本成人台"),
+            ("日本成人频道", "", "日本成人台"),
+            ("Japanese Adult TV", "", "日本成人台"),
+            ("TV Asahi (NSFW)", "Tokyo", "其他"),
+            ("刺激ストロングSPORTS", "", "其他"),
+            ("Playboy", "ADULTO", "测试频道"), ("成人频道", "", "测试频道"),
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
@@ -102,6 +113,32 @@ class Top5Test(unittest.TestCase):
         txt = core.render_txt(channels)
         self.assertIn("港澳台,#genre#", txt)
         self.assertEqual(txt.count("http://"), 5)
+
+class JapaneseAdultTest(unittest.TestCase):
+    def test_min_720_and_fallback(self):
+        c = ch("V Paradise", "日本成人台", 3)
+        for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720), (854, 480)]):
+            line.update(width=w, height=h)
+        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
+        # 无达标/海外测不通：保底 1 条最高分辨率
+        c = ch("Pigoo", "日本成人台", 2)
+        for line, h in zip(c["lines"], [480, 576]):
+            line.update(status="suspect", width=1024, height=h)
+        got = core.output_lines(c)
+        self.assertEqual(len(got), 1); self.assertEqual(got[0]["height"], 576)
+
+    def test_render_separate_group_and_merge_nsfw(self):
+        text = ("#EXTM3U\n#EXTINF:-1 group-title=\"CS\",Pigoo (NSFW)\n"
+                "http://a.example.com/p.m3u8\n#EXTINF:-1,Pigoo\n"
+                "http://b.example.com/p.m3u8\n")
+        sources = [{"id": "s1", "name": "a", "enabled": True}]
+        channels = core.merge_channels(sources, {"s1": core.parse_subscription(text)}, {})
+        self.assertEqual(len(channels), 1)
+        self.assertEqual(channels[0]["group"], "日本成人台")
+        self.assertEqual(len(channels[0]["lines"]), 2)
+        channels[0]["lines"][0].update(status="ok", width=1280, height=720)
+        self.assertIn('group-title="日本成人台"', core.render_m3u(channels))
+        self.assertIn("日本成人台,#genre#", core.render_txt(channels))
 
 class SearchMergeTest(unittest.TestCase):
     def test_search_and_merge(self):

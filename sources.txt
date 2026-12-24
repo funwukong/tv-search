@@ -15,3 +15,9 @@ https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u
 https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u
 https://iptv-org.github.io/iptv/countries/sg.m3u
 https://iptv-org.github.io/iptv/countries/my.m3u
+# 日本成人台公开源（日本 CS/成人向频道在以下日本列表中，分类单独标注 18+）
+https://raw.githubusercontent.com/MrKagesan/JP-IPTV/main/JP.m3u
+https://raw.githubusercontent.com/Jsan-PC/IPTV_JP/main/jp.m3u
+https://raw.githubusercontent.com/skinred78/jp-iptv-epg/main/JP_Categories.m3u
+https://raw.githubusercontent.com/lonlon111/ip_lon/main/jp_fil.m3u
+https://raw.githubusercontent.com/lonlon111/ip_lon/main/JP_Z.m3u

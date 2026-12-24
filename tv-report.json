@@ -3,7 +3,7 @@
     "港澳台": {
       "channels": 167,
       "with_lines": 167,
-      "lines": 181
+      "lines": 180
     },
     "中央": {
       "channels": 109,
@@ -13,17 +13,17 @@
     "卫视": {
       "channels": 48,
       "with_lines": 48,
-      "lines": 49
+      "lines": 51
     },
     "4K频道": {
-      "channels": 19,
+      "channels": 24,
       "with_lines": 19,
       "lines": 20
     },
     "国外新闻": {
-      "channels": 113,
-      "with_lines": 95,
-      "lines": 96
+      "channels": 132,
+      "with_lines": 97,
+      "lines": 99
     },
     "广东地方频道": {
       "channels": 28,
@@ -54,10 +54,15 @@
       "channels": 7,
       "with_lines": 6,
       "lines": 6
+    },
+    "日本成人台": {
+      "channels": 6,
+      "with_lines": 6,
+      "lines": 6
     }
   },
-  "total_channels": 575,
-  "total_lines": 574,
+  "total_channels": 605,
+  "total_lines": 584,
   "sources": [
     "https://iptv-org.github.io/iptv/countries/cn.m3u",
     "https://iptv-org.github.io/iptv/countries/hk.m3u",
@@ -73,7 +78,12 @@
     "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
     "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
     "https://iptv-org.github.io/iptv/countries/sg.m3u",
-    "https://iptv-org.github.io/iptv/countries/my.m3u"
+    "https://iptv-org.github.io/iptv/countries/my.m3u",
+    "https://raw.githubusercontent.com/MrKagesan/JP-IPTV/main/JP.m3u",
+    "https://raw.githubusercontent.com/Jsan-PC/IPTV_JP/main/jp.m3u",
+    "https://raw.githubusercontent.com/skinred78/jp-iptv-epg/main/JP_Categories.m3u",
+    "https://raw.githubusercontent.com/lonlon111/ip_lon/main/jp_fil.m3u",
+    "https://raw.githubusercontent.com/lonlon111/ip_lon/main/JP_Z.m3u"
   ],
   "top": 5,
   "checked": true,
@@ -332,12 +342,12 @@
       "group": "港澳台",
       "name": "RTHK TV 31 (1080p) [Geo-blocked]",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "港澳台",
@@ -453,12 +463,12 @@
       "group": "港澳台",
       "name": "TVB Plus",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "港澳台",
@@ -530,12 +540,12 @@
       "group": "港澳台",
       "name": "TVB娱乐新闻台",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "港澳台",
@@ -596,12 +606,12 @@
       "group": "港澳台",
       "name": "TVB星河",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "港澳台",
@@ -996,12 +1006,12 @@
       "group": "港澳台",
       "name": "凤凰卫视台",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "港澳台",
@@ -1101,9 +1111,11 @@
       "group": "港澳台",
       "name": "华丽翡翠台",
       "resolutions": [
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -1503,11 +1515,9 @@
       "group": "港澳台",
       "name": "澳视澳门",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -1615,12 +1625,12 @@
       "group": "港澳台",
       "name": "环球电视",
       "resolutions": [
-        "1280x702"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "港澳台",
@@ -1726,13 +1736,11 @@
       "name": "翡翠台",
       "resolutions": [
         "3840x2160",
-        "3840x2160",
         "1920x1080",
         "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -1755,12 +1763,12 @@
       "group": "港澳台",
       "name": "翡翠台北美版",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "港澳台",
@@ -1956,7 +1964,7 @@
         "1280x600"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -2219,12 +2227,12 @@
       "group": "中央",
       "name": "CCTV-8 (720p)",
       "resolutions": [
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "中央",
@@ -2285,12 +2293,12 @@
       "group": "中央",
       "name": "CCTV-Health (1080p)",
       "resolutions": [
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "中央",
@@ -3191,12 +3199,16 @@
       "group": "卫视",
       "name": "东方卫视",
       "resolutions": [
-        "?x?"
+        "1920x1080",
+        "1920x1080",
+        "1920x1080"
       ],
       "status": [
+        "ok",
+        "ok",
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "卫视",
@@ -3315,7 +3327,7 @@
         "?x?"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -3370,7 +3382,7 @@
         "?x?"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -3458,9 +3470,9 @@
         "1920x1080"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "卫视",
@@ -3537,7 +3549,7 @@
         "?x?"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -4128,6 +4140,17 @@
     },
     {
       "group": "国外新闻",
+      "name": "Antena 3 CNN HD (1080i)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
       "name": "Arirang",
       "resolutions": [
         "1920x1080"
@@ -4220,18 +4243,29 @@
       "group": "国外新闻",
       "name": "Bloomberg Asia",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "国外新闻",
       "name": "Bloomberg Originals",
       "resolutions": [
         "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Bloomberg TV+",
+      "resolutions": [
+        "1920x1080"
       ],
       "status": [
         "suspect"
@@ -4374,12 +4408,12 @@
       "group": "国外新闻",
       "name": "CNN (720p)",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "国外新闻",
@@ -4421,7 +4455,7 @@
         "544x480"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -4542,9 +4576,9 @@
         "1920x1080"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "国外新闻",
@@ -4572,9 +4606,11 @@
       "group": "国外新闻",
       "name": "Euronews (720p)",
       "resolutions": [
+        "1920x1080",
         "1280x720"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -4685,9 +4721,9 @@
         "1920x1080"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "国外新闻",
@@ -5452,10 +5488,10 @@
       "group": "江苏地方频道",
       "name": "南京教科",
       "resolutions": [
-        "1280x720"
+        "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -5463,10 +5499,10 @@
       "group": "江苏地方频道",
       "name": "南京新闻综合",
       "resolutions": [
-        "1280x720"
+        "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -5782,12 +5818,12 @@
       "group": "江苏地方频道",
       "name": "镇江新闻综合",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "湖南地方频道",
@@ -6156,12 +6192,12 @@
       "group": "马来西亚频道",
       "name": "ASTRO AOD",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "马来西亚频道",
@@ -6217,6 +6253,72 @@
         "ok"
       ],
       "fallback": false
+    },
+    {
+      "group": "日本成人台",
+      "name": "Pigoo",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "日本成人台",
+      "name": "V Paradise",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "日本成人台",
+      "name": "おとなの歓楽街 by MEN’S NECO",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "日本成人台",
+      "name": "アイドル・グラビア",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "日本成人台",
+      "name": "セクシーエンタメチャンネル",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "日本成人台",
+      "name": "刺激ストロング",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
     }
   ],
   "files": [
