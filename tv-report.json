@@ -3,7 +3,7 @@
     "港澳台": {
       "channels": 167,
       "with_lines": 167,
-      "lines": 181
+      "lines": 179
     },
     "中央": {
       "channels": 109,
@@ -56,12 +56,12 @@
       "lines": 6
     },
     "测试频道": {
-      "channels": 16,
-      "with_lines": 16,
-      "lines": 16
+      "channels": 18,
+      "with_lines": 18,
+      "lines": 18
     }
   },
-  "total_channels": 615,
+  "total_channels": 617,
   "total_lines": 592,
   "sources": [
     "https://iptv-org.github.io/iptv/countries/cn.m3u",
@@ -221,9 +221,11 @@
       "group": "港澳台",
       "name": "HOY TV (1080p) [Geo-blocked]",
       "resolutions": [
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -342,12 +344,12 @@
       "group": "港澳台",
       "name": "RTHK TV 31 (1080p) [Geo-blocked]",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "港澳台",
@@ -540,12 +542,12 @@
       "group": "港澳台",
       "name": "TVB娱乐新闻台",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "港澳台",
@@ -936,12 +938,12 @@
       "group": "港澳台",
       "name": "亚洲武侠",
       "resolutions": [
-        "1280x720"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "港澳台",
@@ -1063,12 +1065,12 @@
       "group": "港澳台",
       "name": "凤凰香港台",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "港澳台",
@@ -1502,11 +1504,9 @@
       "group": "港澳台",
       "name": "澳视卫星",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -1515,11 +1515,9 @@
       "group": "港澳台",
       "name": "澳视澳门",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -1550,12 +1548,12 @@
       "group": "港澳台",
       "name": "澳门卫视",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "港澳台",
@@ -1738,13 +1736,11 @@
       "name": "翡翠台",
       "resolutions": [
         "3840x2160",
-        "3840x2160",
         "1920x1080",
         "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -1767,7 +1763,7 @@
       "group": "港澳台",
       "name": "翡翠台北美版",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "suspect"
@@ -1965,10 +1961,10 @@
       "group": "中央",
       "name": "CCTV+ 1 (600p) [Not 24/7]",
       "resolutions": [
-        "?x?"
+        "1280x600"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -1976,7 +1972,7 @@
       "group": "中央",
       "name": "CCTV+ 2 (600p) [Not 24/7]",
       "resolutions": [
-        "?x?"
+        "1280x600"
       ],
       "status": [
         "ok"
@@ -2361,12 +2357,12 @@
       "group": "中央",
       "name": "CCTV-Weapon & Technology (1080p)",
       "resolutions": [
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "中央",
@@ -3014,10 +3010,10 @@
       "group": "中央",
       "name": "四海钓鱼",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -3204,7 +3200,7 @@
         "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -3322,10 +3318,10 @@
       "group": "卫视",
       "name": "农林卫视",
       "resolutions": [
-        "?x?"
+        "720x576"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -3509,12 +3505,12 @@
       "group": "卫视",
       "name": "河北卫视",
       "resolutions": [
-        "960x540"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "卫视",
@@ -4244,9 +4240,9 @@
         "1920x1080"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "国外新闻",
@@ -4453,7 +4449,7 @@
         "544x480"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -4719,9 +4715,9 @@
         "1920x1080"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "国外新闻",
@@ -5489,7 +5485,7 @@
         "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -5500,7 +5496,7 @@
         "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -5805,23 +5801,23 @@
       "group": "江苏地方频道",
       "name": "镇江二套社会民生",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "江苏地方频道",
       "name": "镇江新闻综合",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "湖南地方频道",
@@ -6135,12 +6131,12 @@
       "group": "新加坡频道",
       "name": "Channel 8 (Singapore) (720p)",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "新加坡频道",
@@ -6190,7 +6186,7 @@
       "group": "马来西亚频道",
       "name": "ASTRO AOD",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "suspect"
@@ -6397,6 +6393,17 @@
     },
     {
       "group": "测试频道",
+      "name": "極限电影台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
       "name": "潘朵啦玩美台",
       "resolutions": [
         "1920x1080"
@@ -6420,6 +6427,17 @@
     {
       "group": "测试频道",
       "name": "香蕉台HD",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "驚豔台HD",
       "resolutions": [
         "1920x1080"
       ],

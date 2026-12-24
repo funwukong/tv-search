@@ -46,6 +46,16 @@ class ClassifyTest(unittest.TestCase):
             ("彩虹K頻道", "", "台湾松视台"), ("香蕉台HD", "", "台湾松视台"),
             ("潘朵啦玩美台", "", "台湾松视台"), ("潘朵啦粉紅台", "", "台湾松视台"),
             ("惊艳台", "", "台湾松视台"),
+            # 池田点名补齐：彩虹台/潘朵拉频道/惊艳台/极限电影含繁体
+            ("彩虹台", "", "台湾松视台"), ("彩虹頻道", "", "台湾松视台"),
+            ("彩虹E台", "", "台湾松视台"), ("彩虹電影", "", "台湾松视台"),
+            ("香蕉台", "", "台湾松视台"), ("潘朵拉频道", "", "台湾松视台"),
+            ("潘朵拉頻道", "", "台湾松视台"), ("潘朵啦頻道", "", "台湾松视台"),
+            ("驚艷台", "", "台湾松视台"), ("驚豔台HD", "測試頻道_0799", "台湾松视台"),
+            ("潘朵拉粉红", "", "台湾松视台"), ("潘朵拉粉紅", "", "台湾松视台"),
+            ("极限电影", "", "台湾松视台"), ("極限電影", "", "台湾松视台"),
+            ("極限电影台", "測試頻道_0799", "台湾松视台"),
+            ("彩虹k频道", "", "台湾松视台"), ("彩虹K頻道", "", "台湾松视台"),
             ("松视1欧美版", "", "其他"), ("松视天美086", "", "其他"),
             ("松潘新闻综合", "地方频道", "其他"),
         ]
@@ -56,6 +66,8 @@ class ClassifyTest(unittest.TestCase):
         self.assertNotEqual(core.normalize_name("CCTV-5"), core.normalize_name("CCTV5+"))
         self.assertEqual(core.normalize_name("CCTV-13 新闻"), core.normalize_name("CCTV-13 (720p)"))
         self.assertEqual(core.normalize_name("松視1台"), core.normalize_name("松视1台"))
+        self.assertEqual(core.normalize_name("驚豔台HD"), core.normalize_name("惊艳台"))
+        self.assertEqual(core.normalize_name("極限电影台"), core.normalize_name("极限电影台"))
         self.assertNotEqual(core.normalize_name("Channel 5 (Ukraine) (1080p)"),
                             core.normalize_name("Channel 5 (720p)"))
 
