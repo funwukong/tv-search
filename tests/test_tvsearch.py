@@ -137,8 +137,13 @@ class JapaneseAdultTest(unittest.TestCase):
         self.assertEqual(channels[0]["group"], "日本成人台")
         self.assertEqual(len(channels[0]["lines"]), 2)
         channels[0]["lines"][0].update(status="ok", width=1280, height=720)
-        self.assertIn('group-title="日本成人台"', core.render_m3u(channels))
-        self.assertIn("日本成人台,#genre#", core.render_txt(channels))
+        # 成人频道列为测试频道：对外显示名测试频道，内部分类仍日本成人台
+        self.assertIn('group-title="测试频道"', core.render_m3u(channels))
+        self.assertIn("测试频道,#genre#", core.render_txt(channels))
+        self.assertNotIn("日本成人台", core.render_m3u(channels))
+        self.assertNotIn("日本成人台", core.render_txt(channels))
+        self.assertEqual(core.display_group("日本成人台"), "测试频道")
+        self.assertEqual(len(core.search_channels(channels, "测试频道")), 1)
 
 class SearchMergeTest(unittest.TestCase):
     def test_search_and_merge(self):

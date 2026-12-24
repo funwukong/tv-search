@@ -55,7 +55,7 @@
       "with_lines": 6,
       "lines": 6
     },
-    "日本成人台": {
+    "测试频道": {
       "channels": 6,
       "with_lines": 6,
       "lines": 6
@@ -6255,7 +6255,7 @@
       "fallback": false
     },
     {
-      "group": "日本成人台",
+      "group": "测试频道",
       "name": "Pigoo",
       "resolutions": [
         "?x?"
@@ -6266,7 +6266,7 @@
       "fallback": true
     },
     {
-      "group": "日本成人台",
+      "group": "测试频道",
       "name": "V Paradise",
       "resolutions": [
         "?x?"
@@ -6277,7 +6277,7 @@
       "fallback": true
     },
     {
-      "group": "日本成人台",
+      "group": "测试频道",
       "name": "おとなの歓楽街 by MEN’S NECO",
       "resolutions": [
         "?x?"
@@ -6288,7 +6288,7 @@
       "fallback": true
     },
     {
-      "group": "日本成人台",
+      "group": "测试频道",
       "name": "アイドル・グラビア",
       "resolutions": [
         "?x?"
@@ -6299,7 +6299,7 @@
       "fallback": true
     },
     {
-      "group": "日本成人台",
+      "group": "测试频道",
       "name": "セクシーエンタメチャンネル",
       "resolutions": [
         "?x?"
@@ -6310,7 +6310,7 @@
       "fallback": true
     },
     {
-      "group": "日本成人台",
+      "group": "测试频道",
       "name": "刺激ストロング",
       "resolutions": [
         "?x?"

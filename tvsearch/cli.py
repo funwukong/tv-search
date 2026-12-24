@@ -106,7 +106,7 @@ def stats(channels, limit=5):
     out = {}
     for g in core.TARGET_GROUPS:
         chs = [c for c in channels if c["group"] == g]
-        out[g] = {"channels": len(chs),
+        out[core.display_group(g)] = {"channels": len(chs),
                   "with_lines": sum(1 for c in chs if core.output_lines(c, limit)),
                   "lines": sum(len(core.output_lines(c, limit)) for c in chs)}
     return out
@@ -130,7 +130,7 @@ def write_subscription(target, out_dir, top=5, sources=(), checked=True,
         if not lines_out:
             continue
         spec = core.MIN_RESOLUTION_GROUPS[c["group"]]
-        hd.append({"group": c["group"], "name": c["name"],
+        hd.append({"group": core.display_group(c["group"]), "name": c["name"],
                    "resolutions": [f"{l.get('width') or '?'}x{l.get('height') or '?'}"
                                    for l in lines_out],
                    "status": [l["status"] for l in lines_out],
@@ -343,7 +343,7 @@ def main(argv=None):
             apply_check(hits, allow_private=args.allow_private)
         for ch in hits:
             lines = core.output_lines(ch) if args.check else ch["lines"][:5]
-            print(f"[{ch['group']}] {ch['name']}  线路{len(ch['lines'])}条")
+            print(f"[{core.display_group(ch['group'])}] {ch['name']}  线路{len(ch['lines'])}条")
             for l in lines:
                 print(f"  {l.get('status','unknown'):10s} {l.get('latency_ms') or '-'}ms  {l['url']}")
         print(f"共 {len(hits)} 台")

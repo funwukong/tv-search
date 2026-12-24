@@ -22,6 +22,14 @@ GROUP_ORDER = ["港澳台", "中央", "卫视", "4K频道", "国外新闻", "广
                "上海地方频道", "江苏地方频道", "湖南地方频道",
                "新加坡频道", "马来西亚频道", "日本成人台", "其他", "测试频道"]
 TARGET_GROUPS = GROUP_ORDER[:12]
+# 成人频道列为「测试频道」：内部分类仍为日本成人台（与泛成人测试口径区分、
+# 保证只输出日本成人台），对外显示名（m3u group-title/txt 分组/报告/搜索）
+# 一律「测试频道」。
+DISPLAY_GROUP_NAMES = {"日本成人台": "测试频道"}
+
+
+def display_group(group: str) -> str:
+    return DISPLAY_GROUP_NAMES.get(group, group)
 # 中央/卫视/地方频道要 1920x1080 或以上，其他频道至少 1280x720：
 # 有达标线只输出达标线（最优5条）；无达标线时每台保底 1 条最高分辨率
 # 线路（海外测不通/测不出分辨率不等于国内不活，保底线国内网络可再试），
@@ -867,7 +875,8 @@ def search_channels(channels: list[dict], keyword: str) -> list[dict]:
     out = []
     for ch in channels:
         hay = normalize_name(ch.get("name", "")).upper()
-        if kw in hay or kw in (ch.get("group") or "") or kw in (ch.get("key") or "").upper():
+        if kw in hay or kw in (ch.get("group") or "") or \
+                kw in display_group(ch.get("group") or "") or kw in (ch.get("key") or "").upper():
             out.append(ch)
     return out
 
@@ -887,7 +896,7 @@ def render_m3u(channels: list[dict], include_test: bool = False,
         for line in output_lines(ch, limit):
             def q(v: str) -> str:  # 属性值里的引号/换行不得撑破 EXTINF 行
                 return str(v or "").replace('"', "'").replace("\n", " ").replace("\r", " ")
-            attrs = f'tvg-id="{q(ch["tvg_id"])}" tvg-logo="{q(ch["logo"])}" group-title="{q(ch["group"])}"'
+            attrs = f'tvg-id="{q(ch["tvg_id"])}" tvg-logo="{q(ch["logo"])}" group-title="{q(display_group(ch["group"]))}"'
             parts.append(f"#EXTINF:-1 {attrs},{q(ch['name'])}")
             hdrs = line.get("headers") or {}
             for key, opt in (("User-Agent", "http-user-agent"), ("Referer", "http-referrer")):
@@ -911,7 +920,7 @@ def render_txt(channels: list[dict], include_test: bool = False, limit: int = 5)
             continue
         if ch["group"] != cur_group:
             cur_group = ch["group"]
-            parts.append(f"{cur_group},#genre#")
+            parts.append(f"{display_group(cur_group)},#genre#")
         # 台名逗号/#genre# 此前撑破 txt 行（频道丢失或伪造分组）；
         # URL fragment 在 txt 里会被消费端切成伪线路，fragment 本就不发
         # 给服务器，去掉不影响播放。m3u 输出保留完整台名与 fragment。
