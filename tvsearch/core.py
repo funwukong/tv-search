@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import ipaddress
+import json
 import re
 import socket
 import threading
@@ -346,6 +347,24 @@ def parse_subscription(text: str) -> list[RawChannel]:
     return parse_txt(text)
 
 
+def tvbox_live_urls(text: str) -> list[str]:
+    """TVBox 配置 JSON 的 lives[].url 订阅地址（ljlfct01「直播」即此形态，
+    本身不是播放列表，指向的 txt/m3u 才是）。非 JSON/无 lives 返回空。"""
+    try:
+        data = json.loads((text or "").lstrip("\ufeff"))
+    except Exception:
+        return []
+    if not isinstance(data, dict):
+        return []
+    out = []
+    for item in data.get("lives") or []:
+        if isinstance(item, dict):
+            url = str(item.get("url") or "").strip()
+            if url.startswith(("http://", "https://")) and url not in out:
+                out.append(url)
+    return out
+
+
 # ---------- 分类归一 ----------
 _SUFFIX_RE = re.compile(r"[\s\-_·]*(高清|超清|标清|蓝光|HD|FHD|UHD|4K|8K|1080P|720P|HEVC|H\.?265|IPV6|V6)$", re.I)
 _BRACKET_RE = re.compile(r"[（(【\[][^）)】\]]*[）)】\]]")
@@ -369,8 +388,12 @@ def normalize_name(name: str) -> str:
     # 防 Channel 5 (Ukraine) 与新加坡 Channel 5 误合并
     n = re.sub(r"[（(【\[]([^）)】\]]*)[）)】\]]",
                lambda m: "" if re.fullmatch(
-                   r"(?i)\d+p|geo-?blocked|not 24/7|hd|fhd|uhd|4k|8k|ipv6|nsfw",
+                   r"(?i)\d+p|geo-?blocked|not 24/7|hd|fhd|uhd|4k|8k|ipv6|nsfw"
+                   r"|.*年齢制限.*|r1[58]\+?|primehome",
                    m.group(1).strip()) else m.group(1), name or "").strip()
+    # 高畫質/高画质是画质标注不是台名（潘朵啦高畫質玩美台=潘朵啦玩美台）
+    n = re.sub(r"高[畫画]質|高画质", "", n)
+    n = n.strip(")）]】")  # 嵌套括号剥完残留的右括号
     n = re.sub(r"\s+", "", n)
     prev = None
     while prev != n:
@@ -450,7 +473,9 @@ def _is_japanese_adult(name: str, raw_group: str = "") -> bool:
         compact = compact.replace("刺激ストロング", "")
     if any(k in probe or re.sub(r"\s+", "", k) in compact for k in _JP_ADULT_KW):
         return True
-    japan_ctx = any(k in probe for k in ("日本", "japan", "japanese"))
+    # 日本上下文只认台名：源分组写 Japan 时 TV Asahi (NSFW) 这类普通台
+    # 会被组名带进成人组（2026-12-24 atsushi444/JapanTV 源实证）
+    japan_ctx = any(k in (name or "").lower() for k in ("日本", "japan", "japanese"))
     adult_ctx = any(k in probe for k in ("成人", "adult", "nsfw", "xxx", "18+",
                                          "18禁", "アダルト", "おとな", "情色"))
     return japan_ctx and adult_ctx
@@ -824,7 +849,11 @@ _DOMESTIC_HOST_KW = ("cctv", "cntv", "myqcloud", "aliyuncs", "alicdn", "bdstatic
                      "miguvideo", "cmvideo", "bestv", "kankanews", "jstv",
                      "1905.com", "chinamobile", "chinaunicom", "chinatelecom")
 _DOMESTIC_SRC_KW = ("fanmingming", "vbskycn", "huashijie", "kimentanm",
-                    "china iptv", "hujingguang", "iptv-web", "wangjiayun")
+                    "china iptv", "hujingguang", "iptv-web", "wangjiayun",
+                    # 2026-12-24 池田指定源中的国内向维护源（均当日有提交）；
+                    # judy-gotv/BuddyChewChew 为海外聚合不列入，未测通不保底
+                    "supprise0901", "zilong7728", "itcoffe", "ljlfct01",
+                    "isw866")
 
 
 def is_domestic_line(line: dict) -> bool:

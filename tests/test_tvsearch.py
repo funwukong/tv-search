@@ -253,3 +253,81 @@ class SubscriptionTest(unittest.TestCase):
                 self.assertEqual(cm.exception.code, 403, path)
             with urllib.request.urlopen(base + "/live.m3u?token=secret1") as r:
                 self.assertEqual(r.status, 200)
+
+class SpecifiedSourcesTest(unittest.TestCase):
+    """2026-12-24 池田指定 12 源：多分类 only 限定、TVBox lives、国内源判定。"""
+    def test_tvbox_live_urls(self):
+        text = '{"lives":[{"name":"1号","type":0,"url":"https://x.example.com/ZB.TXT"},' \
+               '{"name":"dup","url":"https://x.example.com/ZB.TXT"},' \
+               '{"name":"bad","url":"clan://localhost/a.txt"}]}'
+        self.assertEqual(core.tvbox_live_urls(text), ["https://x.example.com/ZB.TXT"])
+        self.assertEqual(core.tvbox_live_urls("#EXTM3U\n"), [])
+        self.assertEqual(core.tvbox_live_urls("not json"), [])
+
+    def test_only_multi_group_and_tvbox_follow(self):
+        with tempfile.TemporaryDirectory() as d:
+            adult = pathlib.Path(d, "adult.m3u")
+            adult.write_text(
+                "#EXTM3U\n"
+                "#EXTINF:-1,松視1台\nhttp://a.example.com/s1.m3u8\n"
+                "#EXTINF:-1,ADULT 7/24 | JAPAN 1\nhttp://a.example.com/j1.m3u8\n"
+                "#EXTINF:-1,TVB翡翠台\nhttp://a.example.com/tvb.m3u8\n"
+                "#EXTINF:-1,Some Adult\nhttp://a.example.com/x.m3u8\n",
+                encoding="utf-8")
+            sub = pathlib.Path(d, "zb.txt")
+            sub.write_text("卫视,#genre#\n湖南卫视,http://b.example.com/hn.m3u8\n",
+                           encoding="utf-8")
+            cfg = pathlib.Path(d, "live.json")
+            cfg.write_text(json.dumps({"lives": [{"name": "1号", "url": str(sub)}]}),
+                           encoding="utf-8")
+            # lives 子源为本地路径时 _fetch_text 走文件读取（测试形态）
+            orig = core.tvbox_live_urls
+            core.tvbox_live_urls = lambda t: [str(sub)] if "lives" in t else orig(t)
+            try:
+                sources, raw = cli.load_sources(
+                    [f"{adult}|only:日本成人台,台湾松视台", str(cfg)])
+            finally:
+                core.tvbox_live_urls = orig
+            names = [rc.name for rc in raw["s1"]]
+            self.assertEqual(sorted(names), ["ADULT 7/24 | JAPAN 1", "松視1台"])
+            self.assertEqual([rc.name for rc in raw["s2"]], ["湖南卫视"])
+
+    def test_domestic_source_keywords(self):
+        for src in ("https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
+                    "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u8",
+                    "https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/KuTV.m3u",
+                    "https://raw.githubusercontent.com/ljlfct01/ljlfct01.github.io/main/zb",
+                    "https://raw.githubusercontent.com/isw866/iptv/main/dazuiv4.m3u"):
+            self.assertTrue(core.is_domestic_line(
+                {"url": "http://a.example.com/x.m3u8", "source_name": src}), src)
+        for src in ("https://raw.githubusercontent.com/judy-gotv/iptv/main/smart.m3u",
+                    "https://raw.githubusercontent.com/BuddyChewChew/My-Streams/main/tv.m3u"):
+            self.assertFalse(core.is_domestic_line(
+                {"url": "http://a.example.com/x.m3u8", "source_name": src}), src)
+
+class SourceCapTest(unittest.TestCase):
+    def test_oversize_source_truncated(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d, "big.txt")
+            p.write_text("卫视,#genre#\n" + "\n".join(
+                f"湖南卫视{i},http://a.example.com/{i}.m3u8" for i in range(10)),
+                encoding="utf-8")
+            orig = cli.MAX_SOURCE_CHANNELS
+            cli.MAX_SOURCE_CHANNELS = 3
+            try:
+                _sources, raw = cli.load_sources([str(p)])
+            finally:
+                cli.MAX_SOURCE_CHANNELS = orig
+            self.assertEqual(len(raw["s1"]), 3)
+
+class AdultLeakRegressionTest(unittest.TestCase):
+    def test_tv_asahi_not_japanese_adult(self):
+        self.assertNotEqual(core.classify("TV Asahi (NSFW) (Primehome)", "Japan"),
+                            "日本成人台")
+        self.assertEqual(core.classify("ADULT 7/24 | JAPAN 1", "Adult"), "日本成人台")
+
+    def test_variant_names_merge(self):
+        self.assertEqual(core.normalize_name("セクシーエンタメチャンネル (その他（年齢制限）) [R15+]"),
+                         core.normalize_name("セクシーエンタメチャンネル"))
+        self.assertEqual(core.normalize_name("潘朵啦高畫質玩美台"),
+                         core.normalize_name("潘朵啦玩美台"))

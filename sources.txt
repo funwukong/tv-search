@@ -22,6 +22,38 @@ https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Global.m3u8
 https://raw.githubusercontent.com/wangjiayun110-art/iptv-web/master/all.m3u
 # 马来西亚（iptv-org 2026-12-23 更新，仅取马来西亚一国，未测通不保底）
 https://iptv-org.github.io/iptv/countries/my.m3u
+# 2026-12-24 池田指定 12 个源（核实：9 个仓库当日均有提交；vbskycn iptv4
+# 上面已在列不重复）。国内向源未测通可保底，海外聚合未测通不保底。
+# Supprise0901/TVBox_live（国内向，720 条）
+https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt
+# zilong7728/Collect-IPTV（国内向 best_sorted，550 条）
+https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u8
+# iTCoffe/Collect-iTV（台湾向三文件）
+https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/Internet_iTV.m3u
+https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/LiTV.m3u
+https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/KuTV.m3u
+# ljlfct01（zb 直播 txt + 直播 TVBox 配置 JSON，lives 子源自动跟随）
+https://raw.githubusercontent.com/ljlfct01/ljlfct01.github.io/main/zb
+https://raw.githubusercontent.com/ljlfct01/ljlfct01.github.io/main/%E7%9B%B4%E6%92%AD
+# isw866/iptv dazuiv4（国内向）
+https://raw.githubusercontent.com/isw866/iptv/main/dazuiv4.m3u
+# judy-gotv/iptv（海外聚合，只取与指定分类相关文件：台湾 4gtv/litv/ofiii、
+# 香港 MytvSuper/ceshi、新加坡 StarHub、马来西亚/新加坡 smart、日本 JapanTV、
+# 国外新闻 BD；combined/world 等海外大聚合不取，防保底死线回潮）
+https://raw.githubusercontent.com/judy-gotv/iptv/main/4gtv.m3u
+https://raw.githubusercontent.com/judy-gotv/iptv/main/litv.m3u
+https://raw.githubusercontent.com/judy-gotv/iptv/main/ofiii.m3u
+https://raw.githubusercontent.com/judy-gotv/iptv/main/MytvSuper-Ts.m3u
+https://raw.githubusercontent.com/judy-gotv/iptv/main/ceshi.m3u
+https://raw.githubusercontent.com/judy-gotv/iptv/main/StarHub.m3u
+https://raw.githubusercontent.com/judy-gotv/iptv/main/smart.m3u
+https://raw.githubusercontent.com/judy-gotv/iptv/main/JapanTV.m3u8
+https://raw.githubusercontent.com/judy-gotv/iptv/main/BD.m3u
+# BuddyChewChew/My-Streams（海外，国外新闻为主，未测通不保底）
+https://raw.githubusercontent.com/BuddyChewChew/My-Streams/main/tv.m3u
+# atsushi444/iptv adult.m3u（6833 条泛成人，只取日本成人台+台湾松视台
+# 列为测试频道，其余一律不进订阅）
+https://raw.githubusercontent.com/atsushi444/iptv/main/adult.m3u|only:日本成人台,台湾松视台
 # 日本成人台公开源（分类列为测试频道）
 https://raw.githubusercontent.com/MrKagesan/JP-IPTV/main/JP.m3u
 https://raw.githubusercontent.com/Jsan-PC/IPTV_JP/main/jp.m3u

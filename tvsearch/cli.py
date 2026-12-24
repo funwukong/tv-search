@@ -21,33 +21,69 @@ import argparse, hmac, json, os, pathlib, socket, sys, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import core
 
+def _fetch_text(spec, allow_private=False):
+    if spec.startswith(("http://", "https://")):
+        status, _h, body, _f, _t = core.http_get(spec, timeout=30, allow_private=allow_private, deadline_s=180)
+        if status >= 400:
+            raise ValueError(f"HTTP {status}")
+        return body.decode("utf-8", "ignore")
+    return pathlib.Path(spec).read_text(encoding="utf-8", errors="ignore")
+
+
+# 单源条数上限：TVBox 配置 lives 可指向几万条的巨型聚合（ljlfct01「直播」
+# 27 个子源合计 52670 条），不设限整轮测活几小时、分类被未知来源污染。
+# 超限子源整段跳过、单源总量截断，定时每 6 小时一轮才跑得完。
+MAX_SOURCE_CHANNELS = 3000
+
+
 def load_sources(specs, allow_private=False):
     sources, raw = [], {}
     for i, spec in enumerate(specs):
-        # 源限定分类：<地址>|only:<内部分类>，只取该分类台（如 huashijie
-        # 只取台湾松视系列，不让整源其他分组污染既有分类口径）
-        only_group = ""
+        # 源限定分类：<地址>|only:<内部分类>[,<内部分类>…]，只取该分类台
+        # （如成人源只取日本成人台+台湾松视台，不让整源其他分组污染口径）
+        only_groups = set()
         if "|only:" in spec:
-            spec, only_group = spec.rsplit("|only:", 1)
-            spec, only_group = spec.strip(), only_group.strip()
+            spec, only = spec.rsplit("|only:", 1)
+            spec = spec.strip()
+            only_groups = {g.strip() for g in only.split(",") if g.strip()}
         sid = f"s{i+1}"
         try:
-            if spec.startswith(("http://", "https://")):
-                status, _h, body, _f, _t = core.http_get(spec, timeout=30, allow_private=allow_private, deadline_s=180)
-                if status >= 400:
-                    raise ValueError(f"HTTP {status}")
-                text = body.decode("utf-8", "ignore")
-            else:
-                text = pathlib.Path(spec).read_text(encoding="utf-8", errors="ignore")
+            text = _fetch_text(spec, allow_private)
+            # TVBox 配置 JSON（lives[].url 指向真订阅）：先判 JSON 再解析，
+            # 否则 JSON 行含逗号会被 txt 解析器误认成频道。跟随一层拉取，
+            # 源名保留原地址（国内源判定/报告溯源不变）
+            live_urls = core.tvbox_live_urls(text) \
+                if text.lstrip("\ufeff \t\r\n").startswith("{") else []
+            channels = [] if live_urls else core.parse_subscription(text)
+            if live_urls:
+                for live_url in live_urls:
+                    if len(channels) >= MAX_SOURCE_CHANNELS:
+                        break
+                    try:
+                        sub = core.parse_subscription(
+                            _fetch_text(live_url, allow_private))
+                    except Exception as e:
+                        print(f"警告：TVBox lives 子源拉取失败已跳过 {live_url}: {e}",
+                              file=sys.stderr)
+                        continue
+                    if len(sub) > MAX_SOURCE_CHANNELS:
+                        print(f"警告：TVBox lives 子源 {len(sub)} 条超上限已跳过 {live_url}",
+                              file=sys.stderr)
+                        continue
+                    channels += sub
         except Exception as e:
             # 单个公开源临时不可达不拖垮整轮（定时任务口径）；全灭才退出
             print(f"警告：订阅源拉取失败已跳过 {spec}: {e}", file=sys.stderr)
             continue
         sources.append({"id": sid, "name": spec, "enabled": True})
-        raw[sid] = core.parse_subscription(text)
-        if only_group:
+        raw[sid] = channels
+        if only_groups:
             raw[sid] = [rc for rc in raw[sid]
-                        if core.classify(rc.name, rc.group) == only_group]
+                        if core.classify(rc.name, rc.group) in only_groups]
+        if len(raw[sid]) > MAX_SOURCE_CHANNELS:
+            print(f"警告：源 {spec} {len(raw[sid])} 条超上限，截断到 "
+                  f"{MAX_SOURCE_CHANNELS} 条", file=sys.stderr)
+            raw[sid] = raw[sid][:MAX_SOURCE_CHANNELS]
         print(f"源 {spec}: {len(raw[sid])} 条", file=sys.stderr)
     if not sources:
         raise SystemExit("全部订阅源拉取失败")
