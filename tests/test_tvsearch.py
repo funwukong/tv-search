@@ -40,6 +40,14 @@ class ClassifyTest(unittest.TestCase):
             ("TV Asahi (NSFW)", "Tokyo", "其他"),
             ("刺激ストロングSPORTS", "", "其他"),
             ("Playboy", "ADULTO", "测试频道"), ("成人频道", "", "测试频道"),
+            # 台湾松视系列台列为测试频道；欧美版/天美/松潘不进本组
+            ("松視1台", "測試頻道_0799", "台湾松视台"), ("松视3台", "", "台湾松视台"),
+            ("彩虹E台", "測試頻道_0799", "台湾松视台"), ("彩虹電影", "", "台湾松视台"),
+            ("彩虹K頻道", "", "台湾松视台"), ("香蕉台HD", "", "台湾松视台"),
+            ("潘朵啦玩美台", "", "台湾松视台"), ("潘朵啦粉紅台", "", "台湾松视台"),
+            ("惊艳台", "", "台湾松视台"),
+            ("松视1欧美版", "", "其他"), ("松视天美086", "", "其他"),
+            ("松潘新闻综合", "地方频道", "其他"),
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
@@ -47,6 +55,7 @@ class ClassifyTest(unittest.TestCase):
     def test_cctv5_not_plus(self):
         self.assertNotEqual(core.normalize_name("CCTV-5"), core.normalize_name("CCTV5+"))
         self.assertEqual(core.normalize_name("CCTV-13 新闻"), core.normalize_name("CCTV-13 (720p)"))
+        self.assertEqual(core.normalize_name("松視1台"), core.normalize_name("松视1台"))
         self.assertNotEqual(core.normalize_name("Channel 5 (Ukraine) (1080p)"),
                             core.normalize_name("Channel 5 (720p)"))
 
@@ -144,6 +153,13 @@ class JapaneseAdultTest(unittest.TestCase):
         self.assertNotIn("日本成人台", core.render_txt(channels))
         self.assertEqual(core.display_group("日本成人台"), "测试频道")
         self.assertEqual(len(core.search_channels(channels, "测试频道")), 1)
+        # 台湾松视台同列测试频道，txt 与日本成人台合并一个分组头
+        channels.append(ch("松視1台", "台湾松视台", 2))
+        self.assertIn('group-title="测试频道"', core.render_m3u(channels))
+        self.assertNotIn("台湾松视台", core.render_m3u(channels))
+        self.assertEqual(core.render_txt(channels).count("测试频道,#genre#"), 1)
+        self.assertEqual(core.display_group("台湾松视台"), "测试频道")
+        self.assertEqual(len(core.search_channels(channels, "测试频道")), 2)
 
 class SearchMergeTest(unittest.TestCase):
     def test_search_and_merge(self):

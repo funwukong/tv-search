@@ -21,3 +21,7 @@ https://raw.githubusercontent.com/Jsan-PC/IPTV_JP/main/jp.m3u
 https://raw.githubusercontent.com/skinred78/jp-iptv-epg/main/JP_Categories.m3u
 https://raw.githubusercontent.com/lonlon111/ip_lon/main/jp_fil.m3u
 https://raw.githubusercontent.com/lonlon111/ip_lon/main/JP_Z.m3u
+# 台湾松视系列台公开源（松視1-4/彩虹E/K/電影/香蕉/潘朵啦在 huashijie 測試頻道分组中，
+# 分类列为测试频道；TaoXG 含松视1-4台/潘朵啦玩美台 FLV 线作第二来源）
+https://raw.githubusercontent.com/jinzhe333/huashijie-share/main/huashijie.m3u|only:台湾松视台
+https://raw.githubusercontent.com/TaoXG/TV/main/zb.txt|only:台湾松视台

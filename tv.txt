@@ -10,7 +10,7 @@ FTV News (民視新聞台) Ⓨ,https://www.youtube.com/watch?v=ylYJSBUgaMA
 FTV One (民視第一台),http://seb.sason.top/ptv/ftv.php?id=dy
 FTV Taiwan (民視台灣台),http://seb.sason.top/ptv/ftv.php?id=tw
 HOY Infotainment (1080p) [Geo-blocked],https://hoytv-live-stream.hoy.tv/ch78/index.m3u8
-HOY TV (1080p) [Geo-blocked],http://php.jdshipin.com/TVOD/iptv.php?id=hoytv#http://r.jdshipin.com/sFw4S
+HOY TV (1080p) [Geo-blocked],http://r.jdshipin.com/sFw4S
 HOY TV Ⓖ,https://hoytv-live-stream.hoy.tv/ch78/index-fhd.m3u8
 HOY78,http://cdn.163189.xyz/live/hoy/stream.m3u8
 HOY资讯台,http://api.kkitv.itv888.vip:8080/streams/o6fp2zqodp/index.m3u8
@@ -51,7 +51,7 @@ TVB翡翠台,http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct3
 TVB翡翠台（备用）,http://erp.giihgtidg.com:8080/live/jade01.m3u8
 VIUTV1,http://api.kkitv.itv888.vip:8080/streams/i76tznm59xp/index.m3u8
 Viu6,http://api.kkitv.itv888.vip:8080/streams/bvdslcl5cts/index.m3u8
-ViuTV,http://r.jdshipin.com/TcKr2
+ViuTV,http://r.jdshipin.com/vSJvl
 ViuTV (1080i),http://php.jdshipin.com/TVOD/iptv.php?id=viutv
 ViuTVsix,http://61.238.6.49:8000/bysid/96
 iHOY 爱历史,http://111.22.153.159:35455/itv/2000000004000000046.m3u8?cdn=hnbblive
@@ -87,13 +87,13 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 凤凰资讯,http://r.jdshipin.com/0Rp07#http://43.152.224.209/qctv.fengshows.cn/live/0701pin72.flv
 凤凰资讯台,http://php.jdshipin.com/TVOD/iptv.php?id=fhzx
 凤凰香港台,http://php.jdshipin.com/TVOD/iptv.php?id=fhhk
-凤凰香港蓝光1,http://r.jdshipin.com/yDoTN#http://r.jdshipin.com/NfC0f#http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv
+凤凰香港蓝光1,http://r.jdshipin.com/NfC0f#http://r.jdshipin.com/yDoTN#http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv
 千禧经典,http://cdn9.163189.xyz/smt3.1.1.php?id=Tvbclassic
 千禧经典台,http://php.jdshipin.com:8880/smt.php?id=Tvbclassic
 华丽翡翠台,http://r.jdshipin.com/thuYX#http://php.jdshipin.com/TVOD/iptv.php?id=huali2
 华视,rtmp://f13h.mine.nu/sat/tv111
 华视新闻,http://litv.zapi.us.kg/?id=4gtv-4gtv052
-南国都市,http://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=140110ae3d6c936a77f94c4f4d85b0d3&txTime=18d57929bd4#https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de#http://r.jdshipin.com/nWaZO
+南国都市,http://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=140110ae3d6c936a77f94c4f4d85b0d3&txTime=18d57929bd4#http://r.jdshipin.com/nWaZO#https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de
 台湾+,https://bcovlive-a.akamaihd.net/rce33d845cb9e42dfa302c7ac345f7858/ap-northeast-1/6282251407001/playlist.m3u8
 台視新聞,http://seb.sason.top/sc/tsxw_fhd.m3u8
 台视,rtmp://f13h.mine.nu/sat/tv071
@@ -125,8 +125,8 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 港台电视31,https://cdn5.163189.xyz/live/rthk31/stream.m3u8
 港台电视32,https://cdn5.163189.xyz/live/rthk32/stream.m3u8
 澳亚卫视,http://cdn9.163189.xyz/live/as/stream.m3u8
-澳视卫星,http://php.jdshipin.com:8880/TVOD/iptv.php?id=as#http://r.jdshipin.com/QFhCq
-澳视澳门,http://r.jdshipin.com/n2YZI
+澳视卫星,http://r.jdshipin.com/QFhCq#http://php.jdshipin.com:8880/TVOD/iptv.php?id=as
+澳视澳门,http://r.jdshipin.com/n2YZI#http://php.jdshipin.com:8880/TVOD/iptv.php?id=asam
 澳视综艺,http://61.244.22.5/ch6/_definst_/hd_ch6.live/playlist.m3u8
 澳门体育,http://cdn6.163189.xyz/163189/amty
 澳门卫视,http://php.jdshipin.com:8880/TVOD/iptv.php?id=as
@@ -146,7 +146,7 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 美亚C+,http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8
 美亚电影,http://iptv.4666888.xyz/iptv2A.php?id=30
 美亚电影台,https://live.tvfix.org/live/mydy/index.m3u8
-翡翠台,http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct4#http://r.jdshipin.com/qrfbg#http://r.jdshipin.com/qClQf#http://r.jdshipin.com/GeWKr
+翡翠台,http://r.jdshipin.com/n90gt#http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct4#http://r.jdshipin.com/GeWKr#http://r.jdshipin.com/qrfbg#http://r.jdshipin.com/qClQf
 翡翠台 backup,http://api.kkitv.itv888.vip:8080/streams/jutaw8wu0j9/index.m3u8
 翡翠台北美版,http://php.jdshipin.com:8880/TVOD/iptv.php?id=j1
 翡翠明珠台,http://116.199.5.51:8114/index.m3u8?Fsv_chan_hls_se_idx=12&amp;FvSeid=1&amp;Fsv_ctype=LIVES&amp;Fsv_otype=1&amp;Provider_id=&amp;Pcontent_id=.m3u8
@@ -173,7 +173,7 @@ CCTV-1 (720p),http://74.91.26.218:82/live/cctv1hd.m3u8
 CCTV-10 (720p),http://74.91.26.218:82/live/cctv10hd.m3u8
 CCTV-11 (720p),http://74.91.26.218:82/live/cctv11hd.m3u8
 CCTV-12 (720p),http://74.91.26.218:82/live/cctv12hd.m3u8
-CCTV-13 (720p),http://74.91.26.218:82/live/cctv13hd.m3u8#http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8
+CCTV-13 (720p),http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8
 CCTV-14 HD (1080p),http://74.91.26.218:82/live/cctv14hd.m3u8
 CCTV-15 (720p),http://74.91.26.218:82/live/cctv15hd.m3u8
 CCTV-16 HD (1080p),http://74.91.26.218:82/live/cctv16hd.m3u8
@@ -259,10 +259,10 @@ CHC家庭影院,http://dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226462/in
 中国天气,http://hls.weathertv.cn/tslslive/qCFIfHB/hls/live_sd.m3u8
 乐游,http://t.061899.xyz/tl/tl.php?id=ly
 优漫卡通,http://111.12.102.68:6610/PLTV/77777777/224/3221225791/index.m3u8?
-兵器科技,https://live.264788.xyz/channel/bingqikeji?streamid=6fc55a0966bdad1e1cdf39a4d37dd776&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+兵器科技,https://live.264788.xyz/channel/bingqikeji?streamid=530cb4e58bbc48b7fc26f5e0a2e47966&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 劲爆体育,http://t.061899.xyz/tl/tl.php?id=jbty
 北京新闻,http://ivi.bupt.edu.cn/hls/btv9.m3u8
-四海钓鱼,http://t.061899.xyz/tl/tl.php?id=shdy
+四海钓鱼,http://120.76.248.139/live/bfgd/4200000229.m3u8
 山东教育,http://iptv.huuc.edu.cn/hls/sdetv.m3u8
 支持作者,https://vd2.bdstatic.com/mda-sctj0f6r4u1bpebc/1080p/cae_h264/1774706523506678171/mda-sctj0f6r4u1bpebc.mp4
 欢笑剧场4K,http://39.134.39.38/PLTV/88888888/224/3221226203/index.m3u8
@@ -280,7 +280,7 @@ CHC家庭影院,http://dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226462/in
 三沙卫视,http://58.248.112.205:8006/GD_CUCC/G_SANSHA-HQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHVaHhm7EfB24tSDTA%2B4ZUJz1BWtWU81eWqPvN0PhI2pD&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
 上海卫视,http://112.27.235.94:8000/hls/28/index.m3u8
 东南卫视,http://live.zohi.tv/video/s10001-fztv-3/index.m3u8
-东方卫视,http://bp-resource-dfl.bestv.cn/148/3/video.m3u8#http://bp-resource-dfl.bestv.cn/155/3/video.m3u8#https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
+东方卫视,http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
 中国教育1台,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226494/1.m3u8?
 中国教育2台,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226537/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E7AxXs4eTU2oiWrhopr9sHw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNNxsM0Bor098BJglrhfEQTl%2CEND
 中国教育3台,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226577/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EhE2Z89HKgsQOlN9opVn1iw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNN03yUnk4zBVk1bynPPL3hZ%2CEND
@@ -296,12 +296,12 @@ CHC家庭影院,http://dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226462/in
 厦门卫视,http://223.110.245.159/ott.js.chinamobile.com/PLTV/3/224/3221226996/index.m3u8
 吉林卫视,http://58.248.112.205:8006/GD_CUCC/G_JILIN-CQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHSKeM%2FnJizcqZgRu5kTtQyRSM%2B19aM2hw2IMIRHBBV72&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
 四川卫视,https://live.264788.xyz/channel/sichuanweishi4k?streamid=401bf692a1a8b91298f26077d53316d6&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
-天津卫视,http://222.169.85.8:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0
-宁夏卫视,https://live.264788.xyz/channel/ningxiaweishi?streamid=551474d02bee1c160e1692e22c45ddba&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
-安徽卫视,http://gmxw.7766.org:808/hls/40/index.m3u8
+天津卫视,http://58.248.112.205:8006/GD_CUCC/G_TIANJIN-CQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHaessbbY33u5MnZnHCFZZTIMgMwyeTsEM4M617I3YR8P&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
+宁夏卫视,https://live.264788.xyz/channel/ningxiaweishi?streamid=1b2952717a920173e66d4a348f9dcb5c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+安徽卫视,http://58.248.112.205:8006/GD_CUCC/G_ANHUI-CQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHfKoKW8pLH0L%2FBk2FrKutcNTsBzPp9x%2Bi0NFonroQm9c&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
 山东卫视,http://58.248.112.205:8006/GD_CUCC/G_SHANDONG-CQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHY%2BfIJoJ9xhIZtB7lTaNNRJ4NHMHVaPey3ntJx7niV8g&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
 山东教育卫视,http://111.12.102.68:6610/PLTV/77777777/224/3221225708/index.m3u8?
-山西卫视,https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3cd28d2&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+山西卫视,https://live.264788.xyz/channel/shanxiweishi?streamid=69e002ac7467d661ff7ad0671ed43f16&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 广西卫视,http://58.248.112.205:8006/GD_CUCC/G_GUANGXI-HQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHUIecLjXoLUiOhb4XqRrxOuRQN%2BYLDq5f9pmexwERDLi&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
 康巴卫视,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227027/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EkHMvBpWz4rccMxNvSRekpQ%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND
 延边卫视,http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8
@@ -310,8 +310,8 @@ CHC家庭影院,http://dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226462/in
 江西卫视,https://live.264788.xyz/channel/jiangxiweishi?streamid=555198f31caa33506ac6abb70d788959&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 河北卫视,http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8
 河南卫视,http://58.248.112.205:8006/GD_CUCC/G_HENAN-CQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHWZ%2Fm7n7CVTCrcobp4nZ6sZSM%2B19aM2hw2IMIRHBBV72&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
-浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8#http://ali-m-l.cztv.com/channels/lantian/channel01/1080p.m3u8
-海南卫视,http://120.76.248.139/live/bfgd/4200000473.m3u8
+浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel01/1080p.m3u8#http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+海南卫视,http://58.248.112.205:8006/GD_CUCC/G_HAINAN-HQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHTh7JGAu1YMGJ6XT%2FnqLPsRZEJK%2BpW4Fs700noHhVlGc&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
 湖北卫视,http://58.248.112.205:8006/GD_CUCC/G_HUBEI-CQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHc%2FzOJ%2F44TR7mqGS1%2Bw8V7hSM%2B19aM2hw2IMIRHBBV72&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
 湖南卫视,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
 甘肃卫视,http://58.248.112.205:8006/GD_CUCC/G_GANSU-HQ.m3u8?Authinfo=3iRp8RZG1d3hGsaPmj%2FtHQqvE61CmV4kFMWXpFeskG1SM%2B19aM2hw2IMIRHBBV72&p=GITV&area=GD_CUCC&mac=d4:38:44:a5:72:8b
@@ -451,7 +451,7 @@ NEW广东,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225791/index.m3
 大湾区卫视,http://t.061899.xyz/tl/tl.php?id=dwqws
 广东体育,http://r.jdshipin.com/LiYdg
 广东公共,http://218.13.14.6:60050/tsfile/live/1020_1.m3u8
-广东卫视,http://222.169.85.8:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
+广东卫视,https://txmov2.a.kwimgs.com/upic/2023/01/26/09/BMjAyMzAxMjYwOTE3NDVfNzM5MzQzNzIyXzk0NjI1OTUwNTA3XzBfMw==_b_B81ddda927d33445d544befd008e60109.mp4
 广东大湾区,http://222.128.55.152:9080/live/dwq.m3u8
 广东少儿,http://119.32.12.17:2901/udp/224.1.100.9:11111
 广东影视,http://119.32.12.17:2901/udp/224.1.100.11:11111
@@ -493,7 +493,7 @@ NEW广东,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225791/index.m3
 江苏地方频道,#genre#
 南京少儿,http://live.nbs.cn/channels/njtv/sepd/nbs23.m3u8
 南京教科,http://nklive.nbs.cn/hls/75b3c462-b831-4de7-a34b-5d3221db2069/index.m3u8
-南京新闻综合,http://live.nbs.cn/channels/njtv/xwzh/m3u8:500k/live.m3u8
+南京新闻综合,http://nklive.nbs.cn/hls/d511bc9d-a694-4453-b3a2-4fc842cc97a1/index.m3u8
 宿迁公共,http://223.110.245.153/ott.js.chinamobile.com/PLTV/3/224/3221226939/index.m3u8
 徐州1HD,http://223.110.245.165/ott.js.chinamobile.com/PLTV/3/224/3221225945/index.m3u8
 徐州2HD,http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221225947/index.m3u8
@@ -572,3 +572,13 @@ V Paradise,http://akariko.netgenx.site/stream/jp/v_paradise_nsfw/stream-output.m
 アイドル・グラビア,https://cdn-apne1.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-gravurecmaf-rakutenjp/playlist.m3u8
 セクシーエンタメチャンネル,https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-rvariety-cmaf-rakutenjp/playlist.m3u8
 刺激ストロング,https://cdn-apne1.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-shigekicmaf-rakutenjp/playlist.m3u8
+彩虹E台,http://194.147.100.152/jsy/p3.php?id=f6Lnwc32qfFmCq5_-cvm3A&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+彩虹K頻道,http://194.147.100.152/jsy/p3.php?id=C238w532yoL_QoDPwB8w3w&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+彩虹電影,http://194.147.100.152/jsy/p3.php?id=P-nD0kzPpguYKxxO7797Vg&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+松視1台,http://194.147.100.152/jsy/p3.php?id=IzR52QRYkoUVOExtaa8KoQ&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+松視2台,http://194.147.100.152/jsy/p3.php?id=sJpar3YzhVGxJalMQFv8qw&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+松視3台,http://194.147.100.152/jsy/p3.php?id=dcYlOHHT5qWdqjFVecDWMg&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+松視4台,http://194.147.100.152/jsy/p3.php?id=6H7QmZfdwUhXI7AvKyOQ8w&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+潘朵啦玩美台,http://194.147.100.152/jsy/p3.php?id=7H8_SDosV8jie2Uoa5ooqA&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+潘朵啦粉紅台,http://194.147.100.152/jsy/p3.php?id=jLVKN188UYYg4eUQtdHZFg&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg
+香蕉台HD,http://194.147.100.152/jsy/p3.php?id=8Pr81iQetvuPhkQJpCx0SQ&uid=l1.S1daZ679GEXxosu2lG7DEqMUQ4dG8ti7yxmfIo9nF2itmccN1eg

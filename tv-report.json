@@ -3,17 +3,17 @@
     "港澳台": {
       "channels": 167,
       "with_lines": 167,
-      "lines": 180
+      "lines": 181
     },
     "中央": {
       "channels": 109,
       "with_lines": 109,
-      "lines": 112
+      "lines": 111
     },
     "卫视": {
       "channels": 48,
       "with_lines": 48,
-      "lines": 51
+      "lines": 49
     },
     "4K频道": {
       "channels": 24,
@@ -56,13 +56,13 @@
       "lines": 6
     },
     "测试频道": {
-      "channels": 6,
-      "with_lines": 6,
-      "lines": 6
+      "channels": 16,
+      "with_lines": 16,
+      "lines": 16
     }
   },
-  "total_channels": 605,
-  "total_lines": 584,
+  "total_channels": 615,
+  "total_lines": 592,
   "sources": [
     "https://iptv-org.github.io/iptv/countries/cn.m3u",
     "https://iptv-org.github.io/iptv/countries/hk.m3u",
@@ -83,7 +83,9 @@
     "https://raw.githubusercontent.com/Jsan-PC/IPTV_JP/main/jp.m3u",
     "https://raw.githubusercontent.com/skinred78/jp-iptv-epg/main/JP_Categories.m3u",
     "https://raw.githubusercontent.com/lonlon111/ip_lon/main/jp_fil.m3u",
-    "https://raw.githubusercontent.com/lonlon111/ip_lon/main/JP_Z.m3u"
+    "https://raw.githubusercontent.com/lonlon111/ip_lon/main/JP_Z.m3u",
+    "https://raw.githubusercontent.com/jinzhe333/huashijie-share/main/huashijie.m3u|only:台湾松视台",
+    "https://raw.githubusercontent.com/TaoXG/TV/main/zb.txt|only:台湾松视台"
   ],
   "top": 5,
   "checked": true,
@@ -219,11 +221,9 @@
       "group": "港澳台",
       "name": "HOY TV (1080p) [Geo-blocked]",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -463,12 +463,12 @@
       "group": "港澳台",
       "name": "TVB Plus",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "港澳台",
@@ -606,12 +606,12 @@
       "group": "港澳台",
       "name": "TVB星河",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "港澳台",
@@ -1515,9 +1515,11 @@
       "group": "港澳台",
       "name": "澳视澳门",
       "resolutions": [
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -1736,11 +1738,13 @@
       "name": "翡翠台",
       "resolutions": [
         "3840x2160",
+        "3840x2160",
         "1920x1080",
         "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -1763,12 +1767,12 @@
       "group": "港澳台",
       "name": "翡翠台北美版",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "港澳台",
@@ -1961,10 +1965,10 @@
       "group": "中央",
       "name": "CCTV+ 1 (600p) [Not 24/7]",
       "resolutions": [
-        "1280x600"
+        "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -1972,7 +1976,7 @@
       "group": "中央",
       "name": "CCTV+ 2 (600p) [Not 24/7]",
       "resolutions": [
-        "1280x600"
+        "?x?"
       ],
       "status": [
         "ok"
@@ -1983,12 +1987,12 @@
       "group": "中央",
       "name": "CCTV-1 (720p)",
       "resolutions": [
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "中央",
@@ -2027,11 +2031,9 @@
       "group": "中央",
       "name": "CCTV-13 (720p)",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -3015,7 +3017,7 @@
         "?x?"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -3199,16 +3201,12 @@
       "group": "卫视",
       "name": "东方卫视",
       "resolutions": [
-        "1920x1080",
-        "1920x1080",
-        "1920x1080"
+        "?x?"
       ],
       "status": [
-        "ok",
-        "ok",
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "卫视",
@@ -3327,7 +3325,7 @@
         "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -3382,7 +3380,7 @@
         "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -3404,7 +3402,7 @@
         "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -3549,7 +3547,7 @@
         "?x?"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -4243,10 +4241,10 @@
       "group": "国外新闻",
       "name": "Bloomberg Asia",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -4455,7 +4453,7 @@
         "544x480"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
       "fallback": true
     },
@@ -4619,7 +4617,7 @@
       "group": "国外新闻",
       "name": "Euronews Bulgaria",
       "resolutions": [
-        "?x?"
+        "720x576"
       ],
       "status": [
         "ok"
@@ -4721,9 +4719,9 @@
         "1920x1080"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "国外新闻",
@@ -5491,7 +5489,7 @@
         "?x?"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -5502,7 +5500,7 @@
         "?x?"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -5810,7 +5808,7 @@
         "?x?"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -5821,7 +5819,7 @@
         "?x?"
       ],
       "status": [
-        "suspect"
+        "ok"
       ],
       "fallback": true
     },
@@ -6195,9 +6193,9 @@
         "1920x1080"
       ],
       "status": [
-        "ok"
+        "suspect"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "马来西亚频道",
@@ -6319,6 +6317,116 @@
         "suspect"
       ],
       "fallback": true
+    },
+    {
+      "group": "测试频道",
+      "name": "彩虹E台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "彩虹K頻道",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "彩虹電影",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "松視1台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "松視2台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "松視3台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "松視4台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "潘朵啦玩美台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "潘朵啦粉紅台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "香蕉台HD",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
     }
   ],
   "files": [

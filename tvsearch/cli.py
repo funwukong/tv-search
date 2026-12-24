@@ -24,6 +24,12 @@ from . import core
 def load_sources(specs, allow_private=False):
     sources, raw = [], {}
     for i, spec in enumerate(specs):
+        # 源限定分类：<地址>|only:<内部分类>，只取该分类台（如 huashijie
+        # 只取台湾松视系列，不让整源其他分组污染既有分类口径）
+        only_group = ""
+        if "|only:" in spec:
+            spec, only_group = spec.rsplit("|only:", 1)
+            spec, only_group = spec.strip(), only_group.strip()
         sid = f"s{i+1}"
         try:
             if spec.startswith(("http://", "https://")):
@@ -39,6 +45,9 @@ def load_sources(specs, allow_private=False):
             continue
         sources.append({"id": sid, "name": spec, "enabled": True})
         raw[sid] = core.parse_subscription(text)
+        if only_group:
+            raw[sid] = [rc for rc in raw[sid]
+                        if core.classify(rc.name, rc.group) == only_group]
         print(f"源 {spec}: {len(raw[sid])} 条", file=sys.stderr)
     if not sources:
         raise SystemExit("全部订阅源拉取失败")
@@ -106,9 +115,12 @@ def stats(channels, limit=5):
     out = {}
     for g in core.TARGET_GROUPS:
         chs = [c for c in channels if c["group"] == g]
-        out[core.display_group(g)] = {"channels": len(chs),
-                  "with_lines": sum(1 for c in chs if core.output_lines(c, limit)),
-                  "lines": sum(len(core.output_lines(c, limit)) for c in chs)}
+        # 日本成人台/台湾松视台同显示「测试频道」，统计累加不覆盖
+        d = out.setdefault(core.display_group(g),
+                           {"channels": 0, "with_lines": 0, "lines": 0})
+        d["channels"] += len(chs)
+        d["with_lines"] += sum(1 for c in chs if core.output_lines(c, limit))
+        d["lines"] += sum(len(core.output_lines(c, limit)) for c in chs)
     return out
 
 def _atomic_write(path: pathlib.Path, text: str):

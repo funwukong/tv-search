@@ -20,12 +20,12 @@ UA_DEFAULT = "Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 Chrome/120 
 # 用户指定分类，顺序即输出顺序；其他/测试频道只作内部标记，输出时过滤。
 GROUP_ORDER = ["港澳台", "中央", "卫视", "4K频道", "国外新闻", "广东地方频道",
                "上海地方频道", "江苏地方频道", "湖南地方频道",
-               "新加坡频道", "马来西亚频道", "日本成人台", "其他", "测试频道"]
-TARGET_GROUPS = GROUP_ORDER[:12]
-# 成人频道列为「测试频道」：内部分类仍为日本成人台（与泛成人测试口径区分、
-# 保证只输出日本成人台），对外显示名（m3u group-title/txt 分组/报告/搜索）
-# 一律「测试频道」。
-DISPLAY_GROUP_NAMES = {"日本成人台": "测试频道"}
+               "新加坡频道", "马来西亚频道", "日本成人台", "台湾松视台", "其他", "测试频道"]
+TARGET_GROUPS = GROUP_ORDER[:13]
+# 成人频道列为「测试频道」：内部分类仍为日本成人台/台湾松视台（与泛成人
+# 测试口径区分、保证只输出指定成人台），对外显示名（m3u group-title/txt
+# 分组/报告/搜索）一律「测试频道」。
+DISPLAY_GROUP_NAMES = {"日本成人台": "测试频道", "台湾松视台": "测试频道"}
 
 
 def display_group(group: str) -> str:
@@ -38,7 +38,7 @@ MIN_RESOLUTION_GROUPS = {
     **{g: (1920, 1080) for g in ("中央", "卫视", "广东地方频道", "上海地方频道",
                                  "江苏地方频道", "湖南地方频道")},
     **{g: (1280, 720) for g in ("港澳台", "4K频道", "国外新闻",
-                                "新加坡频道", "马来西亚频道", "日本成人台")},
+                                "新加坡频道", "马来西亚频道", "日本成人台", "台湾松视台")},
 }
 MIN_HEIGHT_GROUPS = {g: v[1] for g, v in MIN_RESOLUTION_GROUPS.items()}
 UNTESTABLE_SCHEMES = {"udp", "rtp", "rtsp", "rtmp", "mms", "p2p", "sop"}
@@ -356,7 +356,15 @@ _CCTV_DESC = ("综合", "财经", "综艺", "中文国际", "体育", "电影", 
               "农村", "国防军事", "奥林匹克")
 
 
+_TRAD2SIMP = str.maketrans({"視": "视", "電": "电", "頻": "频", "紅": "红",
+                            "臺": "台", "灣": "湾", "驚": "惊", "艷": "艳",
+                            "國": "国", "際": "际", "鳳": "凤", "衛": "卫",
+                            "廣": "广", "東": "东", "門": "门", "澳": "澳"})
+
+
 def normalize_name(name: str) -> str:
+    # 繁简同台合并（松視1台=松视1台、彩虹電影=彩虹电影）
+    name = (name or "").translate(_TRAD2SIMP)
     # 只剥分辨率/状态括号（720p/Geo-blocked 等）；国家括号保留，
     # 防 Channel 5 (Ukraine) 与新加坡 Channel 5 误合并
     n = re.sub(r"[（(【\[]([^）)】\]]*)[）)】\]]",
@@ -448,11 +456,27 @@ def _is_japanese_adult(name: str, raw_group: str = "") -> bool:
     return japan_ctx and adult_ctx
 
 
+# 台湾松视系列台（18+，列为测试频道）：松视/松視1-4台及同系列彩虹E/K/电影、
+# 潘朵啦/潘多拉玩美/完美/粉红、惊艳台、香蕉台。欧美版是国外成人台冒名、
+# 松视天美是另一系列，均不进本组；松潘/松阳等地方台不误伤（只认松视/松視）。
+_TW_SONGSHI_KW = ("松视", "松視", "彩虹e", "彩虹k", "彩虹电影", "彩虹電影",
+                  "潘朵啦", "潘朵拉", "潘多拉玩美", "潘多拉完美", "潘多拉粉红",
+                  "潘多拉粉紅", "惊艳台", "驚艷台", "惊艳成人", "驚艷成人", "香蕉台")
+_TW_SONGSHI_EXCEPT = ("欧美", "歐美", "天美")
+
+
+def _is_taiwan_songshi(name: str, raw_group: str = "") -> bool:
+    nl = (name or "").lower()
+    if any(k in nl for k in _TW_SONGSHI_EXCEPT):
+        return False
+    return any(k in nl for k in _TW_SONGSHI_KW)
+
+
 def classify(name: str, raw_group: str = "") -> str:
     """归入指定分类之一；不属返回「其他」，泛成人/测试返回「测试频道」（不输出）；
-    日本成人台单独分组输出（18+）。
+    日本成人台/台湾松视台单独分组输出（18+，显示名测试频道）。
 
-    判定顺序：日本成人台 > 测试 > 广东地方 > 4K > 中央 > 港澳台 >
+    判定顺序：日本成人台/台湾松视台 > 测试 > 广东地方 > 4K > 中央 > 港澳台 >
     卫视(台名带卫视) > 新加坡 > 马来西亚 > 上海/江苏/湖南地方 > 国外新闻。
     广东卫视/深圳卫视归广东地方（既有口径）；东方/江苏/湖南卫视不归地方、
     留卫视组；4K 在中央之前：CCTV-4K 归 4K频道；CNA 归新加坡频道。
@@ -465,6 +489,8 @@ def classify(name: str, raw_group: str = "") -> str:
         and not any(k in nl for k in ("18+", "18＋", "18禁", "情色", "adult", "测试频道", "測試頻道")))
     if _is_japanese_adult(name, g):
         return "日本成人台"
+    if _is_taiwan_songshi(name, g):
+        return "台湾松视台"
     if any(k.lower() in gl for k in _TEST_KW) or name_hit:
         return "测试频道"
     probe = f"{name} {g}".upper()
@@ -522,13 +548,13 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                 ch = {"key": key, "name": rc.name, "group": group, "tvg_id": rc.tvg_id,
                       "logo": rc.logo, "lines": []}
                 channels[key] = ch
-            # 组别投票：日本成人台专名命中优先于泛成人测试口径；
-            # 测试频道一旦命中不被普通组覆盖；其余取更靠前的组
-            if group == "日本成人台":
-                ch["group"] = "日本成人台"
-            elif group == "测试频道" and ch["group"] != "日本成人台":
+            # 组别投票：成人专名（日本成人台/台湾松视台）命中优先于泛成人
+            # 测试口径；测试频道一旦命中不被普通组覆盖；其余取更靠前的组
+            if group in ("日本成人台", "台湾松视台"):
+                ch["group"] = group
+            elif group == "测试频道" and ch["group"] not in ("日本成人台", "台湾松视台"):
                 ch["group"] = "测试频道"
-            elif ch["group"] not in ("测试频道", "日本成人台") and \
+            elif ch["group"] not in ("测试频道", "日本成人台", "台湾松视台") and \
                     GROUP_ORDER.index(group) < GROUP_ORDER.index(ch["group"]):
                 ch["group"] = group
             if not ch["tvg_id"] and rc.tvg_id:
@@ -816,8 +842,8 @@ def _res_rank(line: dict) -> tuple:
 
 _DOMESTIC_GROUPS = {"港澳台", "中央", "卫视", "广东地方频道", "上海地方频道",
                     "江苏地方频道", "湖南地方频道"}
-# 日本成人台源为日本专源、台数少，每台保底 1 条（海外测不通不等于国内不活）
-_FALLBACK_GROUPS = _DOMESTIC_GROUPS | {"日本成人台"}
+# 日本成人台/台湾松视台台数少，每台保底 1 条（海外测不通不等于国内不活）
+_FALLBACK_GROUPS = _DOMESTIC_GROUPS | {"日本成人台", "台湾松视台"}
 
 
 def _fallback_line(ch: dict) -> list[dict]:
@@ -918,9 +944,9 @@ def render_txt(channels: list[dict], include_test: bool = False, limit: int = 5)
         lines = output_lines(ch, limit)
         if not lines:
             continue
-        if ch["group"] != cur_group:
-            cur_group = ch["group"]
-            parts.append(f"{display_group(cur_group)},#genre#")
+        if display_group(ch["group"]) != cur_group:
+            cur_group = display_group(ch["group"])
+            parts.append(f"{cur_group},#genre#")
         # 台名逗号/#genre# 此前撑破 txt 行（频道丢失或伪造分组）；
         # URL fragment 在 txt 里会被消费端切成伪线路，fragment 本就不发
         # 给服务器，去掉不影响播放。m3u 输出保留完整台名与 fragment。
