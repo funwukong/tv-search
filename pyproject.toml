@@ -1,0 +1,16 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+
+[project]
+name="tv-search"
+version="0.1.0"
+description="TV 搜索、测活、分类、每台最优5条路线（空壳无内置源）"
+requires-python=">=3.10"
+license={text="MIT"}
+
+[project.scripts]
+tvsearch="tvsearch.cli:main"
+
+[tool.setuptools.packages.find]
+include=["tvsearch*"]
