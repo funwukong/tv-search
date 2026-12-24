@@ -11,22 +11,31 @@
   1. 港澳台　2. 中央　3. 卫视　4. 4K频道　5. 国外新闻　6. 广东地方频道
   - 广东卫视/深圳卫视归广东地方频道；CCTV-4K 归 4K频道；CGTN 归中央。
 - **最优 5 条路线**：每台按 状态 → 速率余量 → 分辨率档 → 历史成功率 → 延迟 排序，只输出最优 5 条（`--top` 可改）；dead/未知不输出，不可测协议（udp/rtp 等）保留。
-- **双格式输出**：`live.m3u`（tvg-id/logo/group-title/请求头保留）+ `live.txt`（genre 分组）+ `report.json` 统计；`serve` 以 HTTP 提供订阅地址。
+- **搜索后生成订阅（一键）**：`subscribe` 搜索聚合 → 测活 → 六类分类 → 每台最优 5 条 → 写 `live.m3u`/`live.txt`/`report.json` → 起 serve 订阅端点并打印订阅地址；`search <关键词> --subscribe` 只把命中台生成订阅。`--no-serve` 只生成文件不常驻，`--token` 给订阅地址加令牌，`--public-url` 按域名/反代前缀打印对外地址。
+- **订阅地址形态**：`http://<本机IP>:34511/live.m3u` 与 `http://<本机IP>:34511/live.txt`（带令牌时 `?token=<令牌>`）；serve 只出这两个端点（+`/healthz`），不开目录列表，`report.json` 等其它路径 404，错令牌 403。
 
 ## 用法
 
 ```bash
-# 搜索（多源聚合）
-python -m tvsearch search 湖南 --source https://example.com/live.m3u --source ./local.txt
-python -m tvsearch search CCTV --source https://example.com/live.m3u --check
+# 一键：搜索聚合 → 测活 → 六类分类 → 最优 5 条 → 生成订阅地址/文件（常驻 serve）
+python -m tvsearch subscribe --source https://example.com/live.m3u --source ./local.txt
+# 打印订阅地址，填到播放器 / fnStream 直播订阅：
+#   http://<本机IP>:34511/live.m3u
+#   http://<本机IP>:34511/live.txt
+python -m tvsearch subscribe --source https://example.com/live.m3u --keyword 湖南 --token mytoken
+#   http://<本机IP>:34511/live.m3u?token=mytoken
+python -m tvsearch subscribe --source https://example.com/live.m3u --no-serve   # 只生成文件
+python -m tvsearch subscribe --source https://example.com/live.m3u --public-url https://tv.example.com
 
-# 测活 + 六类分类 + 每台最优 5 条，输出到 output/
-python -m tvsearch build --source https://example.com/live.m3u --source ./local.txt
+# 搜索（多源聚合）；加 --subscribe 搜索后直接生成订阅
+python -m tvsearch search 湖南 --source https://example.com/live.m3u --source ./local.txt
+python -m tvsearch search 湖南 --source https://example.com/live.m3u --subscribe
+
+# 只测活 + 六类分类 + 每台最优 5 条，输出文件到 output/（不 serve）
 python -m tvsearch build --source https://example.com/live.m3u --deep --top 5
 
-# 提供订阅地址给播放器 / fnStream 直播订阅
+# 把已生成的订阅目录提供订阅地址
 python -m tvsearch serve --dir output --port 34511
-# http://<本机IP>:34511/live.m3u
 ```
 
 内网订阅源需加 `--allow-private`（默认拦截私网防 SSRF）。

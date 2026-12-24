@@ -63,3 +63,69 @@ class SearchMergeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# ---------- 搜索后生成订阅 ----------
+import json, pathlib, tempfile, threading, urllib.error, urllib.request
+from http.server import ThreadingHTTPServer
+from tvsearch import cli
+
+class SubscriptionTest(unittest.TestCase):
+    def test_urls_forms(self):
+        urls = cli.subscription_urls(host="192.168.1.10", port=34511)
+        self.assertEqual(urls, [("订阅地址", "http://192.168.1.10:34511/live.m3u",
+                                 "http://192.168.1.10:34511/live.txt")])
+        urls = cli.subscription_urls(token="a b", public_url="https://tv.example.com/")
+        self.assertEqual(urls[0][1], "https://tv.example.com/live.m3u?token=a%20b")
+        self.assertEqual(urls[0][2], "https://tv.example.com/live.txt?token=a%20b")
+
+    def test_write_subscription_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = [ch("湖南卫视", "卫视", 8), ch("CCTV1", "中央", 2)]
+            report = cli.write_subscription(target, d, top=5, sources=["x"], keyword="湖南")
+            self.assertEqual(report["total_lines"], 7)  # 5 + 2
+            m3u = pathlib.Path(d, "live.m3u").read_text(encoding="utf-8")
+            self.assertEqual(m3u.count("#EXTINF"), 7)
+            self.assertIn("卫视,#genre#", pathlib.Path(d, "live.txt").read_text(encoding="utf-8"))
+            self.assertEqual(json.loads(pathlib.Path(d, "report.json").read_text())["keyword"], "湖南")
+            self.assertFalse(list(pathlib.Path(d).glob("*.tmp")))
+
+    def _serve(self, directory, token=""):
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), cli.make_handler(directory, token))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.shutdown); self.addCleanup(srv.server_close)
+        return f"http://127.0.0.1:{srv.server_address[1]}"
+
+    def test_serve_endpoints_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            pathlib.Path(d, "live.m3u").write_text("#EXTM3U\n", encoding="utf-8")
+            pathlib.Path(d, "live.txt").write_text("卫视,#genre#\n", encoding="utf-8")
+            pathlib.Path(d, "report.json").write_text("{}", encoding="utf-8")
+            base = self._serve(d)
+            with urllib.request.urlopen(base + "/live.m3u") as r:
+                self.assertEqual(r.status, 200)
+                self.assertIn("mpegurl", r.headers["Content-Type"])
+                self.assertEqual(r.read().decode(), "#EXTM3U\n")
+            with urllib.request.urlopen(base + "/live.txt") as r:
+                self.assertIn("卫视", r.read().decode())
+            for path in ("/report.json", "/../live.m3u", "/nope", "/live.m3u/extra"):
+                with self.assertRaises(urllib.error.HTTPError) as cm:
+                    urllib.request.urlopen(base + path)
+                self.assertEqual(cm.exception.code, 404, path)
+            req = urllib.request.Request(base + "/live.m3u", method="HEAD")
+            with urllib.request.urlopen(req) as r:
+                self.assertEqual(r.status, 200); self.assertEqual(r.read(), b"")
+            req = urllib.request.Request(base + "/live.m3u", data=b"x", method="POST")
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(req)
+            self.assertEqual(cm.exception.code, 405)
+
+    def test_serve_token(self):
+        with tempfile.TemporaryDirectory() as d:
+            pathlib.Path(d, "live.m3u").write_text("#EXTM3U\n", encoding="utf-8")
+            base = self._serve(d, token="secret1")
+            for path in ("/live.m3u", "/live.m3u?token=wrong"):
+                with self.assertRaises(urllib.error.HTTPError) as cm:
+                    urllib.request.urlopen(base + path)
+                self.assertEqual(cm.exception.code, 403, path)
+            with urllib.request.urlopen(base + "/live.m3u?token=secret1") as r:
+                self.assertEqual(r.status, 200)
