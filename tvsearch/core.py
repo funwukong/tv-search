@@ -17,9 +17,22 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 UA_DEFAULT = "Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-# 用户指定六类，顺序即输出顺序；其他/测试频道只作内部标记，输出时过滤。
-GROUP_ORDER = ["港澳台", "中央", "卫视", "4K频道", "国外新闻", "广东地方频道", "其他", "测试频道"]
-TARGET_GROUPS = GROUP_ORDER[:6]
+# 用户指定分类，顺序即输出顺序；其他/测试频道只作内部标记，输出时过滤。
+GROUP_ORDER = ["港澳台", "中央", "卫视", "4K频道", "国外新闻", "广东地方频道",
+               "上海地方频道", "江苏地方频道", "湖南地方频道",
+               "新加坡频道", "马来西亚频道", "其他", "测试频道"]
+TARGET_GROUPS = GROUP_ORDER[:11]
+# 中央/卫视/地方频道要 1920x1080 或以上，其他频道至少 1280x720：
+# 有达标线只输出达标线（最优5条）；无达标线时每台保底 1 条最高分辨率
+# 线路（海外测不通/测不出分辨率不等于国内不活，保底线国内网络可再试），
+# 报告中标注保底。
+MIN_RESOLUTION_GROUPS = {
+    **{g: (1920, 1080) for g in ("中央", "卫视", "广东地方频道", "上海地方频道",
+                                 "江苏地方频道", "湖南地方频道")},
+    **{g: (1280, 720) for g in ("港澳台", "4K频道", "国外新闻",
+                                "新加坡频道", "马来西亚频道")},
+}
+MIN_HEIGHT_GROUPS = {g: v[1] for g, v in MIN_RESOLUTION_GROUPS.items()}
 UNTESTABLE_SCHEMES = {"udp", "rtp", "rtsp", "rtmp", "mms", "p2p", "sop"}
 
 
@@ -330,16 +343,34 @@ _SUFFIX_RE = re.compile(r"[\s\-_·]*(高清|超清|标清|蓝光|HD|FHD|UHD|4K|8
 _BRACKET_RE = re.compile(r"[（(【\[][^）)】\]]*[）)】\]]")
 
 
+_CCTV_DESC = ("综合", "财经", "综艺", "中文国际", "体育", "电影", "军事", "农业",
+              "电视剧", "纪录", "科教", "戏曲", "新闻", "少儿", "音乐", "社会与法",
+              "农村", "国防军事", "奥林匹克")
+
+
 def normalize_name(name: str) -> str:
-    n = _BRACKET_RE.sub("", name or "").strip()
+    # 只剥分辨率/状态括号（720p/Geo-blocked 等）；国家括号保留，
+    # 防 Channel 5 (Ukraine) 与新加坡 Channel 5 误合并
+    n = re.sub(r"[（(【\[]([^）)】\]]*)[）)】\]]",
+               lambda m: "" if re.fullmatch(
+                   r"(?i)\d+p|geo-?blocked|not 24/7|hd|fhd|uhd|4k|8k|ipv6",
+                   m.group(1).strip()) else m.group(1), name or "").strip()
     n = re.sub(r"\s+", "", n)
     prev = None
     while prev != n:
         prev = n
         n = _SUFFIX_RE.sub("", n).strip()
+        # 蓝光1/高清2 等线路后缀是同一台多线路，不是不同台
+        n = re.sub(r"(蓝光|高清|超清|标清|HD|FHD)\d+$", "", n, flags=re.I).strip()
     # CCTV-5 / CCTV5 统一；保留 CCTV5+ 与 CCTV5 的区别
     n = re.sub(r"(?i)^CCTV[-_ ]?(\d+)", r"CCTV\1", n)
     n = re.sub(r"(?i)^CGTN[-_ ]?", "CGTN", n)
+    # CCTV13新闻 与 CCTV-13 (720p) 是同一台：剥 CCTV/CGTN 频道描述后缀
+    if re.match(r"(?i)^(CCTV|CGTN)", n):
+        for desc in sorted(_CCTV_DESC, key=len, reverse=True):
+            if n.endswith(desc) and len(n) > len(desc) + 4:
+                n = n[: -len(desc)]
+                break
     return n.upper() if re.fullmatch(r"[A-Za-z0-9+ ]+", n or "") else n
 
 
@@ -358,18 +389,36 @@ _GD_KW = ("广东", "廣東", "珠江", "南方卫视", "南方衛視", "大湾�
           "江门", "江門", "肇庆", "肇慶", "梅州", "汕尾", "河源", "阳江", "陽江", "清远",
           "清遠", "潮州", "揭阳", "揭陽", "云浮", "雲浮", "茂名", "韶关", "韶關", "岭南", "嶺南")
 _FOREIGN_NEWS_KW = ("CNN", "BBC", "FOX NEWS", "FOXNEWS", "NHK", "DW", "FRANCE 24", "FRANCE24",
-                    "AL JAZEERA", "ALJAZEERA", "半岛", "半島", "CNA", "SKY NEWS", "EURONEWS",
+                    "AL JAZEERA", "ALJAZEERA", "半岛", "半島", "SKY NEWS", "EURONEWS",
                     "BLOOMBERG", "CNBC", "ABC NEWS", "CBS NEWS", "NBC NEWS", "MSNBC",
                     "KBS WORLD", "ARIRANG", "RT NEWS", "CGTN", "国外新闻", "國外新聞",
                     "国际新闻", "國際新聞", "WORLD NEWS")
 # CGTN 属中央口径，下方中央判定在国外新闻之前，不会被国外新闻抢走。
+_SH_KW = ("上海", "SMG", "炫动", "第一财经", "东方影视", "东方财经", "哈哈少儿")
+_JS_KW = ("江苏", "南京", "苏州", "无锡", "常州", "徐州", "南通", "扬州", "盐城",
+          "淮安", "连云港", "泰州", "镇江", "宿迁")
+_HN_KW = ("湖南", "长沙", "株洲", "湘潭", "衡阳", "邵阳", "岳阳", "常德", "张家界",
+          "益阳", "郴州", "永州", "怀化", "娄底", "湘西", "芒果")
+_SG_KW = ("新加坡", "SINGAPORE", "MEDIACORP", "SURIA", "VASANTHAM")
+# CNA 须独立词（Tacna 含 cna 子串曾误归新加坡）；Channel 5/8/U 须台名主体
+# （Channel 5 (Ukraine) 不是新加坡台）；CH5/CH8/CHU 为新加坡台简称。
+_SG_RE = re.compile(r"(?i)(?<![A-Za-z])CNA(?![A-Za-z])"
+                    r"|^CHANNEL\s*(5|8|U)\s*(\(\d+p\)\s*)?$|^CH(5|8|U)\s*(\(\d+p\)\s*)?$"
+                    r"|(?<![0-9A-Za-z])(8频道|U频道|5频道)")
+_MY_KW = ("马来西亚", "MALAYSIA", "ASTRO", "NTV7", "8TV", "BERNAMA", "DIDIKTV",
+          "AWESOME TV", "SUKE", "ALHIJRAH", "BERITA RTM", "SUKAN RTM")
+# 裸 TV1/TV2/TV3/TV9 全球多国同名（TV3 Algeria、TV9 Bangla 曾误归马来西亚），
+# 只认带 Malaysia/马来西亚上下文的（_MY_KW 已覆盖）与 RTM 独立词。
+_MY_RE = re.compile(r"(?i)(?<![A-Za-z])RTM(?![A-Za-z])")
 
 
 def classify(name: str, raw_group: str = "") -> str:
-    """归入指定六类之一；不属六类返回「其他」，成人/测试返回「测试频道」（均不输出）。
+    """归入指定分类之一；不属返回「其他」，成人/测试返回「测试频道」（均不输出）。
 
-    判定顺序：测试 > 广东地方 > 4K > 中央 > 港澳台 > 国外新闻 > 卫视。
-    广东在卫视之前：广东卫视归广东地方频道；4K 在中央之前：CCTV-4K 归 4K频道。
+    判定顺序：测试 > 广东地方 > 4K > 中央 > 港澳台 > 卫视(台名带卫视) >
+    新加坡 > 马来西亚 > 上海/江苏/湖南地方 > 国外新闻。
+    广东卫视/深圳卫视归广东地方（既有口径）；东方/江苏/湖南卫视不归地方、
+    留卫视组；4K 在中央之前：CCTV-4K 归 4K频道；CNA 归新加坡频道。
     """
     g = (raw_group or "").strip()
     gl = g.lower()
@@ -384,15 +433,30 @@ def classify(name: str, raw_group: str = "") -> str:
         return "广东地方频道"
     if "4K" in probe or "UHD" in probe:
         return "4K频道"
-    if any(k in probe for k in ("CCTV", "CGTN", "央视", "中央")):
-        return "中央"
+    # 新加坡/马来西亚专名在港澳台之前（Astro 华语台源分组常写台湾，实为马来西亚）
+    if any(k.upper() in probe for k in _SG_KW) or _SG_RE.search(name or ""):
+        return "新加坡频道"
+    if any(k.upper() in probe for k in _MY_KW) or _MY_RE.search(name or ""):
+        return "马来西亚频道"
     if any(k.upper() in probe for k in _HKMT_KW):
         return "港澳台"
+    # 台名带卫视一律卫视组，在中央之前：源分组「央视卫视」曾把湖南/东方卫视
+    # 误归中央。广东/深圳/凤凰卫视已在上方归位；东方/江苏/湖南卫视不归地方。
+    if "卫视" in (name or "") or "衛視" in (name or ""):
+        return "卫视"
+    if any(k in probe for k in ("CCTV", "CGTN", "央视", "中央")):
+        return "中央"
+    if any(k.upper() in probe for k in _SH_KW):
+        return "上海地方频道"
+    if any(k.upper() in probe for k in _JS_KW):
+        return "江苏地方频道"
+    if any(k.upper() in probe for k in _HN_KW):
+        return "湖南地方频道"
     if any(k.upper() in probe for k in _FOREIGN_NEWS_KW):
         return "国外新闻"
     if "卫视" in probe or "衛視" in probe:
         return "卫视"
-    # 源分组直接写了六类名时兜底认领（台名无关键词的港澳台/国外新闻等）
+    # 源分组直接写了分类名时兜底认领（台名无关键词的港澳台/国外新闻等）
     for known in TARGET_GROUPS:
         if known in g:
             return known
@@ -681,14 +745,69 @@ def check_lines(lines: list[dict], concurrency: int = 32, per_host: int = 4,
 
 
 # ---------- 双格式输出 ----------
+_DOMESTIC_HOST_KW = ("cctv", "cntv", "myqcloud", "aliyuncs", "alicdn", "bdstatic",
+                     "miguvideo", "cmvideo", "bestv", "kankanews", "jstv",
+                     "1905.com", "chinamobile", "chinaunicom", "chinatelecom")
+_DOMESTIC_SRC_KW = ("fanmingming", "nthack", "vbskycn", "suxuang",
+                    "playlist_china", "countries/cn")
+
+
+def is_domestic_line(line: dict) -> bool:
+    """国内可达源优先：国内向订阅源或国内 CDN/运营商 host。
+    海外出口测不通不等于国内不活，保底与同分辨率排序时优先这类线路。"""
+    host = (urllib.parse.urlsplit(line.get("url", "")).hostname or "").lower()
+    if host.endswith(".cn") or any(k in host for k in _DOMESTIC_HOST_KW):
+        return True
+    src = (line.get("source_name") or "").lower()
+    return any(k in src for k in _DOMESTIC_SRC_KW)
+
+
+def _res_rank(line: dict) -> tuple:
+    """最高分辨率为主：分辨率降序 → 国内源优先 → 余量不足垫底 → 延迟。"""
+    margin = line.get("margin")
+    return (-(line.get("height") or 0), -(line.get("width") or 0),
+            0 if is_domestic_line(line) else 1,
+            1 if (margin is not None and margin < 1.0) else 0,
+            line.get("latency_ms") if line.get("latency_ms") is not None else 1e9)
+
+
+_DOMESTIC_GROUPS = {"港澳台", "中央", "卫视", "广东地方频道", "上海地方频道",
+                    "江苏地方频道", "湖南地方频道"}
+
+
+def _fallback_line(ch: dict) -> list[dict]:
+    """每台保底 1 条：ok 最高分辨率 > 不可测 > 可疑(国内/高分辨率优先) > 未知。
+    海外测活失败的国内台线路国内可能可播，保底保留最有希望的一条；
+    国外台保底须有据（测通过/不可测/国内源/已知分辨率），无据不凑数。"""
+    for status in ("ok", "untestable", "suspect", "unknown"):
+        cand = [l for l in ch["lines"] if l["status"] == status]
+        if status in ("suspect", "unknown") and ch.get("group") not in _DOMESTIC_GROUPS:
+            cand = [l for l in cand if is_domestic_line(l) or l.get("height")]
+        if cand:
+            return [sorted(cand, key=_res_rank)[0]]
+    return []
+
+
 def output_lines(ch: dict, limit: int = 5) -> list[dict]:
-    """最优线路：ok 按 line_rank2（状态→余量→分辨率→成功率→延迟）排序，
-    不可测保留、可疑且曾成功垫底，dead/未知不输出；每台最多 limit 条（默认最优 5 条）。"""
-    ok = [l for l in ch["lines"] if l["status"] == "ok"]
-    unt = sorted((l for l in ch["lines"] if l["status"] == "untestable"), key=line_rank2)
+    """最优线路：以最高分辨率为主排序，每台最多 limit 条（默认最优 5 条）。
+    中央/卫视/地方 >=1920x1080、其他 >=1280x720：有达标 ok 线只输出达标线；
+    无达标线保底 1 条最高分辨率线。每台至少保底 1 条（见 _fallback_line）。"""
+    if limit <= 0:
+        return []
+    spec = MIN_RESOLUTION_GROUPS.get(ch.get("group", ""))
+    if spec:
+        ok_hd = [l for l in ch["lines"] if l["status"] == "ok"
+                 and (l.get("width") or 0) >= spec[0]
+                 and (l.get("height") or 0) >= spec[1]]
+        if ok_hd:
+            return sorted(ok_hd, key=_res_rank)[:limit]
+        return _fallback_line(ch)
+    ok = sorted((l for l in ch["lines"] if l["status"] == "ok"), key=_res_rank)
+    unt = sorted((l for l in ch["lines"] if l["status"] == "untestable"), key=_res_rank)
     sus = sorted((l for l in ch["lines"] if l["status"] == "suspect" and l.get("last_ok")),
-                 key=line_rank2)
-    return (sorted(ok, key=line_rank2) + unt + sus)[:max(0, limit)]
+                 key=_res_rank)
+    out = (ok + unt + sus)[:limit]
+    return out if out else _fallback_line(ch)
 
 
 def best_lines(ch: dict, limit: int = 5) -> list[dict]:
@@ -697,7 +816,7 @@ def best_lines(ch: dict, limit: int = 5) -> list[dict]:
 
 
 def target_channels(channels: list[dict]) -> list[dict]:
-    """只保留指定六类，按六类顺序+台名排序。"""
+    """只保留指定分类，按分类顺序+台名排序。"""
     out = [c for c in channels if c.get("group") in TARGET_GROUPS and not c.get("hidden")]
     out.sort(key=lambda c: (TARGET_GROUPS.index(c["group"]), c["name"]))
     return out
@@ -959,6 +1078,103 @@ def deep_check_lines(lines: list[dict], concurrency: int = 4,
     if todo:
         with ThreadPoolExecutor(max_workers=max(1, min(concurrency, 8))) as pool:
             futs = {pool.submit(deep_check_line, l, timeout, allow_private): k
+                    for k, l in todo}
+            for fut, k in futs.items():
+                try:
+                    seen[k] = fut.result()
+                except Exception as e:
+                    seen[k] = {"deep_at": int(time.time()), "deep_error": str(e)[:200]}
+    return [dict(seen[(l["url"], tuple(sorted((l.get("headers") or {}).items())))])
+            for l in lines]
+
+
+def resolution_check_line(line: dict, timeout: float = 10.0,
+                          allow_private: bool = False) -> dict:
+    """轻量分辨率实测（中央/卫视 >=1080p 门槛用）：主清单取最高档变体，
+    变体声明分辨率与分片 ffprobe 实测取其一（ffprobe 优先）；媒体清单/直链
+    下载限量分片 ffprobe。只更新分辨率字段，不改 L1 status。"""
+    now = int(time.time())
+    url = line["url"]
+    scheme = urllib.parse.urlsplit(url).scheme.lower()
+    if scheme not in ("http", "https"):
+        return {"deep_at": now, "deep_error": f"{scheme} 协议不可测分辨率"}
+    headers = line.get("headers") or {}
+    meta: dict = {}
+    try:
+        status, rheaders, body, final, _ = http_get(
+            url, headers, timeout=timeout, max_bytes=512 * 1024,
+            allow_private=allow_private, range_bytes=256 * 1024,
+            truncate=True, media_stop_bytes=256 * 1024)
+        if status >= 400:
+            raise ValueError(f"HTTP {status}")
+        seg_url, seg_body = "", b""
+        if _is_playlist(body, final, rheaders.get("content-type", "")):
+            text = body.decode("utf-8", "ignore")
+            if "#EXTM3U" not in text[:64]:
+                raise ValueError("清单内容异常")
+            variants = parse_variants(text, final)
+            if variants:
+                best = max(variants, key=lambda v: (v["height"], v["bandwidth"]))
+                meta = {"width": best["width"], "height": best["height"],
+                        "codec": _codec_name(best["codecs"]),
+                        "fps": round(best["fps"], 2) if best["fps"] else 0,
+                        "bitrate_kbps": best["bandwidth"] // 1000 if best["bandwidth"] else 0}
+                if best["height"]:
+                    # 变体已声明分辨率，不再下分片（省流量、少误杀）
+                    return {"width": meta["width"] or None, "height": meta["height"],
+                            "codec": meta["codec"], "fps": meta["fps"] or None,
+                            "bitrate_kbps": meta["bitrate_kbps"] or None,
+                            "deep_at": now, "deep_error": ""}
+                s2, _h2, b2, f2, _ = http_get(best["url"], headers, timeout=timeout,
+                                              max_bytes=512 * 1024,
+                                              allow_private=allow_private, truncate=True)
+                if s2 >= 400:
+                    raise ValueError(f"变体清单 HTTP {s2}")
+                seg_url = _pick_segment(b2.decode("utf-8", "ignore"), f2)
+            else:
+                seg_url = _pick_segment(text, final)
+            if not seg_url:
+                raise ValueError("清单无分片")
+        else:
+            seg_body = body
+        if not seg_body:
+            s3, _h3, seg_body, _f3, _ = http_get(
+                seg_url, headers, timeout=timeout, max_bytes=768 * 1024,
+                allow_private=allow_private, range_bytes=768 * 1024,
+                truncate=True, media_stop_bytes=768 * 1024)
+            if s3 >= 400:
+                raise ValueError(f"分片 HTTP {s3}")
+        if not _media_magic_ok(seg_body):
+            raise ValueError("分片内容非媒体数据")
+        probed = ffprobe_bytes(seg_body)
+        out = dict(meta)
+        for k, v in probed.items():
+            if v:
+                out[k] = v
+        if not out.get("height"):
+            return {"deep_at": now, "deep_error": "分辨率未知（无 ffprobe 或分片无视频流）"}
+        return {"width": out.get("width") or None, "height": out["height"],
+                "codec": out.get("codec") or "", "fps": out.get("fps") or None,
+                "bitrate_kbps": out.get("bitrate_kbps") or None,
+                "deep_at": now, "deep_error": ""}
+    except Exception as e:
+        return {"deep_at": now, "deep_error": str(e)[:200]}
+
+
+def resolution_check_lines(lines: list[dict], concurrency: int = 8,
+                           timeout: float = 10.0,
+                           allow_private: bool = False) -> list[dict]:
+    """分辨率实测并发（同 URL 只测一次、结果回填全部）。"""
+    seen: dict[tuple, dict] = {}
+    todo = []
+    for l in lines:
+        k = (l["url"], tuple(sorted((l.get("headers") or {}).items())))
+        if k not in seen:
+            seen[k] = {}
+            todo.append((k, l))
+    if todo:
+        with ThreadPoolExecutor(max_workers=max(1, min(concurrency, 16))) as pool:
+            futs = {pool.submit(resolution_check_line, l, timeout, allow_private): k
                     for k, l in todo}
             for fut, k in futs.items():
                 try:

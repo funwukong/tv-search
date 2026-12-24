@@ -1,0 +1,6226 @@
+{
+  "groups": {
+    "港澳台": {
+      "channels": 167,
+      "with_lines": 167,
+      "lines": 181
+    },
+    "中央": {
+      "channels": 109,
+      "with_lines": 109,
+      "lines": 112
+    },
+    "卫视": {
+      "channels": 48,
+      "with_lines": 48,
+      "lines": 49
+    },
+    "4K频道": {
+      "channels": 19,
+      "with_lines": 19,
+      "lines": 20
+    },
+    "国外新闻": {
+      "channels": 113,
+      "with_lines": 95,
+      "lines": 96
+    },
+    "广东地方频道": {
+      "channels": 28,
+      "with_lines": 28,
+      "lines": 28
+    },
+    "上海地方频道": {
+      "channels": 17,
+      "with_lines": 17,
+      "lines": 17
+    },
+    "江苏地方频道": {
+      "channels": 32,
+      "with_lines": 32,
+      "lines": 32
+    },
+    "湖南地方频道": {
+      "channels": 20,
+      "with_lines": 20,
+      "lines": 20
+    },
+    "新加坡频道": {
+      "channels": 15,
+      "with_lines": 13,
+      "lines": 13
+    },
+    "马来西亚频道": {
+      "channels": 7,
+      "with_lines": 6,
+      "lines": 6
+    }
+  },
+  "total_channels": 575,
+  "total_lines": 574,
+  "sources": [
+    "https://iptv-org.github.io/iptv/countries/cn.m3u",
+    "https://iptv-org.github.io/iptv/countries/hk.m3u",
+    "https://iptv-org.github.io/iptv/countries/tw.m3u",
+    "https://iptv-org.github.io/iptv/countries/mo.m3u",
+    "https://iptv-org.github.io/iptv/categories/news.m3u",
+    "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_china.m3u8",
+    "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_hong_kong.m3u8",
+    "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_taiwan.m3u8",
+    "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
+    "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+    "https://raw.githubusercontent.com/nthack/IPTVM3U/master/All.m3u",
+    "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+    "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
+    "https://iptv-org.github.io/iptv/countries/sg.m3u",
+    "https://iptv-org.github.io/iptv/countries/my.m3u"
+  ],
+  "top": 5,
+  "checked": true,
+  "deep": false,
+  "keyword": "",
+  "min_resolution": {
+    "中央/卫视/地方": "1920x1080",
+    "其他": "1280x720"
+  },
+  "hd_channels": [
+    {
+      "group": "港澳台",
+      "name": "AMC电影台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "CAT电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "DAZN体育1",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "DAZN体育2",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "ELEVEN体育1",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "ELEVEN体育2",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "ELEVEN体育3",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "FTV News (民視新聞台) Ⓨ",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "FTV One (民視第一台)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "FTV Taiwan (民視台灣台)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "HOY Infotainment (1080p) [Geo-blocked]",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "HOY TV (1080p) [Geo-blocked]",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "HOY TV Ⓖ",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "HOY78",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "HOY资讯台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "J2",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "MOMO TV",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "NOW NEWS",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "PTS (公視主頻) Ⓨ",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "PTS Taigi (公視台語台) Ⓨ Ⓖ",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "RHK 31",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "RHK 32",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "RTHK TV 31 (1080p) [Geo-blocked]",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "RTHK TV 32 (1080p) [Geo-blocked]",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "RTHK TV 33 (1080p) [Geo-blocked]",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "RTHK TV 34 (1080p) [Geo-blocked]",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "RTHK TV 35 (1080p) [Geo-blocked]",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "RTHK31",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "RTHK32",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "TTV News (台視新聞台) Ⓨ",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB Finance (Sports & Information Channel)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB J1",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB News Channel",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB Plus",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "TVBS News [Geo-blocked]",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVBS-Asia (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "TVBS新聞",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVBS新闻台",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "TVBS欢乐台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB娱乐新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB娱乐新闻台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB无线新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB无线新闻（备用）",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB无线明珠",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB无线星河",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB明珠台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB星河",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB生活台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB翡翠台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "TVB翡翠台（备用）",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "VIUTV1",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "Viu6",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "ViuTV",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "ViuTV (1080i)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "ViuTVsix",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "iHOY 爱历史",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "iNews新闻台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "三立Live新聞",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "三立戏剧",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "三立新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "三立综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "三立都会",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "东森戏剧",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "东森新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "东森洋片",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "东森电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "东森综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "东森财经",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "东森超视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "中天亚洲台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "中天娱乐",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "中天新聞",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "中天新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "中视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "中视新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "中视菁采",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "亚洲武侠",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "人间卫视",
+      "resolutions": [
+        "1280x720",
+        "1280x720"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "八大戏剧台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "八度空间",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰中文",
+      "resolutions": [
+        "1920x1080",
+        "1280x720"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰中文台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰卫视台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰卫视蓝光1",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰资讯",
+      "resolutions": [
+        "1920x1080",
+        "1280x720"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰资讯台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰香港台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "凤凰香港蓝光1",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080",
+        "1280x720"
+      ],
+      "status": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "千禧经典",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "千禧经典台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "华丽翡翠台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "华视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "华视新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "南国都市",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "台湾+",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "台視新聞",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "台视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "台视新闻",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "大爱1台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "大爱2台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "大立电视台",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "天映经典",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "天映频道",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "寰宇新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "年代新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "无线新闻",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "无线新闻台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "明珠台",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "星光影视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "星空卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "星空国际",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "有线新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "東森新聞",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "民視新聞",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "民視無線台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "民视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "民视台湾台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "民视影剧台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "民视新闻台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "民视第一台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "民视综艺台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "海峡卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "港台电视31",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "港台电视32",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "澳亚卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "澳视卫星",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "澳视澳门",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "澳视综艺",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "澳门体育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "澳门卫视",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "澳门奥视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "澳门综艺",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "澳门葡语",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "澳门资讯",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "爱奇艺",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "特种兵之火凤凰",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "环球电视",
+      "resolutions": [
+        "1280x702"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "番薯台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "纬来体育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "纬来日本",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "纬来电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "纬来精采",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "纬来育乐",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "美亚C+",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "美亚电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "美亚电影台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "翡翠台",
+      "resolutions": [
+        "3840x2160",
+        "3840x2160",
+        "1920x1080",
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "翡翠台 backup",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "翡翠台北美版",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "翡翠明珠台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "耀才财经",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "莲花卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "華視新聞",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "靖天电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "非凡新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "untestable"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "韩国电影1",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "韩国电影2",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "港澳台",
+      "name": "香港C+蓝光",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "香港卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "龙华偶像",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "龙华卡通",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "龙华戏剧",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "龙华日韩",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "龙华洋片",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "龙华电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "港澳台",
+      "name": "龙华经典",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV+ 1 (600p) [Not 24/7]",
+      "resolutions": [
+        "1280x600"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV+ 2 (600p) [Not 24/7]",
+      "resolutions": [
+        "1280x600"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-1 (720p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-10 (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-11 (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-12 (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-13 (720p)",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-14 HD (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-15 (720p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-16 HD (1080p)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-17 HD (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-17 农业农村",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-2 (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-3 (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-4 中文国际",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-4 中文国际（亚）",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-4 中文国际（欧）",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-4 中文国际（美） Ⓢ",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-4K HD (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-5 体育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-5+ (1080p)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-5+ 体育赛事",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-6 [Geo-blocked]",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-7 (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-8 (720p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-9 (576i)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-9 纪录",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Billiards (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Culture of Quality SD (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Golf & Tennis (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Health (1080p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Nostalgia Theater (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Storm Football (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Storm Music (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Storm Theater (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-The First Theater (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Weapon & Technology (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-Women's Fashion SD (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-World Geography SD (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-世界地理",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-兵器科技",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-卫生健康",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-央视台球",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-央视高网",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-女性时尚",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-怀旧剧场",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-文化精品",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-电视指南",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-第一剧场",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-风云剧场",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-风云足球",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV-风云音乐",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV4欧洲",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV4美洲",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV6",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV中学生",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV发现之旅",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV怀旧剧场",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV文化精品",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV第一剧场",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CCTV老故事",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CETV-1 综合教育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CETV-2 空中课堂",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CETV-3 教育服务",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CETV-4 职业教育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CGTN (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CGTN Arabic (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CGTN Documentary",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CGTN French (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CGTN Russian (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CGTN Spanish (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CGTN Русский",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CGTN俄语",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CGTN法语",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CGTN纪录",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CGTN英语",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CGTN西语",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CGTN记录",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CGTN阿语",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "CHC动作电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "CHC家庭影院",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "七彩戏剧",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "上海外语",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "上海新闻综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "上海第一财经",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "上海纪实",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "上视纪实人文",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "东方影视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "中国交通FHD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "中国天气",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "乐游",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "优漫卡通",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "兵器科技",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "劲爆体育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "北京新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "四海钓鱼",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "山东教育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "支持作者",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "中央",
+      "name": "欢笑剧场4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "法治天地",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "游戏风云",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "熊猫直播",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "直播中国",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "美国l 美国中央台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "金鹰纪实",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "韩国lKCTV中央台",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "韩国韩国中央",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "风云剧场",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "中央",
+      "name": "魅力足球",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "三沙卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "上海卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "东南卫视",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "卫视",
+      "name": "东方卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "中国教育1台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "中国教育2台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "中国教育3台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "中国教育4台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "云南卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "亚旅卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "亚美卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "兵团卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "内蒙卫视超清2",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "内蒙古卫视",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "卫视",
+      "name": "农林卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "北京卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "厦门卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "吉林卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "四川卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "天津卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "宁夏卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "安徽卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "山东卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "山东教育卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "山西卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "广西卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "康巴卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "延边卫视",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "新疆卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "江苏卫视",
+      "resolutions": [
+        "3840x2160"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "卫视",
+      "name": "江西卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "河北卫视",
+      "resolutions": [
+        "960x540"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "河南卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "浙江卫视",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "卫视",
+      "name": "海南卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "湖北卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "湖南卫视",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "卫视",
+      "name": "甘肃卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "華藏衛視",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "蒙语卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "西藏卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "贵州卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "辽宁卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "重庆卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "陕西卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "青海卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "黑龙江卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "卫视",
+      "name": "龙江卫视蓝光1",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "2025年春晚",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "CCTV-4K 超高清",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "CCTV4K真4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "Clarity 4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "LOVE NATURE 4K",
+      "resolutions": [
+        "1980x1920"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "4K频道",
+      "name": "北京4K超清",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "华数4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "咪咕视频4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "咪咕视频4K-2",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "咪咕赛事4k-1",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "咪咕赛事4k-2",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "求索纪录",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "河北4K",
+      "resolutions": [
+        "3840x2160"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "4K频道",
+      "name": "爱上4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "爱上4K频道",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "珠峰基站4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "精彩电影4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "纯享4K",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "4K频道",
+      "name": "苏州4K",
+      "resolutions": [
+        "3840x2160",
+        "1280x720"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "A2 CNN (1080p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News (Australia) (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News (India) (1080p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live (720p)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 1 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 10 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 2 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 3 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 4 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 5 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 6 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 7 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 8 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "ABC News Live 9 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Al Jazeera (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Al Jazeera 2 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Al Jazeera English (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Al Jazeera Mubasher (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Al Jazeera Mubasher 24 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Al Jazeera Mubasher Broadcast 2 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Antena 3 CNN (1080p)",
+      "resolutions": [
+        "640x360"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Arirang",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Arirang TV",
+      "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "BBC",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "BBC News Europe",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "BBC News North America (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "BBC News South Asia (720p)",
+      "resolutions": [
+        "640x480"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "BBC News UK HD (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Bloomberg (EN)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Bloomberg Asia",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Bloomberg Originals",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Baltimore (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Bay Area (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Boston (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Colorado (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Detroit (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Los Angeles (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Miami (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Minnesota (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News New York (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CBS News Sacramento (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNBC Mongolia (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNBC UK (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN (720p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN Headlines (1080p) [Geo-blocked]",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN Indonesia",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN International (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN International Latin America (1080p)",
+      "resolutions": [
+        "544x480"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN International MENA (1080p)",
+      "resolutions": [
+        "1048x576"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN International North America (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN News 18 (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN Originals (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN Portugal (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN Prima News (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN Turk (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "CNN en Espanol (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "DW Arabic (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "DW English (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "DW Espanol (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "DW Russian (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "ERT News HD (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews Bulgaria",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews French (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews Greek (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews Hungarian (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews Italian (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews Romania (576p)",
+      "resolutions": [
+        "720x576"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews Russian (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Euronews Spanish (1080p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Fox News Channel",
+      "resolutions": [
+        "960x540"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Fox News International (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Fox News Radio (720p)",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "France 24 (ESP)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "France 24 Arabic (1080p)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "KBS world",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "NBC News NOW (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "NHK World",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "NHK World-Japan (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "News24 World",
+      "resolutions": [
+        "960x540"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "RT News（英语国际）",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "SABC News (720p) [Geo-blocked]",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "Sky News",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Sky News Arabia (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Sky News Arabia SD (1080p) [Not 24/7]",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Sky News Arabia Vertical (1080p)",
+      "resolutions": [
+        "1080x1920"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Sky News Arabia Vertical SD (1280p) [Not 24/7]",
+      "resolutions": [
+        "1080x1920"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Sky News Extra 1 (540p) [Not 24/7]",
+      "resolutions": [
+        "1024x576"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Sky News Extra 2 (540p) [Not 24/7]",
+      "resolutions": [
+        "1024x576"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "Sky News Extra 3 (540p) [Not 24/7]",
+      "resolutions": [
+        "1024x576"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "TVP World",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "半岛新闻",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "国外新闻",
+      "name": "彭博财经(美)Bloomberg TV",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "日本NHK华语",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "国外新闻",
+      "name": "韩国阿里郎WORLDworld",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "广东地方频道",
+      "name": "NEW广东",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "东莞新闻综合",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "东莞生活资讯",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "南方卫视高清2",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "大湾区卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东体育",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东公共",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东大湾区",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东少儿",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东影视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东民生",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东潮州综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东珠江4K",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广东经济科教",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广州影视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广州新闻",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广州法治",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广州番禺HD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广州竞赛",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "广州综合",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "河源公共",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "河源综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "深圳卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "深圳蛇口",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "珠江卫视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "广东地方频道",
+      "name": "番禺综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海五星",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海人文",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海体育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海影视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海戏曲",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海教育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海法制",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海生活",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海财经",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "上海都市",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "东方财经",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "五星体育HD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "哈哈炫动",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "崇明电视台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "第一财经HD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "上海地方频道",
+      "name": "纪实人文FHD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "南京少儿",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "南京教科",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "南京新闻综合",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "宿迁公共",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "徐州1HD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "徐州2HD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "徐州3HD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "徐州4FHD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏体育休闲",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏吴江综合台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏城市",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏张家港民生",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏张家港综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏影视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏徐州公共",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏徐州影视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏徐州生活",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏徐州综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏教育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏淮安公共",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏淮安影视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏淮安综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏综艺",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏连云港公共",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "江苏连云港综合",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "苏州文化生活",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "苏州新闻综合",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "苏州生活资讯",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "苏州社会经济",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "镇江二套社会民生",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "镇江新闻综合",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "快乐垂钓",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南国际",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南娄底综合台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南娱乐",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南张家界公共",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南教育",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南湘潭综合台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南湘西公共台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南湘西综合台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南爱晚",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南电影",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南经视",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南视剧",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "湖南都市",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "茶友频道",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "金鹰卡通",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "长沙女性",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "长沙政法",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "长沙新闻",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "湖南地方频道",
+      "name": "鬼吹灯之怒晴湘西",
+      "resolutions": [
+        "1280x546"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "新加坡频道",
+      "name": "CH5",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "新加坡频道",
+      "name": "CH8",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "新加坡频道",
+      "name": "CHU",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "新加坡频道",
+      "name": "CNA",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新加坡频道",
+      "name": "CNA (Albania) (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新加坡频道",
+      "name": "CNA (Singapore) (1080p) [Geo-blocked]",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新加坡频道",
+      "name": "CNA Originals (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新加坡频道",
+      "name": "Channel 5 (Singapore) (720p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新加坡频道",
+      "name": "Channel 8 (Singapore) (720p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新加坡频道",
+      "name": "Channel U (720p)",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "新加坡频道",
+      "name": "Channel8 (720p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "新加坡频道",
+      "name": "MEDIACORP",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新加坡频道",
+      "name": "新加坡",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "马来西亚频道",
+      "name": "ASTRO AOD",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "马来西亚频道",
+      "name": "Astro AEC",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "马来西亚频道",
+      "name": "Astro QJ",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "马来西亚频道",
+      "name": "Astro欢喜台",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "suspect"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "马来西亚频道",
+      "name": "Berita RTM (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "马来西亚频道",
+      "name": "TV2 (Malaysia) (1080p)",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    }
+  ],
+  "files": [
+    "live.m3u",
+    "live.txt"
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""定时更新入口：读 sources.txt 公开源 -> tvsearch 测活/六类分类/最优5线 -> tv.m3u/tv.txt。
+"""定时更新入口：读 sources.txt 公开源 -> tvsearch 测活/指定分类/最优5线 -> tv.m3u/tv.txt。
 
 保护：新结果线路数过少，或较现有 tv.m3u 暴跌过半时拒绝覆盖（防源站/出口
 临时故障把订阅清空），工作流失败退出、保留上一版。

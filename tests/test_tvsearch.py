@@ -14,17 +14,36 @@ class ClassifyTest(unittest.TestCase):
             ("深圳卫视", "", "广东地方频道"), ("广州新闻", "", "广东地方频道"),
             ("电影频道", "", "其他"), ("成人频道", "", "测试频道"),
             ("无名台", "港澳台", "港澳台"), ("无名台", "国外新闻", "国外新闻"),
+            # 地方扩展：东方/江苏/湖南卫视不归地方、留卫视组
+            ("东方卫视", "", "卫视"), ("江苏卫视", "", "卫视"), ("湖南卫视", "", "卫视"),
+            ("上海新闻综合", "", "上海地方频道"), ("第一财经", "", "上海地方频道"),
+            ("江苏新闻", "", "江苏地方频道"), ("南京新闻综合", "", "江苏地方频道"),
+            ("湖南经视", "", "湖南地方频道"), ("长沙新闻", "", "湖南地方频道"),
+            ("CNA", "", "新加坡频道"), ("Channel 8", "", "新加坡频道"),
+            ("Mediacorp Suria", "", "新加坡频道"),
+            ("TV3 (Malaysia)", "", "马来西亚频道"), ("Astro Awani", "", "马来西亚频道"),
+            ("Bernama TV", "", "马来西亚频道"), ("马来西亚新闻", "", "马来西亚频道"),
+            ("Astro AEC", "台湾", "马来西亚频道"), ("CH8", "", "新加坡频道"),
+            # 同名误分类回归
+            ("TV3 (Algeria)", "", "其他"), ("TV9 Bangla", "", "其他"),
+            ("Channel 5 (Ukraine)", "", "其他"), ("Radio Uno Tacna", "", "其他"),
+            ("Xinjiang TV 1", "", "其他"),
+            ("东方卫视", "央视卫视", "卫视"), ("湖南卫视", "央视", "卫视"),
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
 
     def test_cctv5_not_plus(self):
         self.assertNotEqual(core.normalize_name("CCTV-5"), core.normalize_name("CCTV5+"))
+        self.assertEqual(core.normalize_name("CCTV-13 新闻"), core.normalize_name("CCTV-13 (720p)"))
+        self.assertNotEqual(core.normalize_name("Channel 5 (Ukraine) (1080p)"),
+                            core.normalize_name("Channel 5 (720p)"))
 
 def ch(name, group, n=8):
     return {"key": name, "name": name, "group": group, "tvg_id": "", "logo": "",
             "lines": [{"url": f"http://example.com/{name}/{i}.m3u8", "status": "ok",
-                       "latency_ms": 100 + i * 10, "headers": {}, "checks": 1, "oks": 1}
+                       "latency_ms": 100 + i * 10, "headers": {}, "checks": 1, "oks": 1,
+                       "width": 1920, "height": 1080}
                       for i in range(n)]}
 
 class Top5Test(unittest.TestCase):
@@ -34,6 +53,41 @@ class Top5Test(unittest.TestCase):
         best = core.best_lines(c)
         self.assertEqual(len(best), 5)
         self.assertEqual([l["latency_ms"] for l in best], [100, 110, 120, 130, 140])
+
+    def test_central_satellite_min_1080p(self):
+        for group in ("中央", "卫视", "广东地方频道", "上海地方频道",
+                      "江苏地方频道", "湖南地方频道"):
+            c = ch("测试台", group, 5)
+            for line, h in zip(c["lines"], [1080, 720, 2160, None, 1079]):
+                line["height"] = h
+            c["lines"][2]["status"] = "untestable"
+            got = core.output_lines(c)
+            self.assertEqual(sorted(l["height"] for l in got), [1080], group)
+        # 宽度不足 1920 不达标（1440x1080）
+        c = ch("测试台", "中央", 2)
+        c["lines"][0].update(width=1440, height=1080)
+        c["lines"][1].update(width=1920, height=1080)
+        self.assertEqual([l["width"] for l in core.output_lines(c)], [1920])
+        # 其他频道至少 1280x720
+        c = ch("CNN", "国外新闻", 3)
+        for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720), (854, 480)]):
+            line.update(width=w, height=h)
+        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
+
+    def test_fallback_one_highest_resolution(self):
+        # 无达标线：保底 1 条最高分辨率
+        c = ch("湖南经视", "湖南地方频道", 3)
+        for line, h in zip(c["lines"], [576, 720, 480]):
+            line.update(width=1280, height=h)
+        got = core.output_lines(c)
+        self.assertEqual(len(got), 1); self.assertEqual(got[0]["height"], 720)
+        # 海外全测不通：保底 1 条可疑线（国内源优先）
+        c = ch("CCTV1", "中央", 2)
+        for line in c["lines"]:
+            line.update(status="suspect", width=None, height=None)
+        c["lines"][1]["url"] = "http://live.example.cn/c1.m3u8"
+        got = core.output_lines(c)
+        self.assertEqual(len(got), 1); self.assertIn(".cn", got[0]["url"])
 
     def test_dead_unknown_excluded(self):
         c = ch("CCTV1", "中央", 3)

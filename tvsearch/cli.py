@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""tv-search CLI：搜索聚合 / 测活分级 / 六类分类 / 每台最优 5 条 / 生成订阅。
+"""tv-search CLI：搜索聚合 / 测活分级 / 指定分类 / 每台最优 5 条 / 生成订阅。
 
 空壳工具：不内置任何频道、订阅地址或账号，源全部由用户以 --source 提供
 （http(s) 订阅地址或本地 .m3u/.txt 文件，可重复，多源聚合去重）。
 
 一键生成订阅：
   python -m tvsearch subscribe --source <订阅> [--keyword 湖南]
-      搜索聚合 → 测活 → 六类分类 → 每台最优 5 条 → 写 live.m3u/live.txt
+      搜索聚合 → 测活 → 指定分类 → 每台最优 5 条 → 写 live.m3u/live.txt
       → 起 serve 订阅端点并打印订阅地址（--no-serve 只生成文件不常驻）。
   python -m tvsearch search 湖南 --source <订阅> --subscribe
       同上，只把搜索命中的台生成订阅。
@@ -25,17 +25,23 @@ def load_sources(specs, allow_private=False):
     sources, raw = [], {}
     for i, spec in enumerate(specs):
         sid = f"s{i+1}"
-        if spec.startswith(("http://", "https://")):
-            status, _h, body, _f, _t = core.http_get(spec, timeout=30, allow_private=allow_private, deadline_s=180)
-            if status >= 400:
-                raise SystemExit(f"订阅拉取失败 HTTP {status}: {spec}")
-            text = body.decode("utf-8", "ignore")
-            name = spec
-        else:
-            text = pathlib.Path(spec).read_text(encoding="utf-8", errors="ignore")
-            name = spec
-        sources.append({"id": sid, "name": name, "enabled": True})
+        try:
+            if spec.startswith(("http://", "https://")):
+                status, _h, body, _f, _t = core.http_get(spec, timeout=30, allow_private=allow_private, deadline_s=180)
+                if status >= 400:
+                    raise ValueError(f"HTTP {status}")
+                text = body.decode("utf-8", "ignore")
+            else:
+                text = pathlib.Path(spec).read_text(encoding="utf-8", errors="ignore")
+        except Exception as e:
+            # 单个公开源临时不可达不拖垮整轮（定时任务口径）；全灭才退出
+            print(f"警告：订阅源拉取失败已跳过 {spec}: {e}", file=sys.stderr)
+            continue
+        sources.append({"id": sid, "name": spec, "enabled": True})
         raw[sid] = core.parse_subscription(text)
+        print(f"源 {spec}: {len(raw[sid])} 条", file=sys.stderr)
+    if not sources:
+        raise SystemExit("全部订阅源拉取失败")
     return sources, raw
 
 def build_channels(specs, allow_private=False):
@@ -43,13 +49,45 @@ def build_channels(specs, allow_private=False):
     return core.merge_channels(sources, raw, {})
 
 def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private=False):
-    """L1 两段测活（清单→分片）；deep 时对每台前 8 条存活线做 L2 深测排序。"""
-    lines = [l for ch in channels for l in ch["lines"]]
+    """L1 两段测活（清单→分片，每台候选封顶防单台几十线拖垮整轮）；
+    分辨率实测（不依赖 --deep）：全部存活线（最高分辨率为主排序）+
+    中央/卫视/地方的可疑线与无存活台的可疑线（保底选最高分辨率，
+    海外分片被拦时清单变体声明仍可读到分辨率）；
+    deep 时另对每台前 8 条存活线做 L2 深测排序。"""
+    lines = []
+    for ch in channels:
+        cap = 20 if ch["group"] in core.MIN_RESOLUTION_GROUPS else 12
+        # 国内可达源优先测（海外测不通不等于国内不活，候选名额先给国内源）
+        ordered = sorted(ch["lines"], key=lambda l: 0 if core.is_domestic_line(l) else 1)
+        lines.extend(ordered[:cap])
     results = core.check_lines(lines, concurrency=concurrency, timeout=timeout,
                                allow_private=allow_private, force=True)
     for line, res in zip(lines, results):
         if res:
             line.update(res)
+    cand, seen = [], set()
+    for ch in channels:
+        has_ok = any(l["status"] in ("ok", "untestable") for l in ch["lines"])
+        suspect = []
+        for l in ch["lines"]:
+            if l["status"] == "ok":
+                if id(l) not in seen:
+                    seen.add(id(l)); cand.append(l)
+            elif l["status"] == "suspect" and not has_ok:
+                suspect.append(l)
+        # 保底候选只实测国内源优先的前 6 条可疑线，防整轮被超时拖垮
+        suspect.sort(key=lambda l: 0 if core.is_domestic_line(l) else 1)
+        for l in suspect[:6]:
+            if id(l) not in seen:
+                seen.add(id(l)); cand.append(l)
+    if cand:
+        print(f"分辨率实测 {len(cand)} 线（中央/卫视/地方>=1920x1080、其他>=1280x720、保底最高分辨率）…",
+              file=sys.stderr)
+        for line, res in zip(cand, core.resolution_check_lines(
+                cand, concurrency=16, timeout=max(timeout, 8.0),
+                allow_private=allow_private)):
+            if res:
+                line.update({k: v for k, v in res.items() if v not in (None, "") or k == "deep_error"})
     if deep:
         cand = []
         for ch in channels:
@@ -58,7 +96,8 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
         if cand:
             for line, res in zip(cand, core.deep_check_lines(cand, allow_private=allow_private)):
                 if res:
-                    line.update(res)
+                    # 深测失败不抹掉已实测分辨率
+                    line.update({k: v for k, v in res.items() if v not in (None, "")})
     for ch in channels:
         ch["lines"].sort(key=core.line_rank2)
     return channels
@@ -83,10 +122,27 @@ def write_subscription(target, out_dir, top=5, sources=(), checked=True,
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     _atomic_write(out / "live.m3u", core.render_m3u(target, limit=top))
     _atomic_write(out / "live.txt", core.render_txt(target, limit=top))
+    hd = []
+    for c in target:
+        if c["group"] not in core.MIN_RESOLUTION_GROUPS:
+            continue
+        lines_out = core.output_lines(c, top)
+        if not lines_out:
+            continue
+        spec = core.MIN_RESOLUTION_GROUPS[c["group"]]
+        hd.append({"group": c["group"], "name": c["name"],
+                   "resolutions": [f"{l.get('width') or '?'}x{l.get('height') or '?'}"
+                                   for l in lines_out],
+                   "status": [l["status"] for l in lines_out],
+                   "fallback": not any((l.get("width") or 0) >= spec[0]
+                                       and (l.get("height") or 0) >= spec[1]
+                                       and l["status"] == "ok" for l in lines_out)})
     report = {"groups": stats(target, top), "total_channels": len(target),
               "total_lines": sum(len(core.output_lines(c, top)) for c in target),
               "sources": list(sources), "top": top, "checked": checked,
               "deep": deep, "keyword": keyword,
+              "min_resolution": {"中央/卫视/地方": "1920x1080", "其他": "1280x720"},
+              "hd_channels": hd,
               "files": ["live.m3u", "live.txt"]}
     _atomic_write(out / "report.json", json.dumps(report, ensure_ascii=False, indent=2))
     return report
@@ -192,7 +248,7 @@ def serve_subscription(directory, host="0.0.0.0", port=34511, token="", public_u
     return 0
 
 def generate_and_serve(channels, args, keyword=""):
-    """搜索聚合后一键生成订阅：测活 → 六类/关键词过滤 → 写文件 → serve 端点。"""
+    """搜索聚合后一键生成订阅：测活 → 指定分类/关键词过滤 → 写文件 → serve 端点。"""
     target = core.target_channels(channels)
     if keyword:
         target = core.search_channels(target, keyword)
@@ -227,7 +283,7 @@ def _add_pipeline_args(p, keyword=False):
     p.add_argument("--public-url", default="", help="对外地址前缀，如 https://tv.example.com（反代/域名）")
     p.add_argument("--no-serve", action="store_true", help="只生成订阅文件，不常驻 serve")
     if keyword:
-        p.add_argument("--keyword", default="", help="只生成搜索命中的台（留空=六类全部）")
+        p.add_argument("--keyword", default="", help="只生成搜索命中的台（留空=指定分类全部）")
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="tvsearch", description="TV 搜索·测活·分类·最优5条路线·生成订阅（空壳无内置源）")
@@ -251,10 +307,10 @@ def main(argv=None):
     p.add_argument("--public-url", default="")
     p.add_argument("--no-serve", action="store_true")
 
-    p = sub.add_parser("subscribe", help="一键：搜索聚合→测活→六类分类→最优5条→生成订阅地址/文件")
+    p = sub.add_parser("subscribe", help="一键：搜索聚合→测活→指定分类→最优5条→生成订阅地址/文件")
     _add_pipeline_args(p, keyword=True)
 
-    p = sub.add_parser("build", help="测活+六类分类+最优5条，输出 m3u/txt 文件（不 serve）")
+    p = sub.add_parser("build", help="测活+指定分类+最优5条，输出 m3u/txt 文件（不 serve）")
     p.add_argument("--source", action="append", required=True)
     p.add_argument("--allow-private", action="store_true")
     p.add_argument("--out-dir", default="output")
@@ -293,15 +349,15 @@ def main(argv=None):
         print(f"共 {len(hits)} 台")
         return 0
 
-    # build
-    if not args.no_check:
-        apply_check(channels, deep=args.deep, concurrency=args.concurrency,
-                    timeout=args.timeout, allow_private=args.allow_private)
+    # build：先按指定分类过滤再测活，不测注定被过滤的台
     target = core.target_channels(channels)
+    if not args.no_check:
+        apply_check(target, deep=args.deep, concurrency=args.concurrency,
+                    timeout=args.timeout, allow_private=args.allow_private)
     report = write_subscription(target, args.out_dir, top=args.top, sources=args.source,
                                 checked=not args.no_check, deep=args.deep)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    print(f"已输出 {args.out_dir}/live.m3u、{args.out_dir}/live.txt（六类、每台最优 {args.top} 条）；"
+    print(f"已输出 {args.out_dir}/live.m3u、{args.out_dir}/live.txt（指定分类、每台最优 {args.top} 条）；"
           f"生成订阅地址：python -m tvsearch serve --dir {args.out_dir} --port 34511")
     return 0
 
