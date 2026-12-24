@@ -1,0 +1,15 @@
+# GitHub 公开直播源订阅（每行一个，# 开头为注释）
+# 定时工作流读取本文件：搜索聚合 -> 测活 -> 六类分类 -> 每台最优5线
+https://iptv-org.github.io/iptv/countries/cn.m3u
+https://iptv-org.github.io/iptv/countries/hk.m3u
+https://iptv-org.github.io/iptv/countries/tw.m3u
+https://iptv-org.github.io/iptv/countries/mo.m3u
+https://iptv-org.github.io/iptv/categories/news.m3u
+https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_china.m3u8
+https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_hong_kong.m3u8
+https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_taiwan.m3u8
+https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u
+https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u
+https://raw.githubusercontent.com/nthack/IPTVM3U/master/All.m3u
+https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u
+https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u

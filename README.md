@@ -50,3 +50,11 @@ python -m unittest discover -s tests -v
 
 - 测活会向源站请求清单与少量分片（每线约 64–128KB），请控制频率，勿对源站造成压力。
 - 本项目只做用户自备订阅的搜索、检测、分类与整理，不抓取、不内置、不再分发任何频道内容。
+
+## GitHub 定时运行（每 6 小时）
+
+`.github/workflows/update-tv.yml` 每 6 小时（cron `17 */6 * * *` UTC）自动读取 `sources.txt` 公开源，搜索聚合 → 测活 → 六类分类 → 每台最优 5 条（不足取全部存活），更新仓库根目录 `tv.m3u` / `tv.txt` / `tv-report.json` 并提交；也可手动触发。保护：存活线路 <50 或较上一版暴跌过半时拒绝覆盖、保留上一版。
+
+订阅地址：
+- `https://raw.githubusercontent.com/funwukong/tv-search/main/tv.m3u`
+- `https://raw.githubusercontent.com/funwukong/tv-search/main/tv.txt`
