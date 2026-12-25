@@ -83,7 +83,9 @@ http://www.52top.com.cn:678/downloads/migu.txt
 # IPv6（需开启 IPv6 网络，线路排序 IPv6 垫底）
 https://live.fanmingming.cn/tv/m3u/ipv6.m3u|cap:1000
 https://m3u.ibert.me/txt/fmml_ipv6.txt|cap:1000
-# 平台直播（整源强制平台直播分类，每源限 250 台）
+# 平台直播（整源强制平台直播分类，每源限 250 台；445569 的 hhhy/douyu/
+# twitch/kugou 子域 2026-12-25 Actions 实测 DNS 解析失败、tiktok 返回 0 条，
+# 池田要求去掉；iptv/douyin/kuaishou 子域未报错保留）
 https://sub.ottiptv.cc/huyayqk.m3u|group:平台直播|cap:250
 https://sub.ottiptv.cc/douyuyqk.m3u|group:平台直播|cap:250
 https://sub.ottiptv.cc/bililive.m3u|group:平台直播|cap:250
@@ -91,11 +93,6 @@ https://sub.ottiptv.cc/yylunbo.m3u|group:平台直播|cap:250
 https://mgtv.ottiptv.cc/mglist.m3u|group:平台直播|cap:250
 https://douyin.445569.xyz/live.m3u|group:平台直播|cap:250
 https://kuaishou.445569.xyz/list.m3u|group:平台直播|cap:250
-https://hhhy.445569.xyz/live.m3u|group:平台直播|cap:250
-https://douyu.445569.xyz/live.m3u|group:平台直播|cap:250
-https://twitch.445569.xyz/live.m3u|group:平台直播|cap:250
-https://tiktok.445569.xyz/live.m3u|group:平台直播|cap:250
-https://kugou.445569.xyz/live.m3u|group:音乐频道|cap:250
 # 体育
 https://jsnzkpg.de5.net/all.m3u|group:体育频道|cap:1000
 https://stymei.pages.dev/live.m3u|group:体育频道|cap:1000
