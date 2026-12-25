@@ -40,7 +40,7 @@ GROUP_ORDER = ["香港频道", "台湾频道", "澳门频道", "中央", "卫视
                "南非频道", "埃及频道", "沙特频道", "阿联酋频道",
                "卡塔尔频道", "以色列频道", "伊朗频道", "巴林频道",
                "阿尔及利亚频道", "摩洛哥频道", "罗马尼亚频道",
-               "国际其他", "平台直播", "轮播频道",
+               "国际其他", "国际频道", "平台直播", "轮播频道", "歌手2026",
                "日本成人台", "台湾松视台", "测试频道", FILTERED_GROUP]
 TARGET_GROUPS = [g for g in GROUP_ORDER if g != FILTERED_GROUP]
 # 国外全取四国；其余国家组只保留中文频道（见 classify）
@@ -66,7 +66,7 @@ MIN_RESOLUTION_GROUPS = {
     **{g: (1280, 720) for g in ("香港频道", "台湾频道", "澳门频道",
                                 "4K频道", "体育频道", "影视频道",
                                 "少儿频道", "纪实频道", "音乐频道", "新闻频道",
-                                "财经频道", "生活频道", "教育频道", "国际其他",
+                                "财经频道", "生活频道", "教育频道", "国际其他", "国际频道", "歌手2026",
                                 "日本成人台", "台湾松视台", "测试频道")},
     **{g: (1280, 720) for g in COUNTRY_GROUPS},
     # 平台直播/轮播频道不设分辨率门槛：主播流/轮播源分辨率参差，
@@ -862,9 +862,94 @@ def classify(name: str, raw_group: str = "") -> str:
     return "国际其他" if chinese else FILTERED_GROUP
 
 
+
+# ---------- 频道列表模板（只按列表提取 + alias 重叠路线合并） ----------
+# 2026-12-25 池田上传 channels.txt（分组频道名单）+ alias.txt（主名,别名…，
+# 别名可 re: 正则）：只提取列表内的频道，列表外一律不进、不测活；源台名
+# 与列表名重叠（别名/正则命中某列表频道）时，其路线添加到该列表频道
+# 名下。列表内已有的变体名各自保留（列表明确列了就不擅自并台），别名
+# 只补列表外变体；同一别名指向多个列表频道视为歧义，不猜、不合并。
+class ChannelTemplate:
+    def __init__(self, list_text: str, alias_text: str = ""):
+        self.entries: dict[str, tuple[str, str]] = {}  # norm -> (name, group)
+        self.groups: list[str] = []
+        cur = ""
+        for ln in (list_text or "").splitlines():
+            ln = ln.strip().strip("\ufeff")
+            if not ln or ln.startswith("#"):
+                continue
+            m = re.match(r"【(.+?)】", ln)
+            if m:
+                cur = m.group(1).strip()
+                if cur not in self.groups:
+                    self.groups.append(cur)
+                continue
+            if cur:
+                self.entries.setdefault(normalize_name(ln) or ln, (ln, cur))
+        self._alias: dict[str, tuple[str, str] | None] = {}
+        self._alias_exact: dict[str, tuple[str, str] | None] = {}
+        self._regex: list[tuple[re.Pattern, tuple[str, str]]] = []
+        for ln in (alias_text or "").splitlines():
+            ln = ln.strip()
+            if not ln or ln.startswith("#") or "," not in ln:
+                continue
+            main, rest = ln.split(",", 1)
+            main = main.strip()
+            target = self.entries.get(normalize_name(main) or main)
+            aliases = []
+            # re: 正则以 $ 结尾、其后逗号分隔（正则内可含逗号）
+            while rest.startswith("re:"):
+                m = re.match(r"re:(.+?\$)(?:,(.*))?$", rest, re.S)
+                if not m:
+                    break
+                aliases.append("re:" + m.group(1))
+                rest = m.group(2) or ""
+            aliases += [a.strip() for a in rest.split(",") if a.strip()]
+            if target is None:
+                # 主名不在列表：若某个别名正是列表频道，则整行别名归该频道
+                hits = {self.entries[normalize_name(a)] for a in aliases
+                        if not a.startswith("re:")
+                        and normalize_name(a) in self.entries}
+                if len(hits) == 1:
+                    target = hits.pop()
+                else:
+                    continue
+            for a in aliases + [main]:
+                if a.startswith("re:"):
+                    try:
+                        self._regex.append((re.compile(a[3:]), target))
+                    except re.error:
+                        continue
+                else:
+                    k = normalize_name(a) or a
+                    if k in self.entries:
+                        continue  # 列表内变体保留自身，不被别名吞并
+                    prev = self._alias.get(k, target)
+                    self._alias[k] = prev if prev == target else None
+                    ek = re.sub(r"\s+", "", a).upper()
+                    prev = self._alias_exact.get(ek, target)
+                    self._alias_exact[ek] = prev if prev == target else None
+        self._cache: dict[str, tuple[str, str] | None] = {}
+
+    def resolve(self, name: str) -> tuple[str, str] | None:
+        """源台名 -> (列表频道名, 列表分组)；列表外且别名无命中返回 None。"""
+        if name in self._cache:
+            return self._cache[name]
+        hit = self.entries.get(normalize_name(name) or name)
+        if hit is None:
+            hit = self._alias_exact.get(re.sub(r"\s+", "", name or "").upper())
+        if hit is None:
+            hit = self._alias.get(normalize_name(name) or name)
+        if hit is None:
+            hits = {t for rx, t in self._regex if rx.search(name or "")}
+            hit = hits.pop() if len(hits) == 1 else None
+        self._cache[name] = hit
+        return hit
+
+
 # ---------- 频道库合并 ----------
 def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel]],
-                   prev_lines: dict[str, dict]) -> list[dict]:
+                   prev_lines: dict[str, dict], template=None) -> list[dict]:
     """同台多线路合并。prev_lines: url -> 上轮测活记录（保留历史）。"""
     channels: dict[str, dict] = {}
     for src in sources:
@@ -872,6 +957,45 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
             continue
         for rc in raw_by_source.get(src["id"], []):
             if not rc.url or is_mp4_url(rc.url):
+                continue
+            if template is not None:
+                # 只按列表提取：列表外且别名无命中不进；命中则路线归
+                # 列表频道、分组按列表（不被源分组/强制分类改组）
+                hit = template.resolve(rc.name)
+                if hit is None:
+                    continue
+                key = normalize_name(hit[0]) or hit[0]
+                group = hit[1]
+                ch = channels.get(key)
+                if ch is None:
+                    ch = {"key": key, "name": hit[0], "group": group,
+                          "tvg_id": rc.tvg_id, "logo": rc.logo, "lines": []}
+                    channels[key] = ch
+                if not ch["tvg_id"] and rc.tvg_id:
+                    ch["tvg_id"] = rc.tvg_id
+                if not ch["logo"] and rc.logo:
+                    ch["logo"] = rc.logo
+                if any(l["url"] == rc.url for l in ch["lines"]):
+                    continue
+                prev = prev_lines.get(rc.url, {})
+                line = {"url": rc.url, "source_id": src["id"],
+                        "source_name": src.get("name", ""),
+                        "headers": dict(rc.headers),
+                        "status": prev.get("status", "unknown"),
+                        "latency_ms": prev.get("latency_ms"),
+                        "speed_kbps": prev.get("speed_kbps"),
+                        "checks": prev.get("checks", 0), "oks": prev.get("oks", 0),
+                        "fail_streak": prev.get("fail_streak", 0),
+                        "last_ok": prev.get("last_ok"),
+                        "last_check": prev.get("last_check"),
+                        "next_check": prev.get("next_check", 0),
+                        "error": prev.get("error", ""),
+                        **{k: prev.get(k) for k in
+                           ("width", "height", "codec", "fps", "bitrate_kbps",
+                            "margin", "deep_at", "deep_error")}}
+                if urllib.parse.urlsplit(rc.url).scheme.lower() in UNTESTABLE_SCHEMES:
+                    line["status"] = "untestable"
+                ch["lines"].append(line)
                 continue
             key = normalize_name(rc.name) or rc.name
             group = classify(rc.name, rc.group)
@@ -930,7 +1054,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
     result = list(channels.values())
     for ch in result:
         ch["lines"].sort(key=line_rank2)
-    result.sort(key=lambda c: (GROUP_ORDER.index(c["group"]), c["name"]))
+    result.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else len(GROUP_ORDER), c["name"]))
     return result
 
 

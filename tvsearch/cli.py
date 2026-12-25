@@ -37,7 +37,22 @@ def _fetch_text(spec, allow_private=False, ua=""):
 MAX_SOURCE_CHANNELS = 3000
 
 
-def load_sources(specs, allow_private=False):
+def load_template(channels_path="", alias_path=""):
+    """频道列表模板：默认读仓库根 channels.txt + alias.txt（只按列表提取、
+    别名重叠路线并入列表频道）；任一不存在返回 None 走原分类口径。"""
+    root = pathlib.Path(__file__).resolve().parent.parent
+    cp = pathlib.Path(channels_path) if channels_path else root / "channels.txt"
+    ap = pathlib.Path(alias_path) if alias_path else root / "alias.txt"
+    if not cp.is_file():
+        return None
+    tpl = core.ChannelTemplate(cp.read_text(encoding="utf-8", errors="ignore"),
+                               ap.read_text(encoding="utf-8", errors="ignore")
+                               if ap.is_file() else "")
+    print(f"频道列表模板 {cp.name}: {len(tpl.entries)} 台 / "
+          f"{len(tpl.groups)} 组，别名 {len(tpl._alias)} 条", file=sys.stderr)
+    return tpl
+
+def load_sources(specs, allow_private=False, template=None):
     sources, raw = [], {}
     for i, spec in enumerate(specs):
         # 源后缀（可组合）：|only:<分类>[,<分类>…] 只取该分类台（如成人源只取
@@ -97,7 +112,11 @@ def load_sources(specs, allow_private=False):
             for rc in channels:
                 rc.headers.setdefault("User-Agent", ua)
         raw[sid] = channels
-        if only_groups:
+        if template is not None:
+            # 只按列表提取在 cap 截断前过滤，列表台不被源前段无关台挤掉；
+            # 列表命中不被 only/强制分类二次过滤（分组以列表为准）
+            raw[sid] = [rc for rc in raw[sid] if template.resolve(rc.name)]
+        elif only_groups:
             raw[sid] = [rc for rc in raw[sid]
                         if core.classify(rc.name, rc.group) in only_groups]
         if len(raw[sid]) > cap:
@@ -109,9 +128,11 @@ def load_sources(specs, allow_private=False):
         raise SystemExit("全部订阅源拉取失败")
     return sources, raw
 
-def build_channels(specs, allow_private=False):
-    sources, raw = load_sources(specs, allow_private)
-    return core.merge_channels(sources, raw, {})
+def build_channels(specs, allow_private=False, template="auto"):
+    if template == "auto":
+        template = load_template()
+    sources, raw = load_sources(specs, allow_private, template=template)
+    return core.merge_channels(sources, raw, {}, template=template)
 
 def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private=False):
     """L1 两段测活（清单→分片，每台候选封顶防单台几十线拖垮整轮）；
@@ -368,6 +389,9 @@ def _add_pipeline_args(p, keyword=False):
     p.add_argument("--token", default="", help="订阅令牌（可选，地址带 ?token=）")
     p.add_argument("--public-url", default="", help="对外地址前缀，如 https://tv.example.com（反代/域名）")
     p.add_argument("--no-serve", action="store_true", help="只生成订阅文件，不常驻 serve")
+    p.add_argument("--channels", default="", help="频道列表模板（默认仓库 channels.txt，只按列表提取）")
+    p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt，重叠路线并入列表频道）")
+    p.add_argument("--no-template", action="store_true", help="不用频道列表模板，走原分类口径")
     if keyword:
         p.add_argument("--keyword", default="", help="只生成搜索命中的台（留空=分类全部）")
 
@@ -392,6 +416,9 @@ def main(argv=None):
     p.add_argument("--token", default="")
     p.add_argument("--public-url", default="")
     p.add_argument("--no-serve", action="store_true")
+    p.add_argument("--channels", default="", help="频道列表模板（默认仓库 channels.txt）")
+    p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt）")
+    p.add_argument("--no-template", action="store_true", help="不用频道列表模板")
 
     p = sub.add_parser("subscribe", help="一键：搜索聚合→测活→分类→最优5条→生成订阅地址/文件")
     _add_pipeline_args(p, keyword=True)
@@ -405,6 +432,9 @@ def main(argv=None):
     p.add_argument("--no-check", action="store_true", help="不测活（未知线路不输出，仅调试解析分类）")
     p.add_argument("--concurrency", type=int, default=32)
     p.add_argument("--timeout", type=float, default=8.0)
+    p.add_argument("--channels", default="", help="频道列表模板（默认仓库 channels.txt）")
+    p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt）")
+    p.add_argument("--no-template", action="store_true", help="不用频道列表模板")
 
     p = sub.add_parser("serve", help="把已生成的订阅目录以 HTTP 提供 live.m3u/live.txt 端点")
     p.add_argument("--dir", default="output"); p.add_argument("--port", type=int, default=34511)
@@ -416,7 +446,9 @@ def main(argv=None):
     if args.cmd == "serve":
         return serve_subscription(args.dir, args.host, args.port, args.token, args.public_url)
 
-    channels = build_channels(args.source, args.allow_private)
+    template = None if getattr(args, "no_template", False) else load_template(
+        getattr(args, "channels", ""), getattr(args, "alias", ""))
+    channels = build_channels(args.source, args.allow_private, template=template)
 
     if args.cmd == "subscribe":
         return generate_and_serve(channels, args, keyword=args.keyword)

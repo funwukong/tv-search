@@ -445,3 +445,37 @@ class AdultLeakRegressionTest(unittest.TestCase):
                          core.normalize_name("セクシーエンタメチャンネル"))
         self.assertEqual(core.normalize_name("潘朵啦高畫質玩美台"),
                          core.normalize_name("潘朵啦玩美台"))
+
+class ChannelTemplateTest(unittest.TestCase):
+    """只按列表提取；别名/正则重叠的路线并入列表频道；列表外不进。"""
+    LIST = "【中央】\nCCTV1\nCCTV5+\n【香港频道】\n翡翠台\n【测试频道】\nADULT 1\n"
+    ALIAS = ("CCTV-1,re:(?i)^\\s*CCTV[-\\s_]*0?1(?![0-9Kk+])"
+             "(?:[-_\\s].*)?$,央视综合,CCTV-01咪咕\n"
+             "翡翠台,无线翡翠,Jade\n"
+             "不在列表台,某别名台\n")
+
+    def test_resolve(self):
+        t = core.ChannelTemplate(self.LIST, self.ALIAS)
+        self.assertEqual(t.resolve("CCTV1"), ("CCTV1", "中央"))
+        self.assertEqual(t.resolve("央视综合"), ("CCTV1", "中央"))
+        self.assertEqual(t.resolve("CCTV-01咪咕"), ("CCTV1", "中央"))
+        self.assertEqual(t.resolve("无线翡翠"), ("翡翠台", "香港频道"))
+        self.assertIsNone(t.resolve("某别名台"))
+        self.assertIsNone(t.resolve("平台主播甲"))
+
+    def test_merge_only_listed_alias_routes_added(self):
+        t = core.ChannelTemplate(self.LIST, self.ALIAS)
+        sources = [{"id": "s1", "name": "a", "enabled": True,
+                    "force_group": "平台直播"}]
+        raw = {"s1": core.parse_subscription(
+            "央视,#genre#\nCCTV1,http://a.example.com/1.m3u8\n"
+            "央视综合,http://a.example.com/2.m3u8\n"
+            "无线翡翠,http://a.example.com/3.m3u8\n"
+            "平台主播甲,http://a.example.com/4.m3u8\n"
+            "ADULT 1,http://a.example.com/5.m3u8\n")}
+        channels = core.merge_channels(sources, raw, {}, template=t)
+        by_name = {c["name"]: c for c in channels}
+        self.assertEqual(set(by_name), {"CCTV1", "翡翠台", "ADULT 1"})
+        self.assertEqual(len(by_name["CCTV1"]["lines"]), 2)
+        self.assertEqual(by_name["翡翠台"]["group"], "香港频道")
+        self.assertEqual(by_name["ADULT 1"]["group"], "测试频道")
