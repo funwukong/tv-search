@@ -18,12 +18,14 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 UA_DEFAULT = "Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-# 分类口径（2026-12-25 池田调整）：香港/台湾/澳门分开分组；国外频道
-# 只取新加坡/马来西亚/美国/英国（全取），其他国家只取中文频道（非中文
-# 归内部「国外非中文频道」不输出、不测活）；中文在前、平台直播/轮播
-# 其后，所有成人直播频道归并「测试频道」全部显示排最后。
+# 分类与排序口径（2026-12-25 池田定版）：中央打头，其后卫视、香港、
+# 台湾、澳门、4K、地方、主题、国外（只取新加坡/马来西亚/美国/英国
+# 全取，其他国家只取中文频道，非中文归内部「国外非中文频道」不输出、
+# 不测活）、国际、平台/轮播/歌手2026，所有成人直播频道归并「测试
+# 频道」全部显示排最后。组内按主频道序+自然序（见 channel_sort_key），
+# 不按台名字符串排（防 CCTV-1/11/12/2 乱序）。
 FILTERED_GROUP = "国外非中文频道"
-GROUP_ORDER = ["香港频道", "台湾频道", "澳门频道", "中央", "卫视", "4K频道",
+GROUP_ORDER = ["中央", "卫视", "香港频道", "台湾频道", "澳门频道", "4K频道",
                "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道",
                "地方频道",
                "体育频道", "影视频道", "少儿频道", "纪实频道", "音乐频道",
@@ -1060,7 +1062,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
     result = list(channels.values())
     for ch in result:
         ch["lines"].sort(key=line_rank2)
-    result.sort(key=lambda c: (GROUP_ORDER.index(c["group"]) if c["group"] in GROUP_ORDER else len(GROUP_ORDER), c["name"]))
+    result.sort(key=channel_sort_key)
     return result
 
 
@@ -1406,10 +1408,129 @@ def best_lines(ch: dict, limit: int = 5) -> list[dict]:
     return output_lines(ch, limit)
 
 
+def _natural_key(name: str) -> tuple:
+    """自然序：数字按数值比（CCTV-2 在 CCTV-10 前、NOW sports 2 在 10 前）。"""
+    parts = re.split(r"(\d+)", (name or "").upper())
+    return tuple((0, int(x), "") if x.isdigit() else (1, 0, x) for x in parts)
+
+
+# 组内主频道序（关键词命中即按此序，余下自然序）：中央 CCTV 号序、
+# 卫视行政区划序（北京、上海东方打头）、港台澳主台在前、地方省市序。
+_GROUP_PRIORITY = {
+    "卫视": ["北京卫视", "东方卫视", "上海卫视", "天津卫视", "重庆卫视",
+             "河北卫视", "山西卫视", "内蒙古卫视", "内蒙卫视", "辽宁卫视",
+             "吉林卫视", "黑龙江卫视", "江苏卫视", "浙江卫视", "安徽卫视",
+             "东南卫视", "江西卫视", "山东卫视", "河南卫视", "湖北卫视",
+             "湖南卫视", "广东卫视", "广西卫视", "海南卫视", "四川卫视",
+             "贵州卫视", "云南卫视", "西藏卫视", "陕西卫视", "甘肃卫视",
+             "青海卫视", "宁夏卫视", "寧夏衛視", "新疆卫视", "深圳卫视",
+             "兵团卫视", "延边卫视", "康巴卫视", "安多卫视", "三沙卫视",
+             "厦门卫视", "海峡卫视", "旅游卫视", "农林卫视", "中国教育",
+             "教育卫视", "卡酷少儿", "少儿卫视"],
+    "香港频道": ["翡翠", "明珠", "TVB新闻", "无线新闻", "無線新聞", "凤凰中文",
+                 "鳳凰中文", "凤凰资讯", "鳳凰資訊", "凤凰香港", "鳳凰香港",
+                 "HOYTV", "HOY76", "HOY77", "HOY78", "VIUTV", "港台电视31",
+                 "港台電視31", "港台电视32", "港台電視32", "本港", "有线新闻",
+                 "有線新聞"],
+    "台湾频道": ["台视", "臺視", "中视", "中視", "华视", "華視", "民视", "民視",
+                 "公视", "公視", "TVBS新闻", "TVBS", "三立台湾", "三立台灣",
+                 "三立综合", "三立綜合", "三立新闻", "三立新聞", "东森综合",
+                 "東森綜合", "东森新闻", "東森新聞", "东森电影", "東森電影",
+                 "东森戏剧", "東森戲劇", "中天综合", "中天綜合", "中天新闻",
+                 "中天新聞", "中天娱乐", "中天娛樂", "八大综合", "八大綜合",
+                 "八大戏剧", "八大戲劇", "八大娱乐", "八大娛樂"],
+    "澳门频道": ["澳视澳门", "澳視澳門", "澳门资讯", "澳門資訊", "澳门综艺",
+                 "澳門綜藝", "澳门体育", "澳門體育", "莲花", "蓮花", "澳亚",
+                 "澳亞", "澳门卫视", "澳門衛視", "澳视葡文", "澳視葡文"],
+    "4K频道": ["CCTV4K", "CCTV8K", "北京卫视4K", "北京4K", "河北4K", "苏州4K", "蘇州4K"],
+    "广东地方频道": ["大湾区卫视", "大灣區衛視", "南方卫视", "南方衛視", "广东公共",
+                     "廣東公共", "广东新闻", "廣東新聞", "珠江", "广东体育",
+                     "廣東體育", "广东影视", "廣東影視", "广州", "廣州", "深圳",
+                     "珠海", "汕头", "汕頭", "佛山", "韶关", "韶關", "河源",
+                     "梅州", "惠州", "汕尾", "东莞", "東莞", "中山", "江门",
+                     "江門", "阳江", "陽江", "湛江", "茂名", "肇庆", "肇慶",
+                     "清远", "清遠", "潮州", "揭阳", "揭陽", "云浮", "雲浮"],
+    "上海地方频道": ["上海新闻综合", "上海新聞綜合", "东方影视", "東方影視",
+                     "第一财经", "第一財經", "五星体育", "五星體育", "纪实人文",
+                     "紀實人文", "生活时尚", "生活時尚", "上海教育", "外语", "外語"],
+    "江苏地方频道": ["江苏新闻", "江蘇新聞", "江苏城市", "江蘇城市", "江苏综艺",
+                     "江蘇綜藝", "江苏影视", "江蘇影視", "江苏教育", "江蘇教育",
+                     "江苏体育", "江蘇體育", "江苏国际", "江蘇國際", "南京",
+                     "无锡", "無錫", "徐州", "常州", "苏州", "蘇州", "南通",
+                     "连云港", "連雲港", "淮安", "盐城", "鹽城", "扬州", "揚州",
+                     "镇江", "鎮江", "泰州", "宿迁", "宿遷"],
+    "湖南地方频道": ["湖南经视", "湖南經視", "湖南都市", "湖南娱乐", "湖南娛樂",
+                     "湖南电影", "湖南電影", "湖南电视剧", "湖南電視劇",
+                     "湖南公共", "湖南教育", "湖南国际", "湖南國際", "长沙",
+                     "長沙", "株洲", "湘潭", "衡阳", "衡陽", "邵阳", "邵陽",
+                     "岳阳", "岳陽", "常德", "张家界", "張家界", "益阳", "益陽",
+                     "郴州", "永州", "怀化", "懷化", "娄底", "婁底", "湘西"],
+    "地方频道": ["河北", "山西", "内蒙古", "內蒙古", "辽宁", "遼寧", "吉林",
+                 "黑龙江", "黑龍江", "安徽", "福建", "江西", "山东", "山東",
+                 "河南", "湖北", "广西", "廣西", "海南", "四川", "贵州",
+                 "貴州", "云南", "雲南", "西藏", "陕西", "陝西", "甘肃",
+                 "甘肅", "青海", "宁夏", "寧夏", "新疆"],
+    "新加坡频道": ["8频道", "8頻道", "CH8", "5频道", "5頻道", "CH5", "U频道",
+                   "U頻道", "CHU", "CNA"],
+    "马来西亚频道": ["TV1", "TV2", "ASTROAEC", "ASTROAOD", "欢喜", "歡喜", "BERITARTM"],
+    "测试频道": ["松视1", "松視1", "松视2", "松視2", "松视3", "松視3", "松视4",
+                 "松視4", "彩虹E", "彩虹K", "彩虹电影", "彩虹電影", "香蕉",
+                 "潘朵拉", "潘朵啦", "惊艳", "驚豔", "极限电影", "極限電影"],
+    "台湾松视台": ["松视1", "松視1", "松视2", "松視2", "松视3", "松視3", "松视4",
+                   "松視4", "彩虹E", "彩虹K", "彩虹电影", "彩虹電影", "香蕉",
+                   "潘朵拉", "潘朵啦", "惊艳", "驚豔", "极限电影", "極限電影"],
+}
+
+
+def _compact(name: str) -> str:
+    return re.sub(r"[\s\-_·]+", "", (name or "")).upper()
+
+
+def _central_key(name: str) -> tuple:
+    """中央组内序：CCTV-1..17 号序（5+ 紧跟 5）→ CCTV-4 欧洲/美洲/港澳
+    → CGTN → CETV → CCTV 主题付费台 → 其他自然序。"""
+    compact = _compact(name)
+    m = re.match(r"CCTV(\d+)(\+|P(?![A-Z]))?", compact)
+    if m and not re.match(r"CCTV\d+K", compact) and \
+            not any(x in compact for x in ("欧洲", "歐洲", "美洲", "港澳")):
+        return (0, int(m.group(1)), 1 if m.group(2) else 0, _natural_key(name))
+    if compact.startswith("CCTV4") or "中文国际" in name or "中文國際" in name:
+        sub = next((i for i, x in enumerate(("欧洲", "歐洲", "美洲", "港澳"))
+                    if x in name), 9)
+        return (1, sub, 0, _natural_key(name))
+    if compact.startswith("CGTN"):
+        sub = next((i for i, x in enumerate(
+            ("纪录", "紀錄", "西班牙", "法语", "法語", "阿拉伯", "俄语", "俄語"))
+            if x in name), 0)
+        return (2, sub, 0, _natural_key(name))
+    m = re.match(r"CETV(\d+)", compact)
+    if m or "中国教育" in name or "中國教育" in name:
+        return (3, int(m.group(1)) if m else 9, 0, _natural_key(name))
+    if compact.startswith("CCTV"):
+        return (4, 0, 0, _natural_key(name))
+    return (5, 0, 0, _natural_key(name))
+
+
+def channel_sort_key(ch: dict) -> tuple:
+    """订阅排序：分组序（中央打头、测试最后）→ 组内主频道序 → 自然序。"""
+    group = ch.get("group", "")
+    gi = GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER)
+    name = ch.get("name", "")
+    if group == "中央":
+        return (gi, _central_key(name))
+    prio = _GROUP_PRIORITY.get(group)
+    if prio:
+        compact = _compact(name)
+        rank = next((i for i, kw in enumerate(prio) if _compact(kw) in compact),
+                    len(prio))
+        return (gi, (rank, _natural_key(name)))
+    return (gi, (0, _natural_key(name)))
+
+
 def target_channels(channels: list[dict]) -> list[dict]:
-    """只保留全分类（成人归并测试频道排最后），按分类顺序+台名排序。"""
+    """只保留全分类，按订阅排序（中央打头、组内主频道序、测试最后）。"""
     out = [c for c in channels if c.get("group") in TARGET_GROUPS and not c.get("hidden")]
-    out.sort(key=lambda c: (TARGET_GROUPS.index(c["group"]), c["name"]))
+    out.sort(key=channel_sort_key)
     return out
 
 
@@ -1434,7 +1555,7 @@ def render_m3u(channels: list[dict], include_test: bool = False,
         safe = epg_url.replace('"', "'").replace("\n", " ").replace("\r", " ")
         head += f' x-tvg-url="{safe}" url-tvg="{safe}"'
     parts = [head]
-    for ch in channels:
+    for ch in sorted(channels, key=channel_sort_key):
         if ch.get("hidden"):
             continue
         if ch["group"] not in TARGET_GROUPS and not (include_test and ch["group"] == "测试频道"):
@@ -1456,7 +1577,7 @@ def render_m3u(channels: list[dict], include_test: bool = False,
 def render_txt(channels: list[dict], include_test: bool = False, limit: int = 5) -> str:
     parts: list[str] = []
     cur_group = None
-    for ch in channels:
+    for ch in sorted(channels, key=channel_sort_key):
         if ch.get("hidden"):
             continue
         if ch["group"] not in TARGET_GROUPS and not (include_test and ch["group"] == "测试频道"):

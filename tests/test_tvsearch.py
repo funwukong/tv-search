@@ -244,6 +244,37 @@ class Top5Test(unittest.TestCase):
             channels = core.merge_channels(sources, raw, {})
             self.assertTrue(all(c["group"] == "平台直播" for c in channels))
 
+class SortingTest(unittest.TestCase):
+    def test_central_first_group_and_inner_order(self):
+        def c(name, group):
+            x = ch(name, group, 1); return x
+        channels = [c("松视1台", "测试频道"), c("台视", "台湾频道"),
+                    c("NOW sports 10", "香港频道"), c("NOW sports 2", "香港频道"),
+                    c("翡翠台", "香港频道"), c("湖南卫视", "卫视"),
+                    c("天津卫视", "卫视"), c("东方卫视", "卫视"),
+                    c("北京卫视", "卫视"), c("CCTV-11 戏曲", "中央"),
+                    c("CCTV-2 财经", "中央"), c("CCTV-1 综合", "中央"),
+                    c("CCTV-5+ 体育赛事", "中央"), c("CCTV-5 体育", "中央"),
+                    c("CCTV-10 科教", "中央"), c("CGTN", "中央"),
+                    c("CCTV-风云足球", "中央")]
+        got = [(x["group"], x["name"]) for x in core.target_channels(channels)]
+        self.assertEqual(got[:9], [("中央", "CCTV-1 综合"), ("中央", "CCTV-2 财经"),
+                                   ("中央", "CCTV-5 体育"), ("中央", "CCTV-5+ 体育赛事"),
+                                   ("中央", "CCTV-10 科教"), ("中央", "CCTV-11 戏曲"),
+                                   ("中央", "CGTN"), ("中央", "CCTV-风云足球"),
+                                   ("卫视", "北京卫视")])
+        self.assertEqual([n for g, n in got if g == "卫视"],
+                         ["北京卫视", "东方卫视", "天津卫视", "湖南卫视"])
+        self.assertEqual([n for g, n in got if g == "香港频道"],
+                         ["翡翠台", "NOW sports 2", "NOW sports 10"])
+        self.assertEqual(got[-1][0], "测试频道")
+        # render 不依赖入参顺序，中央组在香港组前、测试最后
+        m3u = core.render_m3u(list(reversed(channels)))
+        self.assertLess(m3u.index('group-title="中央"'),
+                        m3u.index('group-title="香港频道"'))
+        self.assertGreater(m3u.rindex('group-title="测试频道"'),
+                           m3u.rindex('group-title="台湾频道"'))
+
 class JapaneseAdultTest(unittest.TestCase):
     def test_min_720_and_fallback(self):
         c = ch("V Paradise", "日本成人台", 3)
