@@ -100,8 +100,7 @@ class Top5Test(unittest.TestCase):
         self.assertEqual([l["latency_ms"] for l in best], [100, 110, 120, 130, 140])
 
     def test_central_satellite_min_1080p(self):
-        for group in ("中央", "卫视", "广东地方频道", "上海地方频道",
-                      "江苏地方频道", "湖南地方频道"):
+        for group in ("中央", "卫视"):
             c = ch("测试台", group, 5)
             for line, h in zip(c["lines"], [1080, 720, 2160, None, 1079]):
                 line["height"] = h
@@ -113,26 +112,72 @@ class Top5Test(unittest.TestCase):
         c["lines"][0].update(width=1440, height=1080)
         c["lines"][1].update(width=1920, height=1080)
         self.assertEqual([l["width"] for l in core.output_lines(c)], [1920])
-        # 其他频道至少 1280x720
+        # 其它分组优先 >=720p
         c = ch("CNN", "美国频道", 3)
         for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720), (854, 480)]):
             line.update(width=w, height=h)
         self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
 
-    def test_fallback_one_highest_resolution(self):
-        # 无达标线：保底 1 条最高分辨率
-        c = ch("湖南经视", "湖南地方频道", 3)
-        for line, h in zip(c["lines"], [576, 720, 480]):
-            line.update(width=1280, height=h)
+    def test_other_groups_720_priority_fallback_highest(self):
+        # 其它分组（含地方/平台）：有 >=720p 只出达标线，低清/未知去掉
+        for group in ("广东地方频道", "地方频道", "香港频道", "平台直播", "测试频道"):
+            c = ch("测试台", group, 4)
+            for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720),
+                                                 (854, 480), (None, None)]):
+                line.update(width=w, height=h)
+            got = core.output_lines(c)
+            self.assertEqual(sorted(l["height"] for l in got), [720, 1080], group)
+        # 1080 够 5 条：720 全去掉；不足 5 条才用 720 补齐，低清不补位
+        c = ch("测试台", "香港频道", 8)
+        for line, h in zip(c["lines"], [720, 1080, 2160, 1080, 1080, 1080, 1080, 720]):
+            line.update(width=1920, height=h)
         got = core.output_lines(c)
-        self.assertEqual(len(got), 1); self.assertEqual(got[0]["height"], 720)
-        # 海外全测不通：保底 1 条可疑线（国内源优先）
-        c = ch("CCTV1", "中央", 2)
+        self.assertEqual(len(got), 5)
+        self.assertTrue(all(l["height"] >= 1080 for l in got))
+        c = ch("测试台", "香港频道", 7)
+        for line, h in zip(c["lines"], [720, 720, 1080, 480, 720, 2160, 720]):
+            line.update(width=1920, height=h)
+        got = core.output_lines(c)
+        self.assertEqual([l["height"] for l in got], [2160, 1080, 720, 720, 720])
+        # 1080+720 不足 5 条也不拿低清补位
+        c = ch("测试台", "香港频道", 3)
+        for line, h in zip(c["lines"], [1080, 720, 480]):
+            line.update(width=1920, height=h)
+        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
+        # 无 720：保底最高分辨率 1 条（576 胜国内 480，未知垫底）
+        c = ch("湖南经视", "湖南地方频道", 3)
+        for line, h in zip(c["lines"], [480, 576, None]):
+            line.update(width=1024, height=h)
+        c["lines"][0]["url"] = "http://live.example.cn/low.m3u8"
+        got = core.output_lines(c)
+        self.assertEqual(len(got), 1); self.assertEqual(got[0]["height"], 576)
+
+    def test_fallback_one_highest_resolution(self):
+        # 地方海外全测不通：保底 1 条可疑线（国内源优先）
+        c = ch("四川新闻", "地方频道", 2)
         for line in c["lines"]:
             line.update(status="suspect", width=None, height=None)
         c["lines"][1]["url"] = "http://live.example.cn/c1.m3u8"
         got = core.output_lines(c)
         self.assertEqual(len(got), 1); self.assertIn(".cn", got[0]["url"])
+
+    def test_central_satellite_strict_hd_no_fallback(self):
+        # 中央/卫视只保留测通且 >=1920x1080：低清/未知/未测通高清全去掉，
+        # 无达标整台不输出不保底
+        for group in ("中央", "卫视"):
+            c = ch("测试台", group, 5)
+            c["lines"][0].update(width=1280, height=720)            # 低清 ok
+            c["lines"][1].update(width=None, height=None)           # 未知 ok
+            c["lines"][2].update(status="suspect")                  # 1920x1080 未测通
+            c["lines"][3].update(status="untestable")               # 1920x1080 不可测
+            c["lines"][4].update(width=1920, height=1079)           # 差 1 行
+            self.assertEqual(core.output_lines(c), [], group)
+            # 有达标线只出达标线，国内/国外达标线都保留（国内优先排序）
+            c["lines"][0].update(width=1920, height=1080)
+            c["lines"][0]["url"] = "http://live.example.cn/hd.m3u8"
+            c["lines"][1].update(width=3840, height=2160)
+            got = core.output_lines(c)
+            self.assertEqual([l["height"] for l in got], [1080, 2160], group)
 
     def test_dead_unknown_excluded(self):
         c = ch("CCTV1", "中央", 3)

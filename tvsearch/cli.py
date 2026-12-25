@@ -137,8 +137,12 @@ def build_channels(specs, allow_private=False, template="auto"):
 def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private=False):
     """L1 两段测活（清单→分片，每台候选封顶防单台几十线拖垮整轮）；
     分辨率实测（不依赖 --deep）：全部存活线（最高分辨率为主排序）+
-    中央/卫视/地方的可疑线与无存活台的可疑线（保底选最高分辨率，
-    海外分片被拦时清单变体声明仍可读到分辨率）；
+    非严格组无存活台的可疑线（保底选最高分辨率，海外分片被拦时
+    清单变体声明仍可读到分辨率）；中央/卫视严格组全部测通线都实测
+    分辨率（只测前 3 条会把真高清线误判未知整台去掉），且不测可疑
+    保底候选（无达标整台不输出）；其它组先测前 3 条测通线，>=1080p
+    不足 5 条时补测其余测通线（1080 够 5 条去掉 720、不足用 720 补，
+    防 1080/720 线排在后面没测到被误判）；
     deep 时另对每台前 8 条存活线做 L2 深测排序。"""
     lines = []
     for ch in channels:
@@ -171,27 +175,47 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
         ok_count = 0
         for l in ch["lines"]:
             if l["status"] == "ok" and ch["group"] in core.MIN_RESOLUTION_GROUPS \
-                    and ok_count < 3:
+                    and (ch["group"] in core.STRICT_HD_GROUPS or ok_count < 3):
                 ok_count += 1
                 # 平台/轮播无分辨率门槛，不做分辨率实测省整轮时间
                 if id(l) not in seen:
                     seen.add(id(l)); cand.append(l)
             elif l["status"] == "suspect" and not has_ok and \
-                    ch["group"] in core._FALLBACK_GROUPS:
+                    ch["group"] in core._FALLBACK_GROUPS and \
+                    ch["group"] not in core.STRICT_HD_GROUPS:
                 suspect.append(l)
         # 保底候选只实测国内源优先的前 6 条可疑线，防整轮被超时拖垮
         suspect.sort(key=lambda l: 0 if core.is_domestic_line(l) else 1)
         for l in suspect[:6]:
             if id(l) not in seen:
                 seen.add(id(l)); cand.append(l)
-    if cand:
-        print(f"分辨率实测 {len(cand)} 线（中央/卫视/地方>=1920x1080、其他>=1280x720、保底最高分辨率）…",
-              file=sys.stderr)
-        for line, res in zip(cand, core.resolution_check_lines(
-                cand, concurrency=32, timeout=max(timeout, 8.0),
+    def _run_resolution(cands, label):
+        if not cands:
+            return
+        print(f"分辨率实测{label} {len(cands)} 线（中央/卫视严格>=1920x1080无达标整台去掉、"
+              f"其它分组1080够5条去掉720不足用720补无720保底最高一条）…", file=sys.stderr)
+        for line, res in zip(cands, core.resolution_check_lines(
+                cands, concurrency=48, timeout=max(timeout, 8.0),
                 allow_private=allow_private)):
             if res:
                 line.update({k: v for k, v in res.items() if v not in (None, "") or k == "deep_error"})
+
+    _run_resolution(cand, "")
+    # 其它分组补测：>=1080p 不足 5 条时，其余测通线也实测——
+    # 1080 够 5 条要去掉 720、不足要用 720 补齐，都得先知道全貌
+    # （候选已受 L1 每台封顶 8/4/2 条，不会爆炸）
+    cand2 = []
+    for ch in channels:
+        if ch["group"] in core.STRICT_HD_GROUPS or \
+                ch["group"] not in core.MIN_RESOLUTION_GROUPS:
+            continue
+        if sum(1 for l in ch["lines"] if l["status"] == "ok"
+               and (l.get("height") or 0) >= 1080) >= 5:
+            continue
+        for l in ch["lines"]:
+            if l["status"] == "ok" and id(l) not in seen:
+                seen.add(id(l)); cand2.append(l)
+    _run_resolution(cand2, "补测")
     if deep:
         cand = []
         for ch in channels:
@@ -236,19 +260,18 @@ def write_subscription(target, out_dir, top=5, sources=(), checked=True,
         lines_out = core.output_lines(c, top)
         if not lines_out:
             continue
-        spec = core.MIN_RESOLUTION_GROUPS[c["group"]]
         hd.append({"group": core.display_group(c["group"]), "name": c["name"],
                    "resolutions": [f"{l.get('width') or '?'}x{l.get('height') or '?'}"
                                    for l in lines_out],
                    "status": [l["status"] for l in lines_out],
-                   "fallback": not any((l.get("width") or 0) >= spec[0]
-                                       and (l.get("height") or 0) >= spec[1]
+                   "fallback": not any(core.meets_resolution(l, c["group"])
                                        and l["status"] == "ok" for l in lines_out)})
     report = {"groups": stats(target, top), "total_channels": len(target),
               "total_lines": sum(len(core.output_lines(c, top)) for c in target),
               "sources": list(sources), "top": top, "checked": checked,
               "deep": deep, "keyword": keyword,
-              "min_resolution": {"中央/卫视/地方": "1920x1080", "其他": "1280x720"},
+              "min_resolution": {"中央/卫视": "1920x1080（严格：只留测通达标线，低清/未知去掉，无达标整台不输出不保底）",
+                                 "其它分组": "1080p够5条去掉720，不足用>=720p补齐，无720保底最高分辨率1条"},
               "hd_channels": hd,
               "files": ["live.m3u", "live.txt"]}
     _atomic_write(out / "report.json", json.dumps(report, ensure_ascii=False, indent=2))
