@@ -18,15 +18,33 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 UA_DEFAULT = "Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-# 用户指定分类，顺序即输出顺序；其他/测试频道只作内部标记，输出时过滤。
-GROUP_ORDER = ["港澳台", "中央", "卫视", "4K频道", "国外新闻", "广东地方频道",
-               "上海地方频道", "江苏地方频道", "湖南地方频道",
-               "新加坡频道", "马来西亚频道", "日本成人台", "台湾松视台", "其他", "测试频道"]
-TARGET_GROUPS = GROUP_ORDER[:13]
-# 成人频道列为「测试频道」：内部分类仍为日本成人台/台湾松视台（与泛成人
-# 测试口径区分、保证只输出指定成人台），对外显示名（m3u group-title/txt
+# 全分类（2026-12-25 池田澄清）：所有国家地区电视台按国家地区分组，
+# 中文在前（港澳台/中央/卫视/4K/地方及中文体育影视等），其后新加坡/
+# 马来西亚/日本/韩国…各国频道，无法判定归「国际其他」，平台直播/轮播
+# 其后，所有成人直播频道归并「测试频道」全部显示排最后。
+GROUP_ORDER = ["港澳台", "中央", "卫视", "4K频道", "广东地方频道",
+               "上海地方频道", "江苏地方频道", "湖南地方频道", "地方频道",
+               "体育频道", "影视频道", "少儿频道", "纪实频道", "音乐频道",
+               "新闻频道", "财经频道", "生活频道", "教育频道",
+               "新加坡频道", "马来西亚频道", "日本频道", "韩国频道",
+               "泰国频道", "越南频道", "印度尼西亚频道", "菲律宾频道",
+               "印度频道", "巴基斯坦频道", "孟加拉频道", "缅甸频道",
+               "柬埔寨频道", "蒙古频道", "美国频道", "加拿大频道",
+               "墨西哥频道", "巴西频道", "阿根廷频道", "英国频道",
+               "法国频道", "德国频道", "意大利频道", "西班牙频道",
+               "葡萄牙频道", "荷兰频道", "波兰频道", "俄罗斯频道",
+               "乌克兰频道", "土耳其频道", "澳大利亚频道", "新西兰频道",
+               "南非频道", "埃及频道", "沙特频道", "阿联酋频道",
+               "卡塔尔频道", "以色列频道", "伊朗频道",
+               "国际其他", "平台直播", "轮播频道",
+               "日本成人台", "台湾松视台", "测试频道"]
+TARGET_GROUPS = GROUP_ORDER[:]
+COUNTRY_GROUPS = GROUP_ORDER[18:57]
+# 所有成人直播频道归并「测试频道」：内部分类分日本成人台/台湾松视台/
+# 泛成人测试频道，对外显示名（m3u group-title/txt
 # 分组/报告/搜索）一律「测试频道」。
-DISPLAY_GROUP_NAMES = {"日本成人台": "测试频道", "台湾松视台": "测试频道"}
+DISPLAY_GROUP_NAMES = {"日本成人台": "测试频道", "台湾松视台": "测试频道",
+                       "测试频道": "测试频道"}
 
 
 def display_group(group: str) -> str:
@@ -37,9 +55,14 @@ def display_group(group: str) -> str:
 # 报告中标注保底。
 MIN_RESOLUTION_GROUPS = {
     **{g: (1920, 1080) for g in ("中央", "卫视", "广东地方频道", "上海地方频道",
-                                 "江苏地方频道", "湖南地方频道")},
-    **{g: (1280, 720) for g in ("港澳台", "4K频道", "国外新闻",
-                                "新加坡频道", "马来西亚频道", "日本成人台", "台湾松视台")},
+                                 "江苏地方频道", "湖南地方频道", "地方频道")},
+    **{g: (1280, 720) for g in ("港澳台", "4K频道", "体育频道", "影视频道",
+                                "少儿频道", "纪实频道", "音乐频道", "新闻频道",
+                                "财经频道", "生活频道", "教育频道", "国际其他",
+                                "日本成人台", "台湾松视台", "测试频道")},
+    **{g: (1280, 720) for g in COUNTRY_GROUPS},
+    # 平台直播/轮播频道不设分辨率门槛：主播流/轮播源分辨率参差，
+    # 测通即输出最优线，不因低于 720p 整台丢弃。
 }
 MIN_HEIGHT_GROUPS = {g: v[1] for g, v in MIN_RESOLUTION_GROUPS.items()}
 UNTESTABLE_SCHEMES = {"udp", "rtp", "rtsp", "rtmp", "mms", "p2p", "sop"}
@@ -451,7 +474,7 @@ _MY_KW = ("马来西亚", "MALAYSIA", "ASTRO", "NTV7", "8TV", "BERNAMA", "DIDIKT
 _MY_RE = re.compile(r"(?i)(?<![A-Za-z])RTM(?![A-Za-z])")
 # 日本成人台（18+，单独分组）：只认日本成人 CS/成人向专名，或「日本/Japan +
 # 成人/Adult/NSFW」上下文；裸 NSFW/Adult 不认（TV Asahi (NSFW) 是普通台、
-# 国外成人台不进本组、泛成人仍归测试频道不输出）。
+# 国外成人台不进本组、归泛成人测试频道同样显示）。
 _JP_ADULT_KW = ("v paradise", "vパラダイス", "パラダイスtv", "パラダイス tv",
                 "paradise tv", "pigoo", "ピゴー",
                 "playboy channel japan", "プレイボーイチャンネル", "プレイボーイ チャンネル",
@@ -503,14 +526,118 @@ def _is_taiwan_songshi(name: str, raw_group: str = "") -> bool:
     return any(k in nl for k in _TW_SONGSHI_KW)
 
 
-def classify(name: str, raw_group: str = "") -> str:
-    """归入指定分类之一；不属返回「其他」，泛成人/测试返回「测试频道」（不输出）；
-    日本成人台/台湾松视台单独分组输出（18+，显示名测试频道）。
+_SPORT_KW = ("体育", "體育", "SPORT", "ESPN", "足球", "篮球", "籃球", "高尔夫",
+             "赛车", "賽車", "搏击", "武术", "武術", "钓鱼", "釣魚", "五星体育",
+             "劲爆", "勁爆", "乒乓", "羽毛球", "网球", "網球", "F1", "NBA", "世界杯")
+_MOVIE_KW = ("电影", "電影", "影院", "剧场", "劇場", "电视剧", "電視劇", "影视",
+             "影視", "HBO", "CINEMAX", "星空电影", "华语电影", "華語電影")
+_KIDS_KW = ("少儿", "少兒", "儿童", "兒童", "卡通", "动漫", "動漫", "动画", "動畫",
+            "优漫", "優漫", "金鹰卡通", "金鷹卡通", "BABY", "KIDS")
+_DOC_KW = ("纪实", "紀實", "纪录", "紀錄", "探索", "DISCOVERY", "国家地理",
+           "國家地理", "NAT GEO", "NATIONAL GEOGRAPHIC", "BBC EARTH",
+           "LOVE NATURE", "动物世界", "動物世界", "历史频道", "歷史頻道")
+_MUSIC_KW = ("音乐", "音樂", "MTV", "MV频道", "MV頻道", "音乐之声", "音樂之聲")
+_NEWS_KW = ("新闻", "新聞")
+_FIN_KW = ("财经", "財經", "证券", "證券", "股票", "期货", "期貨")
+_LIFE_KW = ("生活", "购物", "購物", "家居", "美食", "旅游", "旅遊", "时尚", "時尚",
+            "健康", "养生", "養生", "棋牌", "戏曲", "戲曲", "文化", "佛教", "宗教",
+            "农业", "農業", "农村", "農村", "乡村", "鄉村")
+_EDU_KW = ("教育", "科教", "课堂", "課堂", "CETV", "读书", "讀書", "考试", "考試")
+_LOCAL_KW = ("北京", "天津", "河北", "山西", "内蒙古", "內蒙古", "辽宁", "遼寧",
+             "吉林", "黑龙江", "黑龍江", "安徽", "福建", "江西", "山东", "山東",
+             "河南", "湖北", "广西", "廣西", "海南", "四川", "贵州", "貴州",
+             "云南", "雲南", "西藏", "陕西", "陝西", "甘肃", "甘肅", "青海",
+             "宁夏", "寧夏", "新疆", "重庆", "重慶", "浙江", "地方频道",
+             "地方頻道", "省台", "市台", "县台", "縣台")
+# 国家地区判定（台名+源分组）：中文名/英文名/代表台。顺序即判定顺序，
+# 印度尼西亚在印度之前。短拉丁词（DW/RT/CNN 等）按词边界匹配防子串误伤。
+_COUNTRY_KW = [
+    ("日本频道", ("日本", "JAPAN", "JAPANESE", "NHK", "TOKYO", "OSAKA",
+                  "テレビ", "放送", "TV ASAHI", "ASAHI TV", "FUJI TV",
+                  "NIPPON TV", "TOKYO MX")),
+    ("韩国频道", ("韩国", "韓國", "KOREA", "KOREAN", "KBS", "ARIRANG",
+                  "SEOUL", "한국")),
+    ("泰国频道", ("泰国", "泰國", "THAILAND", "THAI PBS", "BANGKOK")),
+    ("越南频道", ("越南", "VIETNAM", "VIETNAMESE", "VTV")),
+    ("印度尼西亚频道", ("印度尼西亚", "印度尼西亞", "印尼", "INDONESIA",
+                        "INDONESIAN", "JAKARTA")),
+    ("菲律宾频道", ("菲律宾", "菲律賓", "PHILIPPINES", "FILIPINO", "MANILA")),
+    ("印度频道", ("印度", "INDIA", "HINDI", "DOORDARSHAN", "DELHI", "MUMBAI")),
+    ("巴基斯坦频道", ("巴基斯坦", "PAKISTAN", "PAKISTANI", "PTV")),
+    ("孟加拉频道", ("孟加拉", "BANGLADESH", "BANGLA", "DHAKA")),
+    ("缅甸频道", ("缅甸", "緬甸", "MYANMAR", "BURMA")),
+    ("柬埔寨频道", ("柬埔寨", "CAMBODIA", "KHMER")),
+    ("蒙古频道", ("蒙古", "MONGOLIA", "MONGOLIAN", "ULAANBAATAR")),
+    ("美国频道", ("美国", "美國", "USA", "UNITED STATES", "AMERICA",
+                  "AMERICAN", "CNN", "FOX NEWS", "FOXNEWS", "ABC NEWS",
+                  "CBS NEWS", "NBC NEWS", "MSNBC", "BLOOMBERG", "CNBC",
+                  "ESPN", "HBO", "CINEMAX", "DISCOVERY",
+                  "NATIONAL GEOGRAPHIC", "NAT GEO", "BBC AMERICA")),
+    ("加拿大频道", ("加拿大", "CANADA", "CANADIAN", "TORONTO", "CBC")),
+    ("墨西哥频道", ("墨西哥", "MEXICO", "MEXICAN")),
+    ("巴西频道", ("巴西", "BRAZIL", "BRASIL", "BRAZILIAN")),
+    ("阿根廷频道", ("阿根廷", "ARGENTINA", "ARGENTINE")),
+    ("英国频道", ("英国", "英國", "UNITED KINGDOM", "BRITAIN", "BRITISH",
+                  "BBC", "SKY NEWS", "LONDON")),
+    ("法国频道", ("法国", "法國", "FRANCE", "FRENCH", "FRANCE 24", "PARIS")),
+    ("德国频道", ("德国", "德國", "GERMANY", "GERMAN", "DW", "BERLIN")),
+    ("意大利频道", ("意大利", "ITALY", "ITALIAN", "RAI")),
+    ("西班牙频道", ("西班牙", "SPAIN", "SPANISH", "MADRID")),
+    ("葡萄牙频道", ("葡萄牙", "PORTUGAL", "PORTUGUESE", "LISBON")),
+    ("荷兰频道", ("荷兰", "荷蘭", "NETHERLANDS", "HOLLAND", "DUTCH",
+                  "AMSTERDAM")),
+    ("波兰频道", ("波兰", "波蘭", "POLAND", "POLISH", "WARSAW")),
+    ("俄罗斯频道", ("俄罗斯", "俄羅斯", "RUSSIA", "RUSSIAN", "RT NEWS",
+                    "MOSCOW")),
+    ("乌克兰频道", ("乌克兰", "烏克蘭", "UKRAINE", "UKRAINIAN", "KYIV",
+                    "KIEV")),
+    ("土耳其频道", ("土耳其", "TURKEY", "TURKISH", "TURKIYE", "ISTANBUL")),
+    ("澳大利亚频道", ("澳大利亚", "澳大利亞", "澳洲", "AUSTRALIA",
+                      "AUSTRALIAN", "SYDNEY")),
+    ("新西兰频道", ("新西兰", "新西蘭", "NEW ZEALAND", "AUCKLAND")),
+    ("南非频道", ("南非", "SOUTH AFRICA", "SOUTH AFRICAN", "SABC")),
+    ("埃及频道", ("埃及", "EGYPT", "EGYPTIAN", "CAIRO")),
+    ("沙特频道", ("沙特", "SAUDI", "RIYADH")),
+    ("阿联酋频道", ("阿联酋", "阿聯酋", "EMIRATES", "DUBAI", "ABU DHABI")),
+    ("卡塔尔频道", ("卡塔尔", "卡塔爾", "QATAR", "AL JAZEERA", "ALJAZEERA",
+                    "半岛电视台", "半島電視台")),
+    ("以色列频道", ("以色列", "ISRAEL", "ISRAELI", "JERUSALEM")),
+    ("伊朗频道", ("伊朗", "IRAN", "IRANIAN", "TEHRAN")),
+]
 
-    判定顺序：日本成人台/台湾松视台 > 测试 > 广东地方 > 4K > 中央 > 港澳台 >
-    卫视(台名带卫视) > 新加坡 > 马来西亚 > 上海/江苏/湖南地方 > 国外新闻。
-    广东卫视/深圳卫视归广东地方（既有口径）；东方/江苏/湖南卫视不归地方、
-    留卫视组；4K 在中央之前：CCTV-4K 归 4K频道；CNA 归新加坡频道。
+
+def _country_group(name: str, probe_upper: str) -> str:
+    # 日文假名/韩文谚文台名直接判定（JP/KR 源台名常无英文国名）
+    if re.search(r"[぀-ヿ]", name or ""):
+        return "日本频道"
+    if re.search(r"[가-힣]", name or ""):
+        return "韩国频道"
+    for grp, kws in _COUNTRY_KW:
+        for k in kws:
+            ku = k.upper()
+            if ku.isascii() and len(ku) <= 3:
+                if re.search(r"(?<![A-Z])" + re.escape(ku) + r"(?![A-Z])",
+                             probe_upper):
+                    return grp
+            elif ku in probe_upper:
+                return grp
+    return ""
+_PLATFORM_KW = ("虎牙", "斗鱼", "鬥魚", "B站", "哔哩", "嗶哩", "BILIBILI", "抖音",
+                "快手", "TWITCH", "TIKTOK", "酷狗", "来疯", "來瘋", "百战",
+                "百戰", "平台直播", "一起看", "YY直播", "YY轮播", "YY輪播")
+_ROTATE_KW = ("轮播", "輪播", "经典电视剧", "經典電視劇", "影视轮播", "影視輪播")
+
+
+def classify(name: str, raw_group: str = "") -> str:
+    """全分类归一：按国家地区分组，无法判定归「国际其他」；所有成人
+    直播频道归并「测试频道」全部显示排最后（日本成人台/台湾松视台同）。
+
+    判定顺序：日本成人台/台湾松视台 > 测试 > 广东地方 > 4K > 新加坡 >
+    马来西亚 > 港澳台 > 卫视(台名带卫视) > 中央 > 国家地区 > 体育 >
+    上海/江苏/湖南地方 > 平台直播 > 轮播 > 少儿 > 纪实 > 影视 > 音乐 >
+    财经 > 教育 > 生活 > 地方 > 新闻 > 国际其他。中文在前、测试最后。
+    广东卫视/深圳卫视归广东地方；东方/江苏/湖南卫视不归地方、留卫视组；
+    4K 在中央之前：CCTV-4K 归 4K频道；CNA 归新加坡频道。
     """
     g = (raw_group or "").strip()
     gl = g.lower()
@@ -522,6 +649,10 @@ def classify(name: str, raw_group: str = "") -> str:
         return "日本成人台"
     if _is_taiwan_songshi(name, g):
         return "台湾松视台"
+    # 松视欧美版/天美同属成人直播，归并测试频道显示
+    if any(k in nl for k in _TW_SONGSHI_EXCEPT) and any(
+            k in nl for k in ("松视", "松視", "彩虹", "潘朵", "潘多", "香蕉", "惊艳", "驚")):
+        return "测试频道"
     if any(k.lower() in gl for k in _TEST_KW) or name_hit:
         return "测试频道"
     probe = f"{name} {g}".upper()
@@ -542,23 +673,38 @@ def classify(name: str, raw_group: str = "") -> str:
         return "卫视"
     if any(k in probe for k in ("CCTV", "CGTN", "央视", "中央")):
         return "中央"
+    country = _country_group(name, probe)
+    if country:
+        return country
+    # 源分组明示国外/国际但判定不出国家：归国际其他，不落中文新闻/影视组
+    if any(k in g for k in ("国外", "國外", "国际", "國際", "海外")):
+        return "国际其他"
+    if any(k.upper() in probe for k in _SPORT_KW):
+        return "体育频道"
     if any(k.upper() in probe for k in _SH_KW):
         return "上海地方频道"
     if any(k.upper() in probe for k in _JS_KW):
         return "江苏地方频道"
     if any(k.upper() in probe for k in _HN_KW):
         return "湖南地方频道"
-    if any(k.upper() in probe for k in _FOREIGN_NEWS_KW):
-        return "国外新闻"
     if "卫视" in probe or "衛視" in probe:
         return "卫视"
-    # 源分组直接写了分类名时兜底认领（台名无关键词的港澳台/国外新闻等）
+    # 全分类扩展（台名+源分组一起判，源分组写「体育/电影/少儿」等直接归位）
+    for kw, grp in ((_PLATFORM_KW, "平台直播"), (_ROTATE_KW, "轮播频道"),
+                    (_KIDS_KW, "少儿频道"), (_DOC_KW, "纪实频道"),
+                    (_MOVIE_KW, "影视频道"), (_MUSIC_KW, "音乐频道"),
+                    (_FIN_KW, "财经频道"), (_EDU_KW, "教育频道"),
+                    (_LIFE_KW, "生活频道"), (_LOCAL_KW, "地方频道"),
+                    (_NEWS_KW, "新闻频道")):
+        if any(k.upper() in probe for k in kw):
+            return grp
+    # 源分组直接写了分类名时兜底认领
     for known in TARGET_GROUPS:
         if known in g:
             return known
     if "央视" in g or "中央" in g:
         return "中央"
-    return "其他"
+    return "国际其他"
 
 
 # ---------- 频道库合并 ----------
@@ -574,6 +720,13 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                 continue
             key = normalize_name(rc.name) or rc.name
             group = classify(rc.name, rc.group)
+            # 源强制分类（平台直播/轮播/体育等整源同类，主播名无关键词可判）：
+            # 泛成人/指定成人台判定不被强制覆盖，其余整源归强制组；
+            # 同台在其他源有更靠前分类时仍由下方组别投票决定。
+            force = src.get("force_group") or ""
+            if force in TARGET_GROUPS and group not in (
+                    "测试频道", "日本成人台", "台湾松视台"):
+                group = force
             ch = channels.get(key)
             if ch is None:
                 ch = {"key": key, "name": rc.name, "group": group, "tvg_id": rc.tvg_id,
@@ -853,7 +1006,13 @@ _DOMESTIC_SRC_KW = ("fanmingming", "vbskycn", "huashijie", "kimentanm",
                     # 2026-12-24 池田指定源中的国内向维护源（均当日有提交）；
                     # judy-gotv/BuddyChewChew 为海外聚合不列入，未测通不保底
                     "supprise0901", "zilong7728", "itcoffe", "ljlfct01",
-                    "isw866")
+                    "isw866",
+                    # 2026-12-25 snow20222022 livelist 梳理并入的国内向源
+                    # （镜像/重复已去重，带 token 与实测不可用未并入）
+                    "suxuang", "guovin", "mlzlzj", "yoursmile66", "wirili",
+                    "yang-1989", "vinkerq", "gaotianliuyun", "iyouhun",
+                    "tv1288", "445569", "ottiptv", "develop202", "52top",
+                    "ibert.me", "kayyw", "wangziduoqing", "ztha.top")
 
 
 def is_domestic_line(line: dict) -> bool:
@@ -877,9 +1036,9 @@ def _res_rank(line: dict) -> tuple:
 
 
 _DOMESTIC_GROUPS = {"港澳台", "中央", "卫视", "广东地方频道", "上海地方频道",
-                    "江苏地方频道", "湖南地方频道"}
+                    "江苏地方频道", "湖南地方频道", "地方频道"}
 # 日本成人台/台湾松视台台数少，每台保底 1 条（海外测不通不等于国内不活）
-_FALLBACK_GROUPS = _DOMESTIC_GROUPS | {"日本成人台", "台湾松视台"}
+_FALLBACK_GROUPS = _DOMESTIC_GROUPS | {"日本成人台", "台湾松视台", "测试频道"}
 
 
 def _fallback_line(ch: dict) -> list[dict]:
@@ -889,9 +1048,13 @@ def _fallback_line(ch: dict) -> list[dict]:
     for status in ("ok", "untestable", "suspect", "unknown"):
         cand = [l for l in ch["lines"] if l["status"] == status]
         if status in ("suspect", "unknown"):
+            # 未测通保底只给国内台/指定成人台（每台至少一条活线口径）；
+            # 全分类新增组（平台/轮播/影视等）未测通不凑数，防死线灌满订阅。
+            if ch.get("group") not in _FALLBACK_GROUPS:
+                continue
             # 海外聚合源保底线国内大面积失效（2026-12-24 真机实证）：
             # 未测通的线只保留国内向源的，国外源未测通一律不凑数。
-            if ch.get("group") not in ("日本成人台", "台湾松视台"):
+            if ch.get("group") not in ("日本成人台", "台湾松视台", "测试频道"):
                 cand = [l for l in cand if is_domestic_line(l)]
         if cand:
             return [sorted(cand, key=_res_rank)[0]]
@@ -929,7 +1092,7 @@ def best_lines(ch: dict, limit: int = 5) -> list[dict]:
 
 
 def target_channels(channels: list[dict]) -> list[dict]:
-    """只保留指定分类，按分类顺序+台名排序。"""
+    """只保留全分类（成人归并测试频道排最后），按分类顺序+台名排序。"""
     out = [c for c in channels if c.get("group") in TARGET_GROUPS and not c.get("hidden")]
     out.sort(key=lambda c: (TARGET_GROUPS.index(c["group"]), c["name"]))
     return out
@@ -1287,7 +1450,7 @@ def resolution_check_lines(lines: list[dict], concurrency: int = 8,
             seen[k] = {}
             todo.append((k, l))
     if todo:
-        with ThreadPoolExecutor(max_workers=max(1, min(concurrency, 16))) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, min(concurrency, 32))) as pool:
             futs = {pool.submit(resolution_check_line, l, timeout, allow_private): k
                     for k, l in todo}
             for fut, k in futs.items():

@@ -9,11 +9,11 @@ class ClassifyTest(unittest.TestCase):
             ("CCTV1综合", "", "中央"), ("CCTV-5+体育赛事", "", "中央"), ("CGTN", "", "中央"),
             ("湖南卫视", "", "卫视"), ("浙江卫视", "", "卫视"),
             ("CCTV-4K超高清", "", "4K频道"), ("广东4K", "", "广东地方频道"),
-            ("CNN", "", "国外新闻"), ("BBC World News", "", "国外新闻"),
+            ("CNN", "", "美国频道"), ("BBC World News", "", "英国频道"),
             ("广东卫视", "", "广东地方频道"), ("珠江频道", "", "广东地方频道"),
             ("深圳卫视", "", "广东地方频道"), ("广州新闻", "", "广东地方频道"),
-            ("电影频道", "", "其他"), ("成人频道", "", "测试频道"),
-            ("无名台", "港澳台", "港澳台"), ("无名台", "国外新闻", "国外新闻"),
+            ("电影频道", "", "影视频道"), ("成人频道", "", "测试频道"),
+            ("无名台", "港澳台", "港澳台"), ("无名台", "国外新闻", "国际其他"),
             # 地方扩展：东方/江苏/湖南卫视不归地方、留卫视组
             ("东方卫视", "", "卫视"), ("江苏卫视", "", "卫视"), ("湖南卫视", "", "卫视"),
             ("上海新闻综合", "", "上海地方频道"), ("第一财经", "", "上海地方频道"),
@@ -25,9 +25,9 @@ class ClassifyTest(unittest.TestCase):
             ("Bernama TV", "", "马来西亚频道"), ("马来西亚新闻", "", "马来西亚频道"),
             ("Astro AEC", "台湾", "马来西亚频道"), ("CH8", "", "新加坡频道"),
             # 同名误分类回归
-            ("TV3 (Algeria)", "", "其他"), ("TV9 Bangla", "", "其他"),
-            ("Channel 5 (Ukraine)", "", "其他"), ("Radio Uno Tacna", "", "其他"),
-            ("Xinjiang TV 1", "", "其他"),
+            ("TV3 (Algeria)", "", "国际其他"), ("TV9 Bangla", "", "孟加拉频道"),
+            ("Channel 5 (Ukraine)", "", "乌克兰频道"), ("Radio Uno Tacna", "", "国际其他"),
+            ("Xinjiang TV 1", "", "国际其他"),
             ("东方卫视", "央视卫视", "卫视"), ("湖南卫视", "央视", "卫视"),
             # 日本成人台单独分组（18+）；裸 NSFW/国外成人不进本组
             ("V Paradise", "CS放送", "日本成人台"), ("Pigoo (NSFW)", "CS", "日本成人台"),
@@ -37,8 +37,8 @@ class ClassifyTest(unittest.TestCase):
             ("アイドル・グラビア", "", "日本成人台"),
             ("日本成人频道", "", "日本成人台"),
             ("Japanese Adult TV", "", "日本成人台"),
-            ("TV Asahi (NSFW)", "Tokyo", "其他"),
-            ("刺激ストロングSPORTS", "", "其他"),
+            ("TV Asahi (NSFW)", "Tokyo", "日本频道"),
+            ("刺激ストロングSPORTS", "", "日本频道"),
             ("Playboy", "ADULTO", "测试频道"), ("成人频道", "", "测试频道"),
             # 台湾松视系列台列为测试频道；欧美版/天美/松潘不进本组
             ("松視1台", "測試頻道_0799", "台湾松视台"), ("松视3台", "", "台湾松视台"),
@@ -56,8 +56,8 @@ class ClassifyTest(unittest.TestCase):
             ("极限电影", "", "台湾松视台"), ("極限電影", "", "台湾松视台"),
             ("極限电影台", "測試頻道_0799", "台湾松视台"),
             ("彩虹k频道", "", "台湾松视台"), ("彩虹K頻道", "", "台湾松视台"),
-            ("松视1欧美版", "", "其他"), ("松视天美086", "", "其他"),
-            ("松潘新闻综合", "地方频道", "其他"),
+            ("松视1欧美版", "", "测试频道"), ("松视天美086", "", "测试频道"),
+            ("松潘新闻综合", "地方频道", "地方频道"),
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
@@ -101,7 +101,7 @@ class Top5Test(unittest.TestCase):
         c["lines"][1].update(width=1920, height=1080)
         self.assertEqual([l["width"] for l in core.output_lines(c)], [1920])
         # 其他频道至少 1280x720
-        c = ch("CNN", "国外新闻", 3)
+        c = ch("CNN", "美国频道", 3)
         for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720), (854, 480)]):
             line.update(width=w, height=h)
         self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
@@ -126,14 +126,62 @@ class Top5Test(unittest.TestCase):
         c["lines"][0]["status"] = "dead"; c["lines"][1]["status"] = "unknown"
         self.assertEqual(len(core.output_lines(c)), 1)
 
-    def test_render_only_six_and_top5(self):
-        channels = [ch("TVB翡翠台", "港澳台"), ch("电影频道", "其他"), ch("成人", "测试频道")]
+    def test_render_full_categories_and_top5(self):
+        # 全分类：影视/国际其他输出，所有成人归并测试频道排最后全部显示
+        channels = [ch("TVB翡翠台", "港澳台"), ch("电影频道", "影视频道"),
+                    ch("无名台", "国际其他"), ch("成人台", "测试频道"),
+                    ch("松視1台", "台湾松视台")]
         m3u = core.render_m3u(channels)
-        self.assertIn("港澳台", m3u); self.assertNotIn("电影频道", m3u); self.assertNotIn("成人", m3u)
-        self.assertEqual(m3u.count("#EXTINF"), 5)
+        self.assertIn("港澳台", m3u); self.assertIn("影视频道", m3u)
+        self.assertIn("国际其他", m3u); self.assertIn('group-title="测试频道"', m3u)
+        self.assertEqual(m3u.count("#EXTINF"), 25)
+        # 测试频道在最后
+        self.assertGreater(m3u.rindex('group-title="测试频道"'),
+                           m3u.rindex('group-title="国际其他"'))
         txt = core.render_txt(channels)
-        self.assertIn("港澳台,#genre#", txt)
-        self.assertEqual(txt.count("http://"), 5)
+        self.assertIn("港澳台,#genre#", txt); self.assertIn("影视频道,#genre#", txt)
+        self.assertEqual(txt.count("测试频道,#genre#"), 1)
+        self.assertEqual(txt.count("http://"), 25)
+
+    def test_full_category_classify(self):
+        cases = [
+            ("五星体育", "", "体育频道"), ("华语电影", "", "影视频道"), ("金鹰卡通", "", "少儿频道"),
+            ("Discovery探索", "", "美国频道"), ("国家地理", "", "纪实频道"),
+            ("MTV音乐", "", "音乐频道"), ("四川新闻", "", "地方频道"),
+            ("浙江新闻", "", "地方频道"), ("北京新闻", "", "地方频道"),
+            ("财经频道", "", "财经频道"), ("购物频道", "", "生活频道"),
+            ("教育频道", "", "教育频道"), ("国际频道", "", "国际其他"),
+            ("虎牙直播", "", "平台直播"), ("经典电视剧轮播", "", "轮播频道"),
+            ("无名台", "", "国际其他"), ("无名台", "体育", "体育频道"),
+            ("无名台", "电影", "影视频道"),
+        ]
+        for name, group, want in cases:
+            self.assertEqual(core.classify(name, group), want, name)
+        # 平台/轮播未测通不保底凑数；地方频道未测通保底 1 条国内线
+        c = ch("主播甲", "平台直播", 2)
+        for line in c["lines"]:
+            line.update(status="suspect", width=None, height=None)
+            line["source_name"] = "https://sub.ottiptv.cc/huyayqk.m3u"
+        self.assertEqual(core.output_lines(c), [])
+        c = ch("四川新闻", "地方频道", 2)
+        for line in c["lines"]:
+            line.update(status="suspect", width=None, height=None)
+            line["source_name"] = "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"
+        self.assertEqual(len(core.output_lines(c)), 1)
+
+    def test_source_suffix_group_ua_cap(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d, "plat.txt")
+            f.write_text("游戏,#genre#\n" + "\n".join(
+                f"主播{i},http://a.example.com/{i}.m3u8" for i in range(10)),
+                encoding="utf-8")
+            sources, raw = cli.load_sources(
+                [f"{f}|group:平台直播|ua:okhttp/3.15|cap:3"])
+            self.assertEqual(len(raw["s1"]), 3)
+            self.assertEqual(sources[0]["force_group"], "平台直播")
+            self.assertEqual(raw["s1"][0].headers.get("User-Agent"), "okhttp/3.15")
+            channels = core.merge_channels(sources, raw, {})
+            self.assertTrue(all(c["group"] == "平台直播" for c in channels))
 
 class JapaneseAdultTest(unittest.TestCase):
     def test_min_720_and_fallback(self):
