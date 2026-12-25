@@ -147,7 +147,7 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
         ok_count = 0
         for l in ch["lines"]:
             if l["status"] == "ok" and ch["group"] in core.MIN_RESOLUTION_GROUPS \
-                    and ok_count < 5:
+                    and ok_count < 3:
                 ok_count += 1
                 # 平台/轮播无分辨率门槛，不做分辨率实测省整轮时间
                 if id(l) not in seen:
