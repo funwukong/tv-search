@@ -4,8 +4,11 @@ from tvsearch import core
 class ClassifyTest(unittest.TestCase):
     def test_six_groups(self):
         cases = [
-            ("TVB翡翠台", "", "港澳台"), ("凤凰卫视中文台", "", "港澳台"),
-            ("东森新闻", "", "港澳台"), ("澳视澳门", "", "港澳台"),
+            ("TVB翡翠台", "", "香港频道"), ("凤凰卫视中文台", "", "香港频道"),
+            ("东森新闻", "", "台湾频道"), ("澳视澳门", "", "澳门频道"),
+            ("TVBS新闻", "", "台湾频道"), ("NOW新闻", "", "香港频道"),
+            ("澳门莲花", "", "澳门频道"), ("无名台", "香港", "香港频道"),
+            ("无名台", "台湾", "台湾频道"), ("无名台", "澳门", "澳门频道"),
             ("CCTV1综合", "", "中央"), ("CCTV-5+体育赛事", "", "中央"), ("CGTN", "", "中央"),
             ("湖南卫视", "", "卫视"), ("浙江卫视", "", "卫视"),
             ("CCTV-4K超高清", "", "4K频道"), ("广东4K", "", "广东地方频道"),
@@ -13,7 +16,7 @@ class ClassifyTest(unittest.TestCase):
             ("广东卫视", "", "广东地方频道"), ("珠江频道", "", "广东地方频道"),
             ("深圳卫视", "", "广东地方频道"), ("广州新闻", "", "广东地方频道"),
             ("电影频道", "", "影视频道"), ("成人频道", "", "测试频道"),
-            ("无名台", "港澳台", "港澳台"), ("无名台", "国外新闻", "国际其他"),
+            ("无名台", "港澳台", "台湾频道"), ("无名台", "国外新闻", "国际其他"),
             # 地方扩展：东方/江苏/湖南卫视不归地方、留卫视组
             ("东方卫视", "", "卫视"), ("江苏卫视", "", "卫视"), ("湖南卫视", "", "卫视"),
             ("上海新闻综合", "", "上海地方频道"), ("第一财经", "", "上海地方频道"),
@@ -25,9 +28,19 @@ class ClassifyTest(unittest.TestCase):
             ("Bernama TV", "", "马来西亚频道"), ("马来西亚新闻", "", "马来西亚频道"),
             ("Astro AEC", "台湾", "马来西亚频道"), ("CH8", "", "新加坡频道"),
             # 同名误分类回归
-            ("TV3 (Algeria)", "", "国际其他"), ("TV9 Bangla", "", "孟加拉频道"),
-            ("Channel 5 (Ukraine)", "", "乌克兰频道"), ("Radio Uno Tacna", "", "国际其他"),
-            ("Xinjiang TV 1", "", "国际其他"),
+            # 国外只取新加坡/马来西亚/美国/英国全取，其他国家只取中文频道
+            ("TV3 (Algeria)", "", core.FILTERED_GROUP), ("TV9 Bangla", "", core.FILTERED_GROUP),
+            ("Channel 5 (Ukraine)", "", core.FILTERED_GROUP), ("Radio Uno Tacna", "", core.FILTERED_GROUP),
+            ("Xinjiang TV 1", "", "地方频道"), ("BBC", "台湾", "英国频道"),
+            ("CNN", "港澳台", "美国频道"), ("HBO家庭", "台湾", "美国频道"),
+            ("Disney Channel", "", "美国频道"), ("Sky News", "", "英国频道"),
+            ("DW News", "", core.FILTERED_GROUP), ("DW中文", "", "德国频道"),
+            ("France 24", "", core.FILTERED_GROUP), ("France 24中文", "", "法国频道"),
+            ("NHK World", "", core.FILTERED_GROUP), ("NHK新闻资讯台", "", "日本频道"),
+            ("KBS World", "", core.FILTERED_GROUP), ("韩国电影1", "", "韩国频道"),
+            ("Arirang TV", "港澳台", core.FILTERED_GROUP),
+            ("ABC News Australia", "", core.FILTERED_GROUP),
+            ("内蒙古新闻综合", "", "地方频道"), ("杭州明珠", "", "地方频道"),
             ("东方卫视", "央视卫视", "卫视"), ("湖南卫视", "央视", "卫视"),
             # 日本成人台单独分组（18+）；裸 NSFW/国外成人不进本组
             ("V Paradise", "CS放送", "日本成人台"), ("Pigoo (NSFW)", "CS", "日本成人台"),
@@ -37,8 +50,8 @@ class ClassifyTest(unittest.TestCase):
             ("アイドル・グラビア", "", "日本成人台"),
             ("日本成人频道", "", "日本成人台"),
             ("Japanese Adult TV", "", "日本成人台"),
-            ("TV Asahi (NSFW)", "Tokyo", "日本频道"),
-            ("刺激ストロングSPORTS", "", "日本频道"),
+            ("TV Asahi (NSFW)", "Tokyo", core.FILTERED_GROUP),
+            ("刺激ストロングSPORTS", "", core.FILTERED_GROUP),
             ("Playboy", "ADULTO", "测试频道"), ("成人频道", "", "测试频道"),
             # 台湾松视系列台列为测试频道；欧美版/天美/松潘不进本组
             ("松視1台", "測試頻道_0799", "台湾松视台"), ("松视3台", "", "台湾松视台"),
@@ -128,18 +141,18 @@ class Top5Test(unittest.TestCase):
 
     def test_render_full_categories_and_top5(self):
         # 全分类：影视/国际其他输出，所有成人归并测试频道排最后全部显示
-        channels = [ch("TVB翡翠台", "港澳台"), ch("电影频道", "影视频道"),
+        channels = [ch("TVB翡翠台", "香港频道"), ch("电影频道", "影视频道"),
                     ch("无名台", "国际其他"), ch("成人台", "测试频道"),
                     ch("松視1台", "台湾松视台")]
         m3u = core.render_m3u(channels)
-        self.assertIn("港澳台", m3u); self.assertIn("影视频道", m3u)
+        self.assertIn("香港频道", m3u); self.assertIn("影视频道", m3u)
         self.assertIn("国际其他", m3u); self.assertIn('group-title="测试频道"', m3u)
         self.assertEqual(m3u.count("#EXTINF"), 25)
         # 测试频道在最后
         self.assertGreater(m3u.rindex('group-title="测试频道"'),
                            m3u.rindex('group-title="国际其他"'))
         txt = core.render_txt(channels)
-        self.assertIn("港澳台,#genre#", txt); self.assertIn("影视频道,#genre#", txt)
+        self.assertIn("香港频道,#genre#", txt); self.assertIn("影视频道,#genre#", txt)
         self.assertEqual(txt.count("测试频道,#genre#"), 1)
         self.assertEqual(txt.count("http://"), 25)
 
@@ -147,10 +160,13 @@ class Top5Test(unittest.TestCase):
         cases = [
             ("五星体育", "", "体育频道"), ("华语电影", "", "影视频道"), ("金鹰卡通", "", "少儿频道"),
             ("Discovery探索", "", "美国频道"), ("国家地理", "", "纪实频道"),
-            ("MTV音乐", "", "音乐频道"), ("四川新闻", "", "地方频道"),
+            ("MTV音乐", "", "美国频道"), ("音乐之声", "", "音乐频道"), ("四川新闻", "", "地方频道"),
             ("浙江新闻", "", "地方频道"), ("北京新闻", "", "地方频道"),
             ("财经频道", "", "财经频道"), ("购物频道", "", "生活频道"),
             ("教育频道", "", "教育频道"), ("国际频道", "", "国际其他"),
+            ("Bein Sports Extra 2", "", core.FILTERED_GROUP),
+            ("Asianet Movies", "", core.FILTERED_GROUP),
+            ("KiKA", "", core.FILTERED_GROUP), ("Minika Go", "", core.FILTERED_GROUP),
             ("虎牙直播", "", "平台直播"), ("经典电视剧轮播", "", "轮播频道"),
             ("无名台", "", "国际其他"), ("无名台", "体育", "体育频道"),
             ("无名台", "电影", "影视频道"),
@@ -367,6 +383,29 @@ class SourceCapTest(unittest.TestCase):
             finally:
                 cli.MAX_SOURCE_CHANNELS = orig
             self.assertEqual(len(raw["s1"]), 3)
+
+class ForeignFilterMergeTest(unittest.TestCase):
+    """国外非中文过滤：不进目标/输出，体育整源强制不得复活，平台强制可覆盖。"""
+    def test_filtered_excluded_and_force_rules(self):
+        sources = [{"id": "s1", "name": "a", "enabled": True, "force_group": "体育频道"},
+                   {"id": "s2", "name": "b", "enabled": True, "force_group": "平台直播"}]
+        raw = {"s1": core.parse_subscription(
+                   "体育,#genre#\nBein Sports,http://a.example.com/bein.m3u8\n"
+                   "五星体育,http://a.example.com/wx.m3u8\n"),
+               "s2": core.parse_subscription(
+                   "直播,#genre#\nSomeStreamer,http://b.example.com/s.m3u8\n")}
+        channels = core.merge_channels(sources, raw, {})
+        by_name = {c["name"]: c["group"] for c in channels}
+        self.assertEqual(by_name["Bein Sports"], core.FILTERED_GROUP)
+        self.assertEqual(by_name["五星体育"], "体育频道")
+        self.assertEqual(by_name["SomeStreamer"], "平台直播")
+        target = core.target_channels(channels)
+        self.assertNotIn("Bein Sports", [c["name"] for c in target])
+        for c in target:
+            for line in c["lines"]:
+                line.update(status="ok", width=1920, height=1080)
+        self.assertNotIn("Bein", core.render_m3u(target))
+        self.assertNotIn("Bein", core.render_txt(target))
 
 class AdultLeakRegressionTest(unittest.TestCase):
     def test_tv_asahi_not_japanese_adult(self):

@@ -100,7 +100,7 @@ https://kugou.445569.xyz/live.m3u|group:音乐频道|cap:250
 https://jsnzkpg.de5.net/all.m3u|group:体育频道|cap:1000
 https://stymei.pages.dev/live.m3u|group:体育频道|cap:1000
 https://ztha.top/TVBox/lib/fwc.m3u|group:体育频道|cap:1000
-# 轮播/影视/MV（整源强制分类，每源限 250 台）
-https://wp.kayyw.com/f/XOpgIZ/%E7%BB%8F%E5%85%B8%E7%94%B5%E8%A7%86%E5%89%A7.txt|group:轮播频道|cap:250
+# 轮播/影视/MV（整源强制分类，每源限 250 台；wp.kayyw.com 经典
+# 电视剧源是电影轮播，2026-12-25 池田要求去掉，不再并入）
 http://wangziduoqing.com/yuan/zb.txt|group:轮播频道|cap:250
 https://ztha.top/TVBox/tv/MV.txt|group:音乐频道|cap:250

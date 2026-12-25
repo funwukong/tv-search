@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""tv-search CLI：搜索聚合 / 测活分级 / 全分类 / 每台最优 5 条 / 生成订阅。
+"""tv-search CLI：搜索聚合 / 测活分级 / 分类 / 每台最优 5 条 / 生成订阅。
 
 空壳工具：不内置任何频道、订阅地址或账号，源全部由用户以 --source 提供
 （http(s) 订阅地址或本地 .m3u/.txt 文件，可重复，多源聚合去重）。
 
 一键生成订阅：
   python -m tvsearch subscribe --source <订阅> [--keyword 湖南]
-      搜索聚合 → 测活 → 全分类 → 每台最优 5 条 → 写 live.m3u/live.txt
+      搜索聚合 → 测活 → 分类 → 每台最优 5 条 → 写 live.m3u/live.txt
       → 起 serve 订阅端点并打印订阅地址（--no-serve 只生成文件不常驻）。
   python -m tvsearch search 湖南 --source <订阅> --subscribe
       同上，只把搜索命中的台生成订阅。
@@ -121,14 +121,15 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
     deep 时另对每台前 8 条存活线做 L2 深测排序。"""
     lines = []
     for ch in channels:
-        # 候选封顶：核心分类多测保最优5线质量；全分类新增组少测，
+        # 候选封顶：核心分类多测保最优5线质量；分类新增组少测，
         # 平台/轮播/国际其他每台 2 条足够（主播流单线为主），防整轮超时
         if ch["group"] in ("平台直播", "轮播频道", "国际其他",
                            "日本成人台", "台湾松视台", "测试频道"):
             cap = 2
-        elif ch["group"] in ("港澳台", "中央", "卫视", "4K频道",
-                             "广东地方频道", "上海地方频道", "江苏地方频道",
-                             "湖南地方频道", "地方频道", "新加坡频道", "马来西亚频道"):
+        elif ch["group"] in ("香港频道", "台湾频道", "澳门频道", "中央", "卫视",
+                             "4K频道", "广东地方频道", "上海地方频道",
+                             "江苏地方频道", "湖南地方频道", "地方频道",
+                             "新加坡频道", "马来西亚频道", "美国频道", "英国频道"):
             cap = 8
         else:
             cap = 4
@@ -331,7 +332,7 @@ def serve_subscription(directory, host="0.0.0.0", port=34511, token="", public_u
     return 0
 
 def generate_and_serve(channels, args, keyword=""):
-    """搜索聚合后一键生成订阅：测活 → 全分类/关键词过滤 → 写文件 → serve 端点。"""
+    """搜索聚合后一键生成订阅：测活 → 分类/关键词过滤 → 写文件 → serve 端点。"""
     target = core.target_channels(channels)
     if keyword:
         target = core.search_channels(target, keyword)
@@ -366,7 +367,7 @@ def _add_pipeline_args(p, keyword=False):
     p.add_argument("--public-url", default="", help="对外地址前缀，如 https://tv.example.com（反代/域名）")
     p.add_argument("--no-serve", action="store_true", help="只生成订阅文件，不常驻 serve")
     if keyword:
-        p.add_argument("--keyword", default="", help="只生成搜索命中的台（留空=全分类全部）")
+        p.add_argument("--keyword", default="", help="只生成搜索命中的台（留空=分类全部）")
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="tvsearch", description="TV 搜索·测活·分类·最优5条路线·生成订阅（空壳无内置源）")
@@ -390,10 +391,10 @@ def main(argv=None):
     p.add_argument("--public-url", default="")
     p.add_argument("--no-serve", action="store_true")
 
-    p = sub.add_parser("subscribe", help="一键：搜索聚合→测活→全分类→最优5条→生成订阅地址/文件")
+    p = sub.add_parser("subscribe", help="一键：搜索聚合→测活→分类→最优5条→生成订阅地址/文件")
     _add_pipeline_args(p, keyword=True)
 
-    p = sub.add_parser("build", help="测活+全分类+最优5条，输出 m3u/txt 文件（不 serve）")
+    p = sub.add_parser("build", help="测活+分类+最优5条，输出 m3u/txt 文件（不 serve）")
     p.add_argument("--source", action="append", required=True)
     p.add_argument("--allow-private", action="store_true")
     p.add_argument("--out-dir", default="output")
@@ -432,7 +433,7 @@ def main(argv=None):
         print(f"共 {len(hits)} 台")
         return 0
 
-    # build：先按全分类过滤再测活，不测注定被过滤的台
+    # build：先按分类过滤再测活，不测注定被过滤的台
     target = core.target_channels(channels)
     if not args.no_check:
         apply_check(target, deep=args.deep, concurrency=args.concurrency,
@@ -440,7 +441,7 @@ def main(argv=None):
     report = write_subscription(target, args.out_dir, top=args.top, sources=args.source,
                                 checked=not args.no_check, deep=args.deep)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    print(f"已输出 {args.out_dir}/live.m3u、{args.out_dir}/live.txt（全分类、每台最优 {args.top} 条）；"
+    print(f"已输出 {args.out_dir}/live.m3u、{args.out_dir}/live.txt（分类、每台最优 {args.top} 条）；"
           f"生成订阅地址：python -m tvsearch serve --dir {args.out_dir} --port 34511")
     return 0
 
