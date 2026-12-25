@@ -407,6 +407,33 @@ class ForeignFilterMergeTest(unittest.TestCase):
         self.assertNotIn("Bein", core.render_m3u(target))
         self.assertNotIn("Bein", core.render_txt(target))
 
+class Mp4FilterTest(unittest.TestCase):
+    """mp4 直链直接过滤：不建台、不检测、不输出（电影/轮播点播文件）。"""
+    def test_mp4_filtered(self):
+        for url in ("http://a.example.com/movie.mp4",
+                    "http://a.example.com/movie.MP4?token=x",
+                    "https://a.example.com/v/1.mp4#frag"):
+            self.assertTrue(core.is_mp4_url(url), url)
+        for url in ("http://a.example.com/live.m3u8",
+                    "http://a.example.com/mp4/live.m3u8",
+                    "http://a.example.com/live.flv"):
+            self.assertFalse(core.is_mp4_url(url), url)
+        sources = [{"id": "s1", "name": "a", "enabled": True}]
+        raw = {"s1": core.parse_subscription(
+            "轮播,#genre#\n电影甲,http://a.example.com/a.mp4\n"
+            "湖南卫视,http://a.example.com/hn.mp4\n"
+            "湖南卫视,http://a.example.com/hn.m3u8\n")}
+        channels = core.merge_channels(sources, raw, {})
+        self.assertEqual([c["name"] for c in channels], ["湖南卫视"])
+        self.assertEqual([l["url"] for l in channels[0]["lines"]],
+                         ["http://a.example.com/hn.m3u8"])
+        # 手工构造的 mp4 线也不输出
+        c = ch("电影乙", "轮播频道", 2)
+        c["lines"][0]["url"] = "http://a.example.com/b.mp4"
+        self.assertEqual(len(core.output_lines(c)), 1)
+        c["lines"][1]["url"] = "http://a.example.com/c.mp4?x=1"
+        self.assertEqual(core.output_lines(c), [])
+
 class AdultLeakRegressionTest(unittest.TestCase):
     def test_tv_asahi_not_japanese_adult(self):
         self.assertNotEqual(core.classify("TV Asahi (NSFW) (Primehome)", "Japan"),

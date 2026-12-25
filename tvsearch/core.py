@@ -76,6 +76,17 @@ MIN_HEIGHT_GROUPS = {g: v[1] for g, v in MIN_RESOLUTION_GROUPS.items()}
 UNTESTABLE_SCHEMES = {"udp", "rtp", "rtsp", "rtmp", "mms", "p2p", "sop"}
 
 
+def is_mp4_url(url: str) -> bool:
+    """mp4 直链（多为电影/轮播点播文件，不是直播流）：2026-12-25 池田
+    要求直接过滤、不加入检测、不输出。只认路径以 .mp4 结尾（忽略
+    query/fragment/大小写/编码），m3u8 清单与分片不受影响。"""
+    try:
+        path = urllib.parse.unquote(urllib.parse.urlsplit(url or "").path)
+    except Exception:
+        return False
+    return path.lower().endswith(".mp4")
+
+
 # ---------- SSRF ----------
 _FAKE_IP_NET = ipaddress.ip_network("198.18.0.0/15")  # Clash fake-ip 应答段（与 fnStream 同口径）
 
@@ -860,7 +871,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
         if not src.get("enabled", True):
             continue
         for rc in raw_by_source.get(src["id"], []):
-            if not rc.url:
+            if not rc.url or is_mp4_url(rc.url):
                 continue
             key = normalize_name(rc.name) or rc.name
             group = classify(rc.name, rc.group)
@@ -1219,18 +1230,22 @@ def output_lines(ch: dict, limit: int = 5) -> list[dict]:
     无达标线保底 1 条最高分辨率线。每台至少保底 1 条（见 _fallback_line）。"""
     if limit <= 0:
         return []
+    lines = [l for l in ch["lines"] if not is_mp4_url(l.get("url", ""))]
+    if not lines:
+        return []
+    ch = {**ch, "lines": lines}
     spec = MIN_RESOLUTION_GROUPS.get(ch.get("group", ""))
     if spec:
-        ok_hd = [l for l in ch["lines"] if l["status"] == "ok"
+        ok_hd = [l for l in lines if l["status"] == "ok"
                  and (l.get("width") or 0) >= spec[0]
                  and (l.get("height") or 0) >= spec[1]]
         if ok_hd:
             dom = [l for l in ok_hd if is_domestic_line(l)]
             return sorted(dom or ok_hd, key=_res_rank)[:limit]
         return _fallback_line(ch)
-    ok = sorted((l for l in ch["lines"] if l["status"] == "ok"), key=_res_rank)
-    unt = sorted((l for l in ch["lines"] if l["status"] == "untestable"), key=_res_rank)
-    sus = sorted((l for l in ch["lines"] if l["status"] == "suspect" and l.get("last_ok")),
+    ok = sorted((l for l in lines if l["status"] == "ok"), key=_res_rank)
+    unt = sorted((l for l in lines if l["status"] == "untestable"), key=_res_rank)
+    sus = sorted((l for l in lines if l["status"] == "suspect" and l.get("last_ok")),
                  key=_res_rank)
     pool = ok + unt + sus
     dom = [l for l in pool if is_domestic_line(l)]

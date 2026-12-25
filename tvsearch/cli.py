@@ -134,7 +134,9 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
         else:
             cap = 4
         # 国内可达源优先测（海外测不通不等于国内不活，候选名额先给国内源）
-        ordered = sorted(ch["lines"], key=lambda l: 0 if core.is_domestic_line(l) else 1)
+        # mp4 直链不加入检测（merge 已过滤，这里防手工构造频道漏入）
+        ordered = sorted((l for l in ch["lines"] if not core.is_mp4_url(l.get("url", ""))),
+                         key=lambda l: 0 if core.is_domestic_line(l) else 1)
         lines.extend(ordered[:cap])
     results = core.check_lines(lines, concurrency=concurrency, per_host=6, timeout=timeout,
                                allow_private=allow_private, force=True)
