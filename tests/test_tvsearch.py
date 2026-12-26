@@ -544,7 +544,7 @@ class ChannelTemplateTest(unittest.TestCase):
             "ADULT 1,http://a.example.com/5.m3u8\n")}
         channels = core.merge_channels(sources, raw, {}, template=t)
         by_name = {c["name"]: c for c in channels}
-        self.assertEqual(set(by_name), {"CCTV1", "翡翠台", "ADULT 1"})
+        self.assertEqual(set(by_name), {"CCTV-1", "翡翠台", "ADULT 1"})
         self.assertEqual(len(by_name["CCTV1"]["lines"]), 2)
         self.assertEqual(by_name["翡翠台"]["group"], "香港频道")
         self.assertEqual(by_name["ADULT 1"]["group"], "测试频道")
