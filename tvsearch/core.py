@@ -1457,7 +1457,7 @@ def check_lines(lines: list[dict], concurrency: int = 32, per_host: int = 4,
     # 其它 host 全部饿死排队（实测瞬间完成的 host 被拖到慢 host 之后）。
     by_key: dict[tuple, dict] = {}
     if todo:
-        conc = max(1, min(concurrency, 64))
+        conc = max(1, min(concurrency, 128))  # 调用方传 96，此前封顶 64 使整轮贴着 workflow 40 分钟上限
         per = max(1, per_host)
         from collections import deque
         cond = threading.Condition()
@@ -2098,7 +2098,7 @@ def resolution_check_lines(lines: list[dict], concurrency: int = 8,
             seen[k] = {}
             todo.append((k, l))
     if todo:
-        with ThreadPoolExecutor(max_workers=max(1, min(concurrency, 32))) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, min(concurrency, 64))) as pool:  # 调用方传 96，此前封顶 32
             futs = {pool.submit(resolution_check_line, l, timeout, allow_private): k
                     for k, l in todo}
             for fut, k in futs.items():
