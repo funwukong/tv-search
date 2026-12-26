@@ -548,6 +548,24 @@ class ChannelTemplateTest(unittest.TestCase):
         self.assertEqual(by_name["翡翠台"]["group"], "香港频道")
         self.assertEqual(by_name["ADULT 1"]["group"], "测试频道")
 
+    def test_adult_live_bypasses_template_gate(self):
+        # 测试频道放宽清单门控：清单外成人直播台收录归测试频道，
+        # 点播标题仍过滤，其它清单外台仍不进
+        t = core.ChannelTemplate(self.LIST, self.ALIAS)
+        sources = [{"id": "s1", "name": "adult", "enabled": True,
+                    "force_group": "测试频道"},
+                   {"id": "s2", "name": "b", "enabled": True, "force_group": ""}]
+        raw = {"s1": core.parse_subscription(
+                   "清单外成人台,http://a.example.com/1.m3u8\n"
+                   "都市OL的情事-希崎杰西嘉,https://t33.cdn2020.com/video/m3u8/2024/03/31/x/index.m3u8\n"),
+               "s2": core.parse_subscription(
+                   "成人频道,http://a.example.com/2.m3u8\n"
+                   "平台主播甲,http://a.example.com/3.m3u8\n")}
+        channels = core.merge_channels(sources, raw, {}, template=t)
+        by_name = {c["name"]: c for c in channels}
+        self.assertEqual(set(by_name), {"清单外成人台", "成人频道"})
+        self.assertTrue(all(c["group"] == "测试频道" for c in channels))
+
 
 class CanonicalCentralSatelliteTest(unittest.TestCase):
     def test_canonical(self):
