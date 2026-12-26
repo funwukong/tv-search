@@ -1559,23 +1559,28 @@ def _fallback_line(ch: dict) -> list[dict]:
     return output_lines(ch, 5)
 
 
-def output_lines(ch: dict, limit: int = 5) -> list[dict]:
-    """只收录测活测通（status=ok）的线路：suspect/不可测/未测/dead
-    一律不收；已证低清口径取消，活的都收（分辨率只参与排序，
-    高分辨率在前）。每台尽量补齐 limit 条（默认 5），活线不足
-    出全部活线；mp4、失效地址仍过滤。"""
-    if limit <= 0:
-        return []
+def proven_below_720(line: dict) -> bool:
+    """已证低于720P：任一已知维度低于1280x720。未知不算已证低清。"""
+    w, h = line.get("width") or 0, line.get("height") or 0
+    return bool((w and w < 1280) or (h and h < 720))
+
+def output_lines(ch: dict, limit: int = 0) -> list[dict]:
+    """只收录测活测通（status=ok）且未已证低于720P的线路：已证
+    >=720P与分辨率未知测通都收（未知数量在报告单列），已证低清
+    去掉；suspect/不可测/未测/dead不收。有多少条保留多少条，
+    limit>0时才截断（兼容旧调用）；mp4、失效地址仍过滤。"""
     lines = [l for l in ch["lines"]
              if l.get("status") == "ok"
+             and not proven_below_720(l)
              and not is_mp4_url(l.get("url", ""))
              and not is_blocked_url(l.get("url", ""))]
-    return sorted(lines, key=lambda l: (-(l.get("height") or 0),
-                                        -(l.get("width") or 0),
-                                        *_res_rank(l)))[:limit]
+    lines = sorted(lines, key=lambda l: (-(l.get("height") or 0),
+                                         -(l.get("width") or 0),
+                                         *_res_rank(l)))
+    return lines[:limit] if limit and limit > 0 else lines
 
 
-def best_lines(ch: dict, limit: int = 5) -> list[dict]:
+def best_lines(ch: dict, limit: int = 0) -> list[dict]:
     """每台最优 limit 条路线（output_lines 别名，语义入口）。"""
     return output_lines(ch, limit)
 
@@ -1721,7 +1726,7 @@ def search_channels(channels: list[dict], keyword: str) -> list[dict]:
 
 
 def render_m3u(channels: list[dict], include_test: bool = False,
-               epg_url: str = "", limit: int = 5) -> str:
+               epg_url: str = "", limit: int = 0) -> str:
     head = "#EXTM3U"
     if epg_url:  # EPG 头：播放器自动拉节目单（地址由服务端按订阅令牌拼）
         safe = epg_url.replace('"', "'").replace("\n", " ").replace("\r", " ")
@@ -1746,7 +1751,7 @@ def render_m3u(channels: list[dict], include_test: bool = False,
     return "\n".join(parts) + "\n"
 
 
-def render_txt(channels: list[dict], include_test: bool = False, limit: int = 5) -> str:
+def render_txt(channels: list[dict], include_test: bool = False, limit: int = 0) -> str:
     parts: list[str] = []
     cur_group = None
     for ch in sorted(channels, key=channel_sort_key):

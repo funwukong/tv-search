@@ -155,22 +155,13 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
     for ch in channels:
         # 候选封顶：核心分类多测保最优5线质量；分类新增组少测，
         # 平台/轮播/国际其他每台 2 条足够（主播流单线为主），防整轮超时
-        if ch["group"] in ("国际其他",
-                           "日本成人台", "台湾松视台", "测试频道"):
-            cap = 5
-        elif ch["group"] in ("香港频道", "台湾频道", "澳门频道", "中央", "卫视",
-                             "4K频道", "广东地方频道", "上海地方频道",
-                             "江苏地方频道", "湖南地方频道", "地方频道",
-                             "新加坡频道", "马来西亚频道", "美国频道", "英国频道"):
-            cap = 8
-        else:
-            cap = 6
+        cap = None  # 有多少条线路测多少条、保留多少条，不再每台封顶
         # 国内可达源优先测（海外测不通不等于国内不活，候选名额先给国内源）
         # mp4 直链不加入检测（merge 已过滤，这里防手工构造频道漏入）
         ordered = sorted((l for l in ch["lines"] if not core.is_mp4_url(l.get("url", ""))
                           and not core.is_blocked_url(l.get("url", ""))),
                          key=lambda l: 0 if core.is_domestic_line(l) else 1)
-        lines.extend(ordered[:cap])
+        lines.extend(ordered)
     results = core.check_lines(lines, concurrency=concurrency, per_host=6, timeout=timeout,
                                allow_private=allow_private, force=True)
     for line, res in zip(lines, results):
@@ -180,8 +171,7 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
     for ch in channels:
         ok_count = 0
         for l in ch["lines"]:
-            if l["status"] == "ok" and ch["group"] in core.MIN_RESOLUTION_GROUPS \
-                    and (ch["group"] in core.STRICT_HD_GROUPS or ok_count < 3):
+            if l["status"] == "ok":  # 全部测通线实测分辨率，判720P门槛
                 ok_count += 1
                 # 平台/轮播无分辨率门槛，不做分辨率实测省整轮时间
                 if id(l) not in seen:
@@ -227,7 +217,7 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
         ch["lines"].sort(key=core.line_rank2)
     return channels
 
-def stats(channels, limit=5):
+def stats(channels, limit=0):
     out = {}
     for g in core.TARGET_GROUPS:
         chs = [c for c in channels if c["group"] == g]
@@ -245,7 +235,7 @@ def _atomic_write(path: pathlib.Path, text: str):
     tmp.write_text(text, encoding="utf-8")
     os.replace(tmp, path)
 
-def write_subscription(target, out_dir, top=5, sources=(), checked=True,
+def write_subscription(target, out_dir, top=0, sources=(), checked=True,
                        deep=False, keyword=""):
     """把已测活分类的频道写成订阅文件 live.m3u/live.txt + report.json。返回 report。"""
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
@@ -270,7 +260,10 @@ def write_subscription(target, out_dir, top=5, sources=(), checked=True,
               "total_lines": sum(len(core.output_lines(c, top)) for c in target),
               "sources": list(sources), "top": top, "checked": checked,
               "deep": deep, "keyword": keyword,
-              "min_resolution": {"口径": "全分类只收测通活线，已证低清不去掉，分辨率仅排序；每台尽量5条不足出全部活线"},
+              "min_resolution": {"口径": "只收测通活线且未已证低于720P；有多少条保留多少条",
+                                 "已证>=720P线": sum(1 for c in target for l in core.output_lines(c, top) if (l.get("height") or 0) >= 720),
+                                 "分辨率未知测通线": sum(1 for c in target for l in core.output_lines(c, top) if not (l.get("height") or 0)),
+                                 "已证低于720P去掉线": sum(1 for c in target for l in c["lines"] if l.get("status") == "ok" and core.proven_below_720(l))},
               "hd_channels": hd,
               "files": ["live.m3u", "live.txt"]}
     _atomic_write(out / "report.json", json.dumps(report, ensure_ascii=False, indent=2))
@@ -401,7 +394,7 @@ def _add_pipeline_args(p, keyword=False):
     p.add_argument("--source", action="append", required=True, help="订阅地址或本地 m3u/txt 文件，可重复")
     p.add_argument("--allow-private", action="store_true", help="允许内网源（默认 SSRF 拦私网）")
     p.add_argument("--out-dir", default="output")
-    p.add_argument("--top", type=int, default=5, help="每台最优路线条数，默认 5")
+    p.add_argument("--top", type=int, default=0, help="每台保留条数，0=全部保留")
     p.add_argument("--deep", action="store_true", help="L2 深测（分辨率/余量）参与排序")
     p.add_argument("--no-check", action="store_true", help="不测活（未知线路不输出，仅调试解析分类）")
     p.add_argument("--concurrency", type=int, default=32)
@@ -428,7 +421,7 @@ def main(argv=None):
     p.add_argument("--check", action="store_true", help="搜索结果先测活再显示")
     p.add_argument("--subscribe", action="store_true", help="搜索后生成订阅（测活+写 live.m3u/txt+serve 端点）")
     p.add_argument("--out-dir", default="output")
-    p.add_argument("--top", type=int, default=5)
+    p.add_argument("--top", type=int, default=0)
     p.add_argument("--deep", action="store_true")
     p.add_argument("--no-check", action="store_true")
     p.add_argument("--concurrency", type=int, default=32)
@@ -449,7 +442,7 @@ def main(argv=None):
     p.add_argument("--source", action="append", required=True)
     p.add_argument("--allow-private", action="store_true")
     p.add_argument("--out-dir", default="output")
-    p.add_argument("--top", type=int, default=5, help="每台最优路线条数，默认 5")
+    p.add_argument("--top", type=int, default=0, help="每台保留条数，0=全部保留")
     p.add_argument("--deep", action="store_true", help="L2 深测（分辨率/余量）参与排序")
     p.add_argument("--no-check", action="store_true", help="不测活（未知线路不输出，仅调试解析分类）")
     p.add_argument("--concurrency", type=int, default=32)

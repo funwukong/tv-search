@@ -104,25 +104,24 @@ class Top5Test(unittest.TestCase):
         c = ch("湖南卫视", "卫视", 8)
         c["lines"].reverse()
         best = core.best_lines(c)
-        self.assertEqual(len(best), 5)
-        self.assertEqual([l["latency_ms"] for l in best], [100, 110, 120, 130, 140])
+        self.assertEqual(len(best), 8)  # 有多少条保留多少条
+        self.assertEqual([l["latency_ms"] for l in best], [100, 110, 120, 130, 140, 150, 160, 170])
 
     def test_only_alive_lines_all_resolutions(self):
-        # 只收测通活线：低清活线也收（分辨率仅排序），不可测不收
+        # 只收测通活线：已证低于720P去掉，未知测通保留，不可测不收
         for group in ("中央", "卫视", "香港频道", "平台直播", "测试频道"):
             c = ch("测试台", group, 5)
             for line, h in zip(c["lines"], [1080, 720, 2160, None, 480]):
                 line["height"] = h
             c["lines"][2]["status"] = "untestable"
             got = core.output_lines(c)
-            self.assertEqual([l["height"] for l in got], [1080, 720, 480, None], group)
-        # 每台尽量 5 条：活线多于 5 取分辨率最高 5 条，不足出全部活线
+            self.assertEqual([l["height"] for l in got], [1080, 720, None], group)
+        # 不限条数：活线全部保留
         c = ch("测试台", "香港频道", 8)
         for line, h in zip(c["lines"], [720, 1080, 2160, 1080, 1080, 1080, 1080, 720]):
             line.update(width=1920, height=h)
         got = core.output_lines(c)
-        self.assertEqual(len(got), 5)
-        self.assertTrue(all(l["height"] >= 1080 for l in got))
+        self.assertEqual(len(got), 8)
 
     def test_dead_unknown_excluded(self):
         c = ch("CCTV1", "中央", 3)
@@ -139,14 +138,14 @@ class Top5Test(unittest.TestCase):
         m3u = core.render_m3u(channels)
         self.assertIn("香港频道", m3u); self.assertIn("影视频道", m3u)
         self.assertIn("国际其他", m3u); self.assertIn('group-title="测试频道"', m3u)
-        self.assertEqual(m3u.count("#EXTINF"), 25)
+        self.assertEqual(m3u.count("#EXTINF"), 40)
         # 测试频道在最后
         self.assertGreater(m3u.rindex('group-title="测试频道"'),
                            m3u.rindex('group-title="国际其他"'))
         txt = core.render_txt(channels)
         self.assertIn("香港频道,#genre#", txt); self.assertIn("影视频道,#genre#", txt)
         self.assertEqual(txt.count("测试频道,#genre#"), 1)
-        self.assertEqual(txt.count("http://"), 25)
+        self.assertEqual(txt.count("http://"), 40)
 
     def test_full_category_classify(self):
         cases = [
@@ -223,7 +222,7 @@ class JapaneseAdultTest(unittest.TestCase):
         c = ch("V Paradise", "日本成人台", 3)
         for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720), (854, 480)]):
             line.update(width=w, height=h)
-        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720, 480])
+        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
         c = ch("Pigoo", "日本成人台", 2)
         for line, h in zip(c["lines"], [480, 576]):
             line.update(status="suspect", width=1024, height=h)
