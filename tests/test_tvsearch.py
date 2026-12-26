@@ -77,7 +77,7 @@ class ClassifyTest(unittest.TestCase):
 
     def test_default_full_category_no_template(self):
         from tvsearch import cli
-        self.assertIsNone(cli.load_template())
+        tpl=cli.load_template(); self.assertTrue(tpl.hybrid); self.assertGreater(len(tpl.entries),1700)
         self.assertLess(core.GROUP_ORDER.index("中央"),
                         core.GROUP_ORDER.index("时尚频道"))
         self.assertLess(core.GROUP_ORDER.index("时尚频道"),
@@ -566,3 +566,20 @@ class CanonicalCentralSatelliteTest(unittest.TestCase):
         self.assertNotEqual(core.classify("湖南经视", "央视卫视"), "中央")
         self.assertEqual(core.classify("山东卫视", ""), "卫视")
         self.assertEqual(core.classify("CGTN俄语", ""), "中央")
+
+
+class HybridListTest(unittest.TestCase):
+    def test_gated_groups(self):
+        tpl = core.ChannelTemplate("【中央】\nCCTV-1\n【卫视】\n山东卫视\n【地方频道】\n南京新闻综合\n", "")
+        tpl.hybrid = True
+        src=[{"id":"s1","name":"x","enabled":True}]
+        raw={"s1":[core.RawChannel("CCTV1综合","http://a/1.m3u8","央视"),
+                   core.RawChannel("湖南卫视","http://a/2.m3u8","卫视"),
+                   core.RawChannel("TVB翡翠台","http://a/3.m3u8","香港"),
+                   core.RawChannel("南京新闻综合","http://a/4.m3u8","地方"),
+                   core.RawChannel("苏州新闻综合","http://a/5.m3u8","地方")]}
+        chs=core.merge_channels(src,raw,{},template=tpl)
+        names={c["name"] for c in chs}
+        self.assertIn("CCTV-1 综合",names); self.assertIn("TVB翡翠台",names)
+        self.assertIn("南京新闻综合",names)
+        self.assertNotIn("湖南卫视",names); self.assertNotIn("苏州新闻综合",names)

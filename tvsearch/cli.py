@@ -38,20 +38,21 @@ MAX_SOURCE_CHANNELS = 3000
 
 
 def load_template(channels_path="", alias_path=""):
-    """频道列表模板：仅显式 --channels 时启用（只按列表提取）；默认
-    全分类口径（所有国家地区分组、只收活线），不读 channels.txt。"""
-    if not channels_path:
-        return None
+    """频道列表模板：显式 --channels 全清单提取；默认读 channels-cn.txt
+    混合口径（中央/卫视/地方按清单提取，其它分组全分类只收活线）。"""
     root = pathlib.Path(__file__).resolve().parent.parent
-    cp = pathlib.Path(channels_path)
+    hybrid = not channels_path
+    cp = pathlib.Path(channels_path) if channels_path else root / "channels-cn.txt"
     ap = pathlib.Path(alias_path) if alias_path else root / "alias.txt"
     if not cp.is_file():
         return None
     tpl = core.ChannelTemplate(cp.read_text(encoding="utf-8", errors="ignore"),
                                ap.read_text(encoding="utf-8", errors="ignore")
                                if ap.is_file() else "")
+    tpl.hybrid = hybrid
     print(f"频道列表模板 {cp.name}: {len(tpl.entries)} 台 / "
-          f"{len(tpl.groups)} 组，别名 {len(tpl._alias)} 条", file=sys.stderr)
+          f"{len(tpl.groups)} 组，别名 {len(tpl._alias)} 条"
+          f"{'（混合：中央/卫视/地方按清单）' if hybrid else ''}", file=sys.stderr)
     return tpl
 
 def load_sources(specs, allow_private=False, template=None):
@@ -114,9 +115,8 @@ def load_sources(specs, allow_private=False, template=None):
             for rc in channels:
                 rc.headers.setdefault("User-Agent", ua)
         raw[sid] = channels
-        if template is not None:
-            # 只按列表提取在 cap 截断前过滤，列表台不被源前段无关台挤掉；
-            # 列表命中不被 only/强制分类二次过滤（分组以列表为准）
+        if template is not None and not getattr(template, "hybrid", False):
+            # 只按列表提取在 cap 截断前过滤，列表台不被源前段无关台挤掉
             raw[sid] = [rc for rc in raw[sid] if template.resolve(rc.name)]
         elif only_groups:
             raw[sid] = [rc for rc in raw[sid]
@@ -126,7 +126,8 @@ def load_sources(specs, allow_private=False, template=None):
                   f"{cap} 条", file=sys.stderr)
             # 截断优先保留中央/卫视/4K，避免大源前段无关台挤掉央卫补齐线
             pri = [rc for rc in raw[sid]
-                   if core.classify(rc.name, rc.group) in ("中央", "卫视", "4K频道")]
+                   if core.classify(rc.name, rc.group) in ("中央", "卫视", "4K频道")
+                   or (template is not None and template.resolve(rc.name))]
             rest = [rc for rc in raw[sid] if rc not in pri]
             raw[sid] = (pri + rest)[:cap]
         print(f"源 {spec}: {len(raw[sid])} 条", file=sys.stderr)
