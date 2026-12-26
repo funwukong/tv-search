@@ -78,7 +78,7 @@ https://www.iyouhun.com/tv/zb|cap:1500
 https://ds65.tv1288.xyz|ua:bingcha/1.1 (mianfeifenxiang)|cap:1500
 https://iptv.445569.xyz/live.m3u|cap:1500
 # 咪咕系
-https://develop202.github.io/migu_video/interface.txt
+# develop202 咪咕源 2026-12-26 验证为空（仅文件头 0 条）已清理
 http://www.52top.com.cn:678/downloads/migu.txt
 # IPv6（需开启 IPv6 网络，线路排序 IPv6 垫底）
 https://live.fanmingming.cn/tv/m3u/ipv6.m3u|cap:1000
