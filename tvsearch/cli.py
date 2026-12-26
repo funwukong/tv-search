@@ -117,11 +117,11 @@ def load_sources(specs, allow_private=False, template=None):
         raw[sid] = channels
         if template is not None and not getattr(template, "hybrid", False):
             # 只按列表提取在 cap 截断前过滤，列表台不被源前段无关台挤掉；
-            # 成人直播放宽清单门控（整源强制测试/分类判定成人直接保留，
-            # 点播标题仍过滤），否则台名对不上清单测试频道整批被挡成 0 台
+            # 测试/音乐/时尚放宽清单门控（整源强制/分类判定该组直接保留，
+            # MV/点播仍过滤），否则台名对不上清单整批被挡成 0 台
             raw[sid] = [rc for rc in raw[sid] if template.resolve(rc.name)
-                        or core.is_adult_live_entry(rc.name, rc.group, rc.url,
-                                                    force_group)]
+                        or core.relaxed_live_group(rc.name, rc.group, rc.url,
+                                                   force_group)]
         elif only_groups:
             raw[sid] = [rc for rc in raw[sid]
                         if core.classify(rc.name, rc.group) in only_groups]

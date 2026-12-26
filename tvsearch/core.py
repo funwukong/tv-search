@@ -1068,18 +1068,31 @@ def classify(name: str, raw_group: str = "") -> str:
 # 只补列表外变体；同一别名指向多个列表频道视为歧义，不猜、不合并。
 GATED_GROUPS = {"中央", "卫视", "地方频道", "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道"}
 
-# 测试频道放宽清单门控（2026-12-26）：成人直播源台名与清单名对不上，
-# 按清单精确匹配会整批挡掉致测试频道 0 台。该组不按清单台名匹配：
-# 整源强制测试频道、或分类判定为成人直播的条目直接收录归测试频道
-# 最后；点播标题/VOD 地址仍由 is_non_tv_entry 过滤，只留直播频道本身。
+# 测试/音乐/时尚放宽清单门控（2026-12-26）：成人直播源台名与清单名
+# 对不上，按清单精确匹配会整批挡掉致测试频道 0 台；音乐/时尚同口径。
+# 这三组不按清单台名匹配：整源强制该组、或分类判定为该组的电视直播
+# 条目直接收录归对应组（测试频道最后）；MV/点播标题/VOD 地址仍由
+# is_non_tv_entry 过滤，只留直播频道本身。其它分组清单口径不变。
 TEST_GROUPS = {"测试频道", "日本成人台", "台湾松视台"}
+RELAXED_GROUPS = TEST_GROUPS | {"音乐频道", "时尚频道"}
+
+
+def relaxed_live_group(name: str, raw_group: str = "", url: str = "",
+                       force_group: str = "") -> str | None:
+    """放宽门控条目应归的组；非放宽组/非电视直播返回 None。"""
+    if is_non_tv_entry(name, raw_group, url):
+        return None
+    group = classify(name, raw_group)
+    if group in RELAXED_GROUPS:
+        return group
+    if force_group in RELAXED_GROUPS:
+        return force_group
+    return None
 
 
 def is_adult_live_entry(name: str, raw_group: str = "", url: str = "",
                         force_group: str = "") -> bool:
-    if is_non_tv_entry(name, raw_group, url):
-        return False
-    return force_group in TEST_GROUPS or classify(name, raw_group) in TEST_GROUPS
+    return relaxed_live_group(name, raw_group, url, force_group) in TEST_GROUPS
 
 class ChannelTemplate:
     hybrid = False  # True: 中央/卫视/地方按清单门控，其它分组全分类
@@ -1174,17 +1187,17 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                     or (template is None and (src.get("force_group") or "") in (
                         "平台直播", "轮播频道", "歌手2026")):
                 continue
-            adult = is_adult_live_entry(rc.name, rc.group, rc.url,
-                                        src.get("force_group") or "")
-            adult_hit = template.resolve(rc.name) \
-                if template is not None and adult else None
-            if template is not None and not adult:
+            relaxed = relaxed_live_group(rc.name, rc.group, rc.url,
+                                         src.get("force_group") or "")
+            relaxed_hit = template.resolve(rc.name) \
+                if template is not None and relaxed else None
+            if template is not None and not relaxed:
                 # 只按列表提取：列表外且别名无命中不进；命中则路线归
                 # 列表频道、分组按列表（不被源分组/强制分类改组）。
                 # hybrid（中央/卫视/地方清单）：清单外但属门控分组不进，
                 # 其它分组走下方全分类。
-                # 成人直播例外（adult）：不按清单台名门控，落到下方合并
-                # 归测试频道；命中清单时借清单名作合并键防同台拆两台。
+                # 测试/音乐/时尚例外（relaxed）：不按清单台名门控，落到下方
+                # 合并归对应组；命中清单时借清单名作合并键防同台拆两台。
                 hit = template.resolve(rc.name)
                 if hit is None:
                     if getattr(template, "hybrid", False) and \
@@ -1226,11 +1239,11 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                         line["status"] = "untestable"
                     ch["lines"].append(line)
                     continue
-            key = normalize_name(adult_hit[0]) if adult_hit else \
+            key = normalize_name(relaxed_hit[0]) if relaxed_hit else \
                 (normalize_name(rc.name) or rc.name)
             group = classify(rc.name, rc.group)
-            if adult and group not in TEST_GROUPS:
-                group = "测试频道"
+            if relaxed:
+                group = relaxed
             # 源强制分类（平台直播/轮播/体育等整源同类，主播名无关键词可判）：
             # 成人判定不被强制覆盖；国外非中文过滤只被平台直播/轮播强制
             # 覆盖（主播名无国别），体育/音乐整源不得把国外非中文台复活；
@@ -1244,7 +1257,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                 group = force
             ch = channels.get(key)
             if ch is None:
-                ch = {"key": key, "name": display_name(adult_hit[0] if adult_hit else rc.name), "group": group, "tvg_id": rc.tvg_id,
+                ch = {"key": key, "name": display_name(relaxed_hit[0] if relaxed_hit else rc.name), "group": group, "tvg_id": rc.tvg_id,
                       "logo": rc.logo, "lines": []}
                 channels[key] = ch
             # 组别投票：成人专名（日本成人台/台湾松视台）命中优先于泛成人
