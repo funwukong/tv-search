@@ -21,7 +21,7 @@ def main() -> int:
     if not sources:
         print("sources.txt 为空", file=sys.stderr); return 1
     cmd = [sys.executable, "-m", "tvsearch", "build", "--out-dir", "output",
-           "--top", "0", "--concurrency", "48", "--timeout", "7"]
+           "--top", "0", "--concurrency", "96", "--timeout", "6"]
     for s in sources:
         cmd += ["--source", s]
     print("+", " ".join(cmd), flush=True)

@@ -182,7 +182,7 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
             return
         print(f"分辨率实测{label} {len(cands)} 线（只收测通活线，分辨率仅排序）…", file=sys.stderr)
         for line, res in zip(cands, core.resolution_check_lines(
-                cands, concurrency=48, timeout=max(timeout, 8.0),
+                cands, concurrency=96, timeout=max(timeout, 8.0),
                 allow_private=allow_private)):
             if res:
                 line.update({k: v for k, v in res.items() if v not in (None, "") or k == "deep_error"})
