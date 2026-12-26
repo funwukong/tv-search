@@ -97,3 +97,6 @@ https://raw.githubusercontent.com/CCSH/IPTV/main/live_lite.m3u
 # best-fan/iptv-sources cn_all（411 条，国内向）
 https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8
 # 2026-12-26 只取电视直播：平台直播/轮播/MV/歌手源已移除，点播标题型条目代码过滤
+# 2026-12-26 补齐中央卫视追加高热度国内源
+https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u
+https://raw.githubusercontent.com/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u

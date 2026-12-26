@@ -13,8 +13,8 @@ class ClassifyTest(unittest.TestCase):
             ("湖南卫视", "", "卫视"), ("浙江卫视", "", "卫视"),
             ("CCTV-4K超高清", "", "4K频道"), ("广东4K", "", "广东地方频道"),
             ("CNN", "", "美国频道"), ("BBC World News", "", "英国频道"),
-            ("广东卫视", "", "广东地方频道"), ("珠江频道", "", "广东地方频道"),
-            ("深圳卫视", "", "广东地方频道"), ("广州新闻", "", "广东地方频道"),
+            ("广东卫视", "", "卫视"), ("珠江频道", "", "广东地方频道"),
+            ("深圳卫视", "", "卫视"), ("广州新闻", "", "广东地方频道"),
             ("电影频道", "", "影视频道"), ("成人频道", "", "测试频道"),
             ("无名台", "港澳台", "台湾频道"), ("无名台", "国外新闻", "国际其他"),
             # 地方扩展：东方/江苏/湖南卫视不归地方、留卫视组
@@ -476,7 +476,7 @@ class NonTvFilterTest(unittest.TestCase):
 class ClassifyNormTest(unittest.TestCase):
     def test_display_name_and_order(self):
         self.assertEqual(core.display_name("CCTV6"), "CCTV-6")
-        self.assertEqual(core.display_name("CCTV17"), "CCTV-17")
+        self.assertEqual(core.display_name("CCTV17"), "CCTV-17 农业农村")
         self.assertEqual(core.display_name("上海卫视"), "东方卫视")
         self.assertEqual(core.display_name("新聞頻道"), "新闻频道")
         self.assertEqual(core.classify("CHC动作电影", "中央"), "影视频道")
@@ -544,7 +544,25 @@ class ChannelTemplateTest(unittest.TestCase):
             "ADULT 1,http://a.example.com/5.m3u8\n")}
         channels = core.merge_channels(sources, raw, {}, template=t)
         by_name = {c["name"]: c for c in channels}
-        self.assertEqual(set(by_name), {"CCTV-1", "翡翠台", "ADULT 1"})
-        self.assertEqual(len(by_name["CCTV-1"]["lines"]), 2)
+        self.assertEqual(set(by_name), {"CCTV-1 综合", "翡翠台", "ADULT 1"})
+        self.assertEqual(len(by_name["CCTV-1 综合"]["lines"]), 2)
         self.assertEqual(by_name["翡翠台"]["group"], "香港频道")
         self.assertEqual(by_name["ADULT 1"]["group"], "测试频道")
+
+
+class CanonicalCentralSatelliteTest(unittest.TestCase):
+    def test_canonical(self):
+        cases = {"CCTV1综合":"CCTV-1 综合","CCTV-17":"CCTV-17 农业农村",
+                 "CCTV-4 K":"CCTV-4K","CCTV-8K超高清":"CCTV-8K",
+                 "CGTN":"CGTN英语","CGTN西语":"CGTN西班牙语",
+                 "CGTN Documentary":"CGTN纪录","CGTN俄语":"CGTN俄语",
+                 "CETV2":"CETV-2","中国教育1台":"CETV-1",
+                 "央视风云剧场":"CCTV-风云剧场","风云剧场":"CCTV-风云剧场",
+                 "福建海峡卫视":"海峡卫视","农林卫视":"中国农林卫视"}
+        for raw, want in cases.items():
+            self.assertEqual(core.display_name(raw), want, raw)
+            self.assertEqual(core.normalize_name(raw), want.replace(" ",""), raw)
+    def test_central_not_by_group(self):
+        self.assertNotEqual(core.classify("湖南经视", "央视卫视"), "中央")
+        self.assertEqual(core.classify("山东卫视", ""), "卫视")
+        self.assertEqual(core.classify("CGTN俄语", ""), "中央")

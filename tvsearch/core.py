@@ -515,7 +515,65 @@ _TRAD2SIMP = str.maketrans({"視": "视", "電": "电", "頻": "频", "紅": "�
                             "廣": "广", "東": "东", "門": "门", "澳": "澳"})
 
 
+_CCTV_STD = {1:"综合",2:"财经",3:"综艺",4:"中文国际",5:"体育",6:"电影",
+             7:"国防军事",8:"电视剧",9:"纪录",10:"科教",11:"戏曲",
+             12:"社会与法",13:"新闻",14:"少儿",15:"音乐",16:"奥林匹克",
+             17:"农业农村"}
+_CGTN_STD = {"":"CGTN英语","英语":"CGTN英语","ENGLISH":"CGTN英语",
+             "法语":"CGTN法语","FRANCAIS":"CGTN法语","FRANÇAIS":"CGTN法语",
+             "西班牙语":"CGTN西班牙语","西语":"CGTN西班牙语","ESPANOL":"CGTN西班牙语",
+             "阿拉伯语":"CGTN阿拉伯语","阿语":"CGTN阿拉伯语","ARABIC":"CGTN阿拉伯语",
+             "俄语":"CGTN俄语","RUSSIAN":"CGTN俄语",
+             "纪录":"CGTN纪录","记录":"CGTN纪录","外语纪录":"CGTN纪录",
+             "DOCUMENTARY":"CGTN纪录"}
+_CCTV_PAID = ("风云剧场","风云足球","风云音乐","怀旧剧场","第一剧场","高尔夫网球",
+              "女性时尚","央视文化精品","文化精品","电视指南","央视台球","兵器科技",
+              "卫生健康","发现之旅","老故事","梨园","中国天气","重温经典","世界地理")
+_SAT_STD = {"上海卫视":"东方卫视","内蒙卫视":"内蒙古卫视","福建海峡卫视":"海峡卫视",
+            "农林卫视":"中国农林卫视","福建卫视":"东南卫视"}
+
+def canonical_name(name: str) -> str:
+    """中央/卫视标准台名归一（补齐防重复）：变体名统一到标准名，
+    非中央卫视台返回空串。"""
+    n = (name or "").strip().translate(_TRAD2SIMP)
+    n = re.sub(r"[（(【\[][^）)】\]]*[）)】\]]", "", n)
+    n = re.sub(r"\s+", "", n)
+    n = re.sub(r"(?i)(超高清|高清|超清|标清|蓝光|HD|FHD|UHD|1080P|720P|HEVC|H\.?265|IPV6|V6)+$", "", n)
+    up = n.upper()
+    m = re.fullmatch(r"(?i)CCTV[-_]?(4K|8K)(超高清|频道)?", n)
+    if m:
+        return f"CCTV-{m.group(1).upper()}"
+    m = re.fullmatch(r"(?i)CCTV[-_]?(\d+)(\+)?(.*)", n)
+    if m and int(m.group(1)) in _CCTV_STD:
+        num, plus, rest = int(m.group(1)), m.group(2) or "", m.group(3) or ""
+        rest = re.sub(r"频道$", "", rest)
+        if plus:
+            return "CCTV-5+ 体育赛事"
+        if rest in ("港澳版", "欧洲", "美洲") and num in (1, 4):
+            return f"CCTV-{num} {rest}"
+        return f"CCTV-{num} {_CCTV_STD[num]}"
+    m = re.fullmatch(r"(?i)CG[NT]N[-_]?(.*)", n)
+    if m:
+        key = re.sub(r"频道$", "", m.group(1) or "").upper()
+        if key in _CGTN_STD:
+            return _CGTN_STD[key]
+    m = re.fullmatch(r"(?i)CETV[-_]?(\d+)(频道|台)?", n) or \
+        re.fullmatch(r"中国教育[-_]?(\d+)(频道|台)?", n)
+    if m:
+        return f"CETV-{m.group(1)}"
+    base = re.sub(r"(?i)^(CCTV|CCTB|央视|中央新影)[-_ ]?", "", n)
+    base = re.sub(r"频道$", "", base)
+    if base in _CCTV_PAID:
+        return f"CCTV-{base}"
+    if n in _SAT_STD:
+        return _SAT_STD[n]
+    return ""
+
+
 def normalize_name(name: str) -> str:
+    canon = canonical_name(name)
+    if canon:
+        return re.sub(r"\s+", "", canon)
     # 繁简同台合并（松視1台=松视1台、彩虹電影=彩虹电影）
     name = (name or "").translate(_TRAD2SIMP)
     # 只剥分辨率/状态括号（720p/Geo-blocked 等）；国家括号保留，
@@ -572,6 +630,9 @@ _SATELLITE_FULL = {"上海卫视": "东方卫视", "内蒙卫视": "内蒙古卫
 
 def display_name(name: str) -> str:
     """台名归一规范：CCTV-1 格式、卫视全称、繁简统一。"""
+    canon = canonical_name(name)
+    if canon:
+        return canon
     n = (name or "").strip().translate(_TRAD_SIMP)
     n = re.sub(r"\s+", " ", n)
     m = re.match(r"(?i)^CCTV[-_ ]?(\d+)(\+)?(?:\s*(.*))?$", n)
@@ -907,6 +968,10 @@ def classify(name: str, raw_group: str = "") -> str:
         return "测试频道"
     probe = f"{name} {g}".upper()
     name_upper = (name or "").upper()
+    if canonical_name(name).startswith(("CCTV-", "CGTN", "CETV-")):
+        return "4K频道" if canonical_name(name) in ("CCTV-4K", "CCTV-8K") else "中央"
+    if re.sub(r"\s+", "", name or "") in ("广东卫视", "深圳卫视", "廣東衛視"):
+        return "卫视"
     chinese = is_chinese_channel(name, g)
     if any(k.upper() in probe for k in _GD_KW):
         return "广东地方频道"
@@ -935,7 +1000,7 @@ def classify(name: str, raw_group: str = "") -> str:
         return "英国频道"
     if "半岛" in (name or "") or "半島" in (name or ""):
         return "卡塔尔频道"
-    if any(k in probe for k in ("CCTV", "CGTN", "央视", "中央")):
+    if any(k in name_upper for k in ("CCTV", "CGTN", "CETV", "央视", "中央新影")):
         return "中央"
     # 国家地区：新加坡/马来西亚/美国/英国全取，其他国家只取中文频道
     country = _country_group(name, probe)
@@ -990,8 +1055,6 @@ def classify(name: str, raw_group: str = "") -> str:
     for known in TARGET_GROUPS:
         if known in g:
             return known
-    if "央视" in g or "中央" in g:
-        return "中央"
     # 无法判定：只留中文归国际其他，英文无名台按国外非中文过滤
     return "国际其他"
 

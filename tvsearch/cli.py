@@ -124,7 +124,11 @@ def load_sources(specs, allow_private=False, template=None):
         if len(raw[sid]) > cap:
             print(f"警告：源 {spec} {len(raw[sid])} 条超上限，截断到 "
                   f"{cap} 条", file=sys.stderr)
-            raw[sid] = raw[sid][:cap]
+            # 截断优先保留中央/卫视/4K，避免大源前段无关台挤掉央卫补齐线
+            pri = [rc for rc in raw[sid]
+                   if core.classify(rc.name, rc.group) in ("中央", "卫视", "4K频道")]
+            rest = [rc for rc in raw[sid] if rc not in pri]
+            raw[sid] = (pri + rest)[:cap]
         print(f"源 {spec}: {len(raw[sid])} 条", file=sys.stderr)
     if not sources:
         raise SystemExit("全部订阅源拉取失败")
