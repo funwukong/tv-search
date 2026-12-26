@@ -101,3 +101,7 @@ https://ztha.top/TVBox/lib/fwc.m3u|group:体育频道|cap:1000
 # 电视剧源是电影轮播，2026-12-25 池田要求去掉，不再并入）
 http://wangziduoqing.com/yuan/zb.txt|group:轮播频道|cap:250
 https://ztha.top/TVBox/tv/MV.txt|group:音乐频道|cap:250
+# 2026-12-26 追加国内向源：CCSH/IPTV live_lite（2593 条，未超单源上限）
+https://raw.githubusercontent.com/CCSH/IPTV/main/live_lite.m3u
+# best-fan/iptv-sources cn_all（411 条，国内向）
+https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8
