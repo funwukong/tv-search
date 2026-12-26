@@ -106,7 +106,7 @@ class Top5Test(unittest.TestCase):
                 line["height"] = h
             c["lines"][2]["status"] = "untestable"
             got = core.output_lines(c)
-            self.assertEqual(sorted(l["height"] for l in got), [1080], group)
+            self.assertEqual([l["height"] for l in got], [1080, None, 2160], group)
         # 宽度不足 1920 不达标（1440x1080）
         c = ch("测试台", "中央", 2)
         c["lines"][0].update(width=1440, height=1080)
@@ -126,7 +126,7 @@ class Top5Test(unittest.TestCase):
                                                  (854, 480), (None, None)]):
                 line.update(width=w, height=h)
             got = core.output_lines(c)
-            self.assertEqual(sorted(l["height"] for l in got), [720, 1080], group)
+            self.assertEqual([l["height"] for l in got], [1080, 720, None], group)
         # 1080 够 5 条：720 全去掉；不足 5 条才用 720 补齐，低清不补位
         c = ch("测试台", "香港频道", 8)
         for line, h in zip(c["lines"], [720, 1080, 2160, 1080, 1080, 1080, 1080, 720]):
@@ -144,26 +144,26 @@ class Top5Test(unittest.TestCase):
         for line, h in zip(c["lines"], [1080, 720, 480]):
             line.update(width=1920, height=h)
         self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
-        # 无 720：保底最高分辨率 1 条（576 胜国内 480，未知垫底）
+        # 无 720：已证低清去掉，只剩未知测通补位
         c = ch("湖南经视", "湖南地方频道", 3)
         for line, h in zip(c["lines"], [480, 576, None]):
             line.update(width=1024, height=h)
         c["lines"][0]["url"] = "http://live.example.cn/low.m3u8"
         got = core.output_lines(c)
-        self.assertEqual(len(got), 1); self.assertEqual(got[0]["height"], 576)
+        self.assertEqual(len(got), 1); self.assertIsNone(got[0]["height"])
 
     def test_fallback_one_highest_resolution(self):
-        # 地方海外全测不通：保底 1 条可疑线（国内源优先）
+        # 地方海外全测不通：可疑线补齐，国内源优先排前
         c = ch("四川新闻", "地方频道", 2)
         for line in c["lines"]:
             line.update(status="suspect", width=None, height=None)
         c["lines"][1]["url"] = "http://live.example.cn/c1.m3u8"
         got = core.output_lines(c)
-        self.assertEqual(len(got), 1); self.assertIn(".cn", got[0]["url"])
+        self.assertEqual(len(got), 2); self.assertIn(".cn", got[0]["url"])
 
     def test_central_satellite_proven_hd_unknown_ok_fallback(self):
-        # 中央/卫视：已证 >=1920x1080 优先；无已证线时未知但测通保底
-        # 1 条；已证低于门槛、未测通线不保底
+        # 中央/卫视至少 5 条：已证 >=1920x1080 优先，未知测通其次，
+        # 不足用不可测/可疑补齐；已证低于门槛去掉
         for group in ("中央", "卫视"):
             c = ch("测试台", group, 6)
             c["lines"][0].update(width=1280, height=720)            # 已证低清 ok
@@ -173,26 +173,30 @@ class Top5Test(unittest.TestCase):
             c["lines"][4].update(width=1920, height=1079)           # 已证差 1 行
             c["lines"][5].update(width=1440, height=None)           # 已知宽不足
             got = core.output_lines(c)
-            self.assertEqual(got, [c["lines"][1]], group)
-            # 多条未知测通也只保底 1 条；只知一维且达标仍算未知
+            self.assertEqual(got, [c["lines"][1], c["lines"][3], c["lines"][2]], group)
+            # 只知一维且达标仍算未知测通，排在全未知前（国内/分辨率序）
             c["lines"][0].update(width=1920, height=None)
-            self.assertEqual(core.output_lines(c), [c["lines"][0]], group)
-            # 有已证达标线只出达标线，未知线不补位；国内优先排序
+            self.assertEqual(core.output_lines(c)[:2],
+                             [c["lines"][0], c["lines"][1]], group)
+            # 有已证达标线优先，未知/次优补齐到 5；国内优先排序
             c["lines"][0].update(width=1920, height=1080)
             c["lines"][0]["url"] = "http://live.example.cn/hd.m3u8"
             c["lines"][1].update(width=3840, height=2160)
             c["lines"][5].update(width=None, height=None)           # 未知 ok
             got = core.output_lines(c)
-            self.assertEqual([l["height"] for l in got], [1080, 2160], group)
-            # 无未知测通线时不拿可疑/不可测/已证低清保底
+            self.assertEqual([l["height"] for l in got[:2]], [1080, 2160], group)
+            self.assertEqual(len(got), 5, group)
+            # 全可疑也补齐出全部（不足 5 出全部），已证低清仍去掉
             for line in c["lines"]:
                 line.update(status="suspect", width=None, height=None)
-            self.assertEqual(core.output_lines(c), [], group)
+            self.assertEqual(len(core.output_lines(c)), 5, group)
 
     def test_dead_unknown_excluded(self):
         c = ch("CCTV1", "中央", 3)
         c["lines"][0]["status"] = "dead"; c["lines"][1]["status"] = "unknown"
-        self.assertEqual(len(core.output_lines(c)), 1)
+        got = core.output_lines(c)
+        self.assertEqual(len(got), 2)  # dead 去掉，未测补位
+        self.assertNotIn(c["lines"][0], got)
 
     def test_render_full_categories_and_top5(self):
         # 全分类：影视/国际其他输出，所有成人归并测试频道排最后全部显示
@@ -228,17 +232,17 @@ class Top5Test(unittest.TestCase):
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
-        # 平台/轮播未测通不保底凑数；地方频道未测通保底 1 条国内线
+        # 所有分组至少 5 条：未测通可疑线也补位（不足出全部）
         c = ch("主播甲", "平台直播", 2)
         for line in c["lines"]:
             line.update(status="suspect", width=None, height=None)
             line["source_name"] = "https://sub.ottiptv.cc/huyayqk.m3u"
-        self.assertEqual(core.output_lines(c), [])
+        self.assertEqual(len(core.output_lines(c)), 2)
         c = ch("四川新闻", "地方频道", 2)
         for line in c["lines"]:
             line.update(status="suspect", width=None, height=None)
             line["source_name"] = "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"
-        self.assertEqual(len(core.output_lines(c)), 1)
+        self.assertEqual(len(core.output_lines(c)), 2)
 
     def test_source_suffix_group_ua_cap(self):
         with tempfile.TemporaryDirectory() as d:
@@ -291,12 +295,11 @@ class JapaneseAdultTest(unittest.TestCase):
         for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720), (854, 480)]):
             line.update(width=w, height=h)
         self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
-        # 无达标/海外测不通：保底 1 条最高分辨率
+        # 无达标/海外测不通：已证低清去掉，无可用线不输出
         c = ch("Pigoo", "日本成人台", 2)
         for line, h in zip(c["lines"], [480, 576]):
             line.update(status="suspect", width=1024, height=h)
-        got = core.output_lines(c)
-        self.assertEqual(len(got), 1); self.assertEqual(got[0]["height"], 576)
+        self.assertEqual(core.output_lines(c), [])
 
     def test_render_separate_group_and_merge_nsfw(self):
         text = ("#EXTM3U\n#EXTINF:-1 group-title=\"CS\",Pigoo (NSFW)\n"
@@ -519,6 +522,23 @@ class Mp4FilterTest(unittest.TestCase):
         self.assertEqual(len(core.output_lines(c)), 1)
         c["lines"][1]["url"] = "http://a.example.com/c.mp4?x=1"
         self.assertEqual(core.output_lines(c), [])
+
+class BlockedHostTest(unittest.TestCase):
+    """失效地址 194.147.100.152：提取排除、不测活、不输出。"""
+    def test_blocked_filtered(self):
+        self.assertTrue(core.is_blocked_url("http://194.147.100.152/jsy/p3.php/?id=x"))
+        self.assertTrue(core.is_blocked_url("https://194.147.100.152:8443/a.m3u8"))
+        self.assertFalse(core.is_blocked_url("http://194.147.100.153/a.m3u8"))
+        sources = [{"id": "s1", "name": "a", "enabled": True}]
+        raw = {"s1": core.parse_subscription(
+            "中央,#genre#\nCCTV-1,http://194.147.100.152/a.m3u8\n"
+            "CCTV-1,http://a.example.com/c1.m3u8\n")}
+        channels = core.merge_channels(sources, raw, {})
+        self.assertEqual([l["url"] for l in channels[0]["lines"]],
+                         ["http://a.example.com/c1.m3u8"])
+        c = ch("CCTV-1", "中央", 2)
+        c["lines"][0]["url"] = "http://194.147.100.152/b.m3u8"
+        self.assertEqual(len(core.output_lines(c)), 1)
 
 class AdultLeakRegressionTest(unittest.TestCase):
     def test_tv_asahi_not_japanese_adult(self):

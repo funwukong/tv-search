@@ -29,7 +29,7 @@ GROUP_ORDER = ["中央", "卫视", "香港频道", "台湾频道", "澳门频道
                "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道",
                "地方频道",
                "体育频道", "影视频道", "少儿频道", "纪实频道", "音乐频道",
-               "新闻频道", "财经频道", "生活频道", "教育频道",
+               "新闻频道", "财经频道", "生活频道", "时尚频道", "教育频道",
                "新加坡频道", "马来西亚频道", "美国频道", "英国频道",
                "日本频道", "韩国频道",
                "泰国频道", "越南频道", "印度尼西亚频道", "菲律宾频道",
@@ -59,12 +59,11 @@ DISPLAY_GROUP_NAMES = {"日本成人台": "测试频道", "台湾松视台": "�
 def display_group(group: str) -> str:
     return DISPLAY_GROUP_NAMES.get(group, group)
 # 分辨率口径（2026-12-25 池田定版、2026-12-26 修订，两档）：
-# 中央/卫视：已证测通且实测 >=1920x1080 的线路优先；无已证达标线时，
-# 分辨率未知但测通的线路保底 1 条；已证低于 1920x1080 的线路去掉。
-# 其它所有分组（含地方/港台澳/主题/国外/平台/轮播/测试频道）：
-# 分层补齐最优 5 条——先 >=1080p（实测高度 >=1080），够 5 条时
-# 720 线全去掉；1080 不足 5 条才用 >=720p 线补齐；无 720 线时
-# 保底最高分辨率 1 条（见 _fallback_line）。低清/未知不补位。
+# 所有分组（含中央/卫视）每台至少保留 5 条线路（不足 5 条出全部）：
+# 已证 >=门槛测通优先（中央/卫视 >=1920x1080、其它 >=720p 且
+# >=1080p 在前），其次分辨率未知但测通，不足 5 条用次优可用线
+# （不可测/可疑/未测，国内源优先）补齐到 5；已证低于门槛与
+# dead 线一律去掉，不补位。
 STRICT_HD_GROUPS = {"中央", "卫视"}
 MIN_RESOLUTION_GROUPS = {
     g: (1920, 1080) if g in STRICT_HD_GROUPS else (1280, 720)
@@ -104,6 +103,18 @@ def is_mp4_url(url: str) -> bool:
     except Exception:
         return False
     return path.lower().endswith(".mp4")
+
+
+# 已失效地址（2026-12-26 池田要求过滤）：提取阶段排除、不测活、不输出
+BLOCKED_HOSTS = {"194.147.100.152"}
+
+
+def is_blocked_url(url: str) -> bool:
+    try:
+        host = (urllib.parse.urlsplit(url or "").hostname or "").lower()
+    except Exception:
+        return False
+    return host in BLOCKED_HOSTS
 
 
 # ---------- SSRF ----------
@@ -856,6 +867,8 @@ def classify(name: str, raw_group: str = "") -> str:
     for kw, grp in ((_PLATFORM_KW, "平台直播"), (_ROTATE_KW, "轮播频道")):
         if any(k.upper() in probe for k in kw):
             return grp
+    if any(k in probe for k in ("时尚", "時尚")) or "FASHION" in probe.upper():
+        return "时尚频道" if chinese or "FASHION" in probe.upper() else FILTERED_GROUP
     for kw, grp in ((_KIDS_KW, "少儿频道"), (_DOC_KW, "纪实频道"),
                     (_MOVIE_KW, "影视频道"), (_MUSIC_KW, "音乐频道"),
                     (_FIN_KW, "财经频道"), (_EDU_KW, "教育频道"),
@@ -975,7 +988,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
         if not src.get("enabled", True):
             continue
         for rc in raw_by_source.get(src["id"], []):
-            if not rc.url or is_mp4_url(rc.url):
+            if not rc.url or is_mp4_url(rc.url) or is_blocked_url(rc.url):
                 continue
             if template is not None:
                 # 只按列表提取：列表外且别名无命中不进；命中则路线归
@@ -1026,7 +1039,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
             if force in TARGET_GROUPS and group not in (
                     "测试频道", "日本成人台", "台湾松视台") and (
                     group in ("体育频道", "影视频道", "少儿频道", "纪实频道",
-                              "音乐频道", "新闻频道", "财经频道", "生活频道",
+                              "音乐频道", "新闻频道", "财经频道", "生活频道", "时尚频道",
                               "教育频道", "地方频道", "国际其他", "平台直播",
                               "轮播频道")
                     or (group == FILTERED_GROUP
@@ -1357,66 +1370,46 @@ def _fallback_rank(line: dict) -> tuple:
             line.get("latency_ms") if line.get("latency_ms") is not None else 1e9)
 
 
+def _proven_below(line: dict, group: str) -> bool:
+    """已证低于该组门槛：中央/卫视任一已知维度低于 1920x1080；
+    其它组已知高度 <720。分辨率未知不算已证低于。"""
+    if group in STRICT_HD_GROUPS:
+        return not meets_resolution(line, group) and not strict_resolution_unknown(line)
+    height = line.get("height") or 0
+    return 0 < height < 720
+
+
 def _fallback_line(ch: dict) -> list[dict]:
-    """每台保底 1 条：中央/卫视无已证 >=1920x1080 线时，只从分辨率
-    未知但测通的线中保底 1 条，已证低于门槛及未测通线不保底；
-    其它组无 >=720p 线时测通最高分辨率 > 不可测最高 > 可疑(国内源)
-    最高 > 未知。海外测活失败的国内台线路国内可能可播，保底保留
-    最有希望的一条；国外台保底须有据（测通过/不可测/国内源/已知
-    分辨率），无据不凑数。"""
-    if ch.get("group") in STRICT_HD_GROUPS:
-        cand = [l for l in ch["lines"] if l["status"] == "ok"
-                and strict_resolution_unknown(l)]
-        return [sorted(cand, key=_fallback_rank)[0]] if cand else []
-    for status in ("ok", "untestable", "suspect", "unknown"):
-        cand = [l for l in ch["lines"] if l["status"] == status]
-        if status in ("suspect", "unknown"):
-            # 未测通保底只给国内台/指定成人台（每台至少一条活线口径）；
-            # 全分类新增组（平台/轮播/影视等）未测通不凑数，防死线灌满订阅。
-            if ch.get("group") not in _FALLBACK_GROUPS:
-                continue
-            # 海外聚合源保底线国内大面积失效（2026-12-24 真机实证）：
-            # 未测通的线只保留国内向源的，国外源未测通一律不凑数。
-            if ch.get("group") not in ("日本成人台", "台湾松视台", "测试频道"):
-                cand = [l for l in cand if is_domestic_line(l)]
-        if cand:
-            return [sorted(cand, key=_fallback_rank)[0]]
-    return []
+    """兼容旧入口：无达标线时次优可用线补齐（见 output_lines 分层）。"""
+    return output_lines(ch, 5)
 
 
 def output_lines(ch: dict, limit: int = 5) -> list[dict]:
-    """最优线路：以最高分辨率为主排序，每台最多 limit 条（默认最优 5 条）。
-    中央/卫视已证测通且实测 >=1920x1080 的线优先（有已证线只出
-    已证线），无已证线时分辨率未知但测通的线保底 1 条，已证低于
-    1920x1080 的线去掉；其它分组分层补齐：>=1080p 先行够
-    limit 条去掉 720，不足才用 >=720p 补齐，无 720 线保底最高
-    分辨率 1 条（见 _fallback_line）。"""
+    """每台至少保留 limit 条（默认 5，不足出全部）：已证 >=门槛测通
+    优先（其它组 >=1080p 在 >=720p 前），其次分辨率未知测通，不足
+    用次优可用线（不可测 → 可疑 → 未测，国内源优先）补齐；已证
+    低于门槛、dead、mp4、失效地址一律去掉。中央/卫视同口径。"""
     if limit <= 0:
         return []
-    lines = [l for l in ch["lines"] if not is_mp4_url(l.get("url", ""))]
+    group = ch.get("group", "")
+    lines = [l for l in ch["lines"]
+             if not is_mp4_url(l.get("url", ""))
+             and not is_blocked_url(l.get("url", ""))
+             and l.get("status") != "dead"
+             and not _proven_below(l, group)]
     if not lines:
         return []
-    ch = {**ch, "lines": lines}
-    if ch.get("group") in MIN_RESOLUTION_GROUPS:
-        ok_hd = [l for l in lines if l["status"] == "ok"
-                 and meets_resolution(l, ch["group"])]
-        if ok_hd:
-            if ch.get("group") in STRICT_HD_GROUPS:
-                return sorted(ok_hd, key=_res_rank)[:limit]
-            # 其它组分层：1080 档在前，够 limit 条时 720 全去掉，
-            # 不足才用 720 档补齐；档内国内源/分辨率/延迟排序
-            return sorted(ok_hd, key=lambda l: (
-                0 if (l.get("height") or 0) >= 1080 else 1,
-                *_res_rank(l)))[:limit]
-        return _fallback_line(ch)
-    ok = sorted((l for l in lines if l["status"] == "ok"), key=_res_rank)
-    unt = sorted((l for l in lines if l["status"] == "untestable"), key=_res_rank)
-    sus = sorted((l for l in lines if l["status"] == "suspect" and l.get("last_ok")),
-                 key=_res_rank)
-    pool = ok + unt + sus
-    dom = [l for l in pool if is_domestic_line(l)]
-    out = (dom or pool)[:limit]
-    return out if out else _fallback_line(ch)
+
+    def tier(l: dict) -> int:
+        status = l.get("status", "unknown")
+        if status == "ok" and meets_resolution(l, group):
+            # 其它组 1080 档在 720 档前；中央/卫视达标即 1080 档
+            return 0 if (l.get("height") or 0) >= 1080 else 1
+        if status == "ok":
+            return 2  # 分辨率未知测通（已证低于已排除）
+        return {"untestable": 3, "suspect": 4}.get(status, 5)
+
+    return sorted(lines, key=lambda l: (tier(l), *_res_rank(l)))[:limit]
 
 
 def best_lines(ch: dict, limit: int = 5) -> list[dict]:

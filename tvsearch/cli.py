@@ -160,7 +160,8 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
             cap = 4
         # 国内可达源优先测（海外测不通不等于国内不活，候选名额先给国内源）
         # mp4 直链不加入检测（merge 已过滤，这里防手工构造频道漏入）
-        ordered = sorted((l for l in ch["lines"] if not core.is_mp4_url(l.get("url", ""))),
+        ordered = sorted((l for l in ch["lines"] if not core.is_mp4_url(l.get("url", ""))
+                          and not core.is_blocked_url(l.get("url", ""))),
                          key=lambda l: 0 if core.is_domestic_line(l) else 1)
         lines.extend(ordered[:cap])
     results = core.check_lines(lines, concurrency=concurrency, per_host=6, timeout=timeout,
@@ -192,8 +193,8 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
     def _run_resolution(cands, label):
         if not cands:
             return
-        print(f"分辨率实测{label} {len(cands)} 线（中央/卫视已证>=1920x1080优先未知测通保底1条已证低于去掉、"
-              f"其它分组1080够5条去掉720不足用720补无720保底最高一条）…", file=sys.stderr)
+        print(f"分辨率实测{label} {len(cands)} 线（所有分组每台至少5条：已证达标测通优先、"
+              f"未知测通其次、次优线补齐，已证低于门槛去掉）…", file=sys.stderr)
         for line, res in zip(cands, core.resolution_check_lines(
                 cands, concurrency=48, timeout=max(timeout, 8.0),
                 allow_private=allow_private)):
@@ -270,8 +271,8 @@ def write_subscription(target, out_dir, top=5, sources=(), checked=True,
               "total_lines": sum(len(core.output_lines(c, top)) for c in target),
               "sources": list(sources), "top": top, "checked": checked,
               "deep": deep, "keyword": keyword,
-              "min_resolution": {"中央/卫视": "1920x1080（已证达标线优先，无已证线时未知但测通保底1条，已证低于去掉）",
-                                 "其它分组": "1080p够5条去掉720，不足用>=720p补齐，无720保底最高分辨率1条"},
+              "min_resolution": {"中央/卫视": "1920x1080（每台至少5条：已证达标测通优先，未知测通其次，次优线补齐，已证低于去掉）",
+                                 "其它分组": "720p（每台至少5条：>=1080p优先，>=720p其次，未知测通/次优线补齐，已证低于720去掉）"},
               "hd_channels": hd,
               "files": ["live.m3u", "live.txt"]}
     _atomic_write(out / "report.json", json.dumps(report, ensure_ascii=False, indent=2))

@@ -2803,3 +2803,7 @@ TVB练习生,TVB练习生
 本港台,本港台
 经典香港电影,经典香港电影
 香港佛陀,香港佛陀
+时尚频道,时尚台,时尚频道HD,Fashion Channel,时尚生活频道
+Fashion TV,fashiontv,时尚电视,FashionTV,Fashion TV HD
+生活时尚,生活时尚HD,sitv生活时尚,Lifestyle Channel,生活时尚频道
+爱时尚,IHOT爱时尚,ihot爱时尚,爱时尚频道
