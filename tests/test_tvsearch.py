@@ -161,23 +161,33 @@ class Top5Test(unittest.TestCase):
         got = core.output_lines(c)
         self.assertEqual(len(got), 1); self.assertIn(".cn", got[0]["url"])
 
-    def test_central_satellite_strict_hd_no_fallback(self):
-        # 中央/卫视只保留测通且 >=1920x1080：低清/未知/未测通高清全去掉，
-        # 无达标整台不输出不保底
+    def test_central_satellite_proven_hd_unknown_ok_fallback(self):
+        # 中央/卫视：已证 >=1920x1080 优先；无已证线时未知但测通保底
+        # 1 条；已证低于门槛、未测通线不保底
         for group in ("中央", "卫视"):
-            c = ch("测试台", group, 5)
-            c["lines"][0].update(width=1280, height=720)            # 低清 ok
+            c = ch("测试台", group, 6)
+            c["lines"][0].update(width=1280, height=720)            # 已证低清 ok
             c["lines"][1].update(width=None, height=None)           # 未知 ok
-            c["lines"][2].update(status="suspect")                  # 1920x1080 未测通
-            c["lines"][3].update(status="untestable")               # 1920x1080 不可测
-            c["lines"][4].update(width=1920, height=1079)           # 差 1 行
-            self.assertEqual(core.output_lines(c), [], group)
-            # 有达标线只出达标线，国内/国外达标线都保留（国内优先排序）
+            c["lines"][2].update(status="suspect", width=None, height=None)
+            c["lines"][3].update(status="untestable", width=None, height=None)
+            c["lines"][4].update(width=1920, height=1079)           # 已证差 1 行
+            c["lines"][5].update(width=1440, height=None)           # 已知宽不足
+            got = core.output_lines(c)
+            self.assertEqual(got, [c["lines"][1]], group)
+            # 多条未知测通也只保底 1 条；只知一维且达标仍算未知
+            c["lines"][0].update(width=1920, height=None)
+            self.assertEqual(core.output_lines(c), [c["lines"][0]], group)
+            # 有已证达标线只出达标线，未知线不补位；国内优先排序
             c["lines"][0].update(width=1920, height=1080)
             c["lines"][0]["url"] = "http://live.example.cn/hd.m3u8"
             c["lines"][1].update(width=3840, height=2160)
+            c["lines"][5].update(width=None, height=None)           # 未知 ok
             got = core.output_lines(c)
             self.assertEqual([l["height"] for l in got], [1080, 2160], group)
+            # 无未知测通线时不拿可疑/不可测/已证低清保底
+            for line in c["lines"]:
+                line.update(status="suspect", width=None, height=None)
+            self.assertEqual(core.output_lines(c), [], group)
 
     def test_dead_unknown_excluded(self):
         c = ch("CCTV1", "中央", 3)

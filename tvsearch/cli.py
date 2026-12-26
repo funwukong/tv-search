@@ -138,9 +138,9 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
     """L1 两段测活（清单→分片，每台候选封顶防单台几十线拖垮整轮）；
     分辨率实测（不依赖 --deep）：全部存活线（最高分辨率为主排序）+
     非严格组无存活台的可疑线（保底选最高分辨率，海外分片被拦时
-    清单变体声明仍可读到分辨率）；中央/卫视严格组全部测通线都实测
-    分辨率（只测前 3 条会把真高清线误判未知整台去掉），且不测可疑
-    保底候选（无达标整台不输出）；其它组先测前 3 条测通线，>=1080p
+    清单变体声明仍可读到分辨率）；中央/卫视全部测通线都实测
+    分辨率（只测前 3 条会把真高清线误判未知），且不测可疑保底候选
+    （中央/卫视只保底未知但测通线，未测通不保底）；其它组先测前 3 条测通线，>=1080p
     不足 5 条时补测其余测通线（1080 够 5 条去掉 720、不足用 720 补，
     防 1080/720 线排在后面没测到被误判）；
     deep 时另对每台前 8 条存活线做 L2 深测排序。"""
@@ -192,7 +192,7 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
     def _run_resolution(cands, label):
         if not cands:
             return
-        print(f"分辨率实测{label} {len(cands)} 线（中央/卫视严格>=1920x1080无达标整台去掉、"
+        print(f"分辨率实测{label} {len(cands)} 线（中央/卫视已证>=1920x1080优先未知测通保底1条已证低于去掉、"
               f"其它分组1080够5条去掉720不足用720补无720保底最高一条）…", file=sys.stderr)
         for line, res in zip(cands, core.resolution_check_lines(
                 cands, concurrency=48, timeout=max(timeout, 8.0),
@@ -270,7 +270,7 @@ def write_subscription(target, out_dir, top=5, sources=(), checked=True,
               "total_lines": sum(len(core.output_lines(c, top)) for c in target),
               "sources": list(sources), "top": top, "checked": checked,
               "deep": deep, "keyword": keyword,
-              "min_resolution": {"中央/卫视": "1920x1080（严格：只留测通达标线，低清/未知去掉，无达标整台不输出不保底）",
+              "min_resolution": {"中央/卫视": "1920x1080（已证达标线优先，无已证线时未知但测通保底1条，已证低于去掉）",
                                  "其它分组": "1080p够5条去掉720，不足用>=720p补齐，无720保底最高分辨率1条"},
               "hd_channels": hd,
               "files": ["live.m3u", "live.txt"]}

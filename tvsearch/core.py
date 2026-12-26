@@ -58,9 +58,9 @@ DISPLAY_GROUP_NAMES = {"日本成人台": "测试频道", "台湾松视台": "�
 
 def display_group(group: str) -> str:
     return DISPLAY_GROUP_NAMES.get(group, group)
-# 分辨率口径（2026-12-25 池田定版，两档）：
-# 中央/卫视严格：只保留测通且实测 >=1920x1080 的线路，低清/未知
-# 分辨率一律去掉，无达标线整台不输出、不保底。
+# 分辨率口径（2026-12-25 池田定版、2026-12-26 修订，两档）：
+# 中央/卫视：已证测通且实测 >=1920x1080 的线路优先；无已证达标线时，
+# 分辨率未知但测通的线路保底 1 条；已证低于 1920x1080 的线路去掉。
 # 其它所有分组（含地方/港台澳/主题/国外/平台/轮播/测试频道）：
 # 分层补齐最优 5 条——先 >=1080p（实测高度 >=1080），够 5 条时
 # 720 线全去掉；1080 不足 5 条才用 >=720p 线补齐；无 720 线时
@@ -78,6 +78,17 @@ def meets_resolution(line: dict, group: str) -> bool:
     if group in STRICT_HD_GROUPS:
         return (line.get("width") or 0) >= 1920 and (line.get("height") or 0) >= 1080
     return (line.get("height") or 0) >= 720
+
+
+def strict_resolution_unknown(line: dict) -> bool:
+    """中央/卫视分辨率是否未知：宽高未双达 1920x1080，且任一已知维度
+    都没有证明低于门槛。任一已知宽 <1920 或高 <1080 即已证低于，去掉；
+    只知一维且该维达标、另一维未知，仍算未知可保底。"""
+    width = line.get("width") or 0
+    height = line.get("height") or 0
+    if width >= 1920 and height >= 1080:
+        return False
+    return not ((0 < width < 1920) or (0 < height < 1080))
 
 
 MIN_HEIGHT_GROUPS = {g: v[1] for g, v in MIN_RESOLUTION_GROUPS.items()}
@@ -1347,12 +1358,16 @@ def _fallback_rank(line: dict) -> tuple:
 
 
 def _fallback_line(ch: dict) -> list[dict]:
-    """每台保底 1 条（中央/卫视严格组不保底，恒返回空）：无 >=720p 线时
-    测通最高分辨率 > 不可测最高 > 可疑(国内源)最高 > 未知。
-    海外测活失败的国内台线路国内可能可播，保底保留最有希望的一条；
-    国外台保底须有据（测通过/不可测/国内源/已知分辨率），无据不凑数。"""
+    """每台保底 1 条：中央/卫视无已证 >=1920x1080 线时，只从分辨率
+    未知但测通的线中保底 1 条，已证低于门槛及未测通线不保底；
+    其它组无 >=720p 线时测通最高分辨率 > 不可测最高 > 可疑(国内源)
+    最高 > 未知。海外测活失败的国内台线路国内可能可播，保底保留
+    最有希望的一条；国外台保底须有据（测通过/不可测/国内源/已知
+    分辨率），无据不凑数。"""
     if ch.get("group") in STRICT_HD_GROUPS:
-        return []
+        cand = [l for l in ch["lines"] if l["status"] == "ok"
+                and strict_resolution_unknown(l)]
+        return [sorted(cand, key=_fallback_rank)[0]] if cand else []
     for status in ("ok", "untestable", "suspect", "unknown"):
         cand = [l for l in ch["lines"] if l["status"] == status]
         if status in ("suspect", "unknown"):
@@ -1371,8 +1386,9 @@ def _fallback_line(ch: dict) -> list[dict]:
 
 def output_lines(ch: dict, limit: int = 5) -> list[dict]:
     """最优线路：以最高分辨率为主排序，每台最多 limit 条（默认最优 5 条）。
-    中央/卫视严格只输出测通且实测 >=1920x1080 的线，低清/未知去掉、
-    无达标整台不输出不保底；其它分组分层补齐：>=1080p 先行够
+    中央/卫视已证测通且实测 >=1920x1080 的线优先（有已证线只出
+    已证线），无已证线时分辨率未知但测通的线保底 1 条，已证低于
+    1920x1080 的线去掉；其它分组分层补齐：>=1080p 先行够
     limit 条去掉 720，不足才用 >=720p 补齐，无 720 线保底最高
     分辨率 1 条（见 _fallback_line）。"""
     if limit <= 0:
