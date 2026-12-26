@@ -28,8 +28,8 @@ FILTERED_GROUP = "国外非中文频道"
 GROUP_ORDER = ["中央", "卫视", "香港频道", "台湾频道", "澳门频道", "4K频道",
                "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道",
                "地方频道",
-               "体育频道", "影视频道", "少儿频道", "纪实频道", "音乐频道",
-               "新闻频道", "财经频道", "生活频道", "时尚频道", "教育频道",
+               "体育频道", "影视频道", "少儿频道", "纪实频道", "时尚频道",
+               "生活频道", "教育频道", "新闻频道", "财经频道", "音乐频道",
                "新加坡频道", "马来西亚频道", "美国频道", "英国频道",
                "日本频道", "韩国频道",
                "泰国频道", "越南频道", "印度尼西亚频道", "菲律宾频道",
@@ -541,10 +541,48 @@ def normalize_name(name: str) -> str:
     # CCTV13新闻 与 CCTV-13 (720p) 是同一台：剥 CCTV/CGTN 频道描述后缀
     if re.match(r"(?i)^(CCTV|CGTN)", n):
         for desc in sorted(_CCTV_DESC, key=len, reverse=True):
-            if n.endswith(desc) and len(n) > len(desc) + 4:
+            if n.endswith(desc) and len(n) > len(desc) + 3:
                 n = n[: -len(desc)]
                 break
     return n.upper() if re.fullmatch(r"[A-Za-z0-9+ ]+", n or "") else n
+
+
+_TRAD_SIMP = str.maketrans({
+    "頻": "频", "道": "道", "電": "电", "視": "视", "綜": "综", "藝": "艺",
+    "聞": "闻", "體": "体", "娛": "娱", "樂": "乐", "衛": "卫", "澳": "澳",
+    "門": "门", "灣": "湾", "臺": "台", "國": "国", "際": "际", "華": "华",
+    "語": "语", "廣": "广", "東": "东", "蘇": "苏", "陝": "陕", "遼": "辽",
+    "寧": "宁", "龍": "龙", "鳳": "凤", "劇": "剧", "場": "场", "兒": "儿",
+    "紀": "纪", "錄": "录", "實": "实", "時": "时", "尚": "尚", "財": "财",
+    "經": "经", "農": "农", "戲": "戏", "購": "购", "鄉": "乡", "縣": "县",
+    "區": "区", "陽": "阳", "陰": "阴", "雲": "云", "貴": "贵", "慶": "庆",
+    "濟": "济", "濱": "滨", "瀋": "沈", "哈": "哈", "爾": "尔", "烏": "乌",
+    "魯": "鲁", "齊": "齐", "蘭": "兰", "銀": "银", "漢": "汉", "長": "长",
+    "瀟": "潇", "湘": "湘", "贛": "赣", "閩": "闽", "粵": "粤", "桂": "桂",
+    "瓊": "琼", "滬": "沪", "津": "津", "渝": "渝", "冀": "冀", "晉": "晋",
+    "蒙": "蒙", "吉": "吉", "黑": "黑", "皖": "皖", "豫": "豫", "鄂": "鄂",
+    "川": "川", "黔": "黔", "滇": "滇", "藏": "藏", "甘": "甘", "青": "青",
+    "新": "新", "鬆": "松", "視": "视", "驚": "惊", "艷": "艳", "豔": "艳",
+    "極": "极", "限": "限", "朵": "朵", "啦": "啦", "紅": "红", "綠": "绿",
+    "藍": "蓝", "黃": "黄", "銀": "银", "鐵": "铁", "鋼": "钢", "礦": "矿",
+})
+_SATELLITE_FULL = {"上海卫视": "东方卫视", "内蒙卫视": "内蒙古卫视",
+                   "广西卫视": "广西卫视", "东南卫视": "东南卫视"}
+
+
+def display_name(name: str) -> str:
+    """台名归一规范：CCTV-1 格式、卫视全称、繁简统一。"""
+    n = (name or "").strip().translate(_TRAD_SIMP)
+    n = re.sub(r"\s+", " ", n)
+    m = re.match(r"(?i)^CCTV[-_ ]?(\d+)(\+)?(?:\s*(.*))?$", n)
+    if m:
+        desc = (m.group(3) or "").strip()
+        # 描述后缀与标准名重复时去掉（CCTV-6 电影频道 -> CCTV-6 电影）
+        desc = re.sub(r"频道$", "", desc)
+        return f"CCTV-{m.group(1)}{m.group(2) or ''}" + (f" {desc}" if desc else "")
+    if n in _SATELLITE_FULL:
+        return _SATELLITE_FULL[n]
+    return n
 
 
 _TEST_KW = ("测试频道", "測試頻道", "成人", "18+", "18＋", "18禁", "福利", "adult")
@@ -891,6 +929,12 @@ def classify(name: str, raw_group: str = "") -> str:
     # 卫视不归地方。
     if "卫视" in (name or "") or "衛視" in (name or ""):
         return "卫视"
+    if "CHC" in name_upper or "世界地理" in (name or ""):
+        return "影视频道" if "CHC" in name_upper else "纪实频道"
+    if "SKYNEWS" in name_upper.replace(" ", "") or "SKY NEWS" in name_upper:
+        return "英国频道"
+    if "半岛" in (name or "") or "半島" in (name or ""):
+        return "卡塔尔频道"
     if any(k in probe for k in ("CCTV", "CGTN", "央视", "中央")):
         return "中央"
     # 国家地区：新加坡/马来西亚/美国/英国全取，其他国家只取中文频道
@@ -1061,7 +1105,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                 group = hit[1]
                 ch = channels.get(key)
                 if ch is None:
-                    ch = {"key": key, "name": hit[0], "group": group,
+                    ch = {"key": key, "name": display_name(hit[0]), "group": group,
                           "tvg_id": rc.tvg_id, "logo": rc.logo, "lines": []}
                     channels[key] = ch
                 if not ch["tvg_id"] and rc.tvg_id:
@@ -1105,7 +1149,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                 group = force
             ch = channels.get(key)
             if ch is None:
-                ch = {"key": key, "name": rc.name, "group": group, "tvg_id": rc.tvg_id,
+                ch = {"key": key, "name": display_name(rc.name), "group": group, "tvg_id": rc.tvg_id,
                       "logo": rc.logo, "lines": []}
                 channels[key] = ch
             # 组别投票：成人专名（日本成人台/台湾松视台）命中优先于泛成人

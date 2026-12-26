@@ -473,6 +473,19 @@ class NonTvFilterTest(unittest.TestCase):
         ]:
             self.assertFalse(core.is_non_tv_entry(name, group, url), name)
 
+class ClassifyNormTest(unittest.TestCase):
+    def test_display_name_and_order(self):
+        self.assertEqual(core.display_name("CCTV6"), "CCTV-6")
+        self.assertEqual(core.display_name("CCTV17"), "CCTV-17")
+        self.assertEqual(core.display_name("上海卫视"), "东方卫视")
+        self.assertEqual(core.display_name("新聞頻道"), "新闻频道")
+        self.assertEqual(core.classify("CHC动作电影", "中央"), "影视频道")
+        self.assertEqual(core.classify("SkyNews", ""), "英国频道")
+        order = core.GROUP_ORDER
+        self.assertLess(order.index("时尚频道"), order.index("生活频道"))
+        self.assertLess(order.index("音乐频道"), order.index("新加坡频道"))
+        self.assertEqual(order[-2], "测试频道")
+
 class BlockedHostTest(unittest.TestCase):
     """失效地址 194.147.100.152：提取排除、不测活、不输出。"""
     def test_blocked_filtered(self):
