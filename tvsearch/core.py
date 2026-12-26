@@ -42,7 +42,7 @@ GROUP_ORDER = ["中央", "卫视", "香港频道", "台湾频道", "澳门频道
                "南非频道", "埃及频道", "沙特频道", "阿联酋频道",
                "卡塔尔频道", "以色列频道", "伊朗频道", "巴林频道",
                "阿尔及利亚频道", "摩洛哥频道", "罗马尼亚频道",
-               "国际其他", "国际频道", "平台直播", "轮播频道", "歌手2026",
+               "国际其他", "国际频道",
                "日本成人台", "台湾松视台", "测试频道", FILTERED_GROUP]
 TARGET_GROUPS = [g for g in GROUP_ORDER if g != FILTERED_GROUP]
 # 国外全取四国；其余国家组只保留中文频道（见 classify）
@@ -115,6 +115,68 @@ def is_blocked_url(url: str) -> bool:
     except Exception:
         return False
     return host in BLOCKED_HOSTS
+
+
+# 只取电视直播（2026-12-26 池田要求）：平台直播/轮播/歌手MV/影视点播
+# VOD 标题型条目一律排除，测试频道只保留成人直播频道本身。
+_NON_TV_GROUP_KW = ("平台直播", "轮播", "輪播", "歌手2026", "歌手", "MV",
+                    "点播", "點播", "VOD", "影视点播", "影視點播", "视频点播",
+                    "短视频", "短視頻", "一起看", "点歌", "點歌")
+_NON_TV_NAME_KW = ("轮播", "輪播", "点播", "點播", "点歌台", "點歌台",
+                   "加更版", "后花园", "後花園", "精选合集", "精選合集",
+                   "1本道", "豆传媒", "豆傳媒", "SWAG ", "SWIC-", "ED Mosaic",
+                   "EDEA-", "都市OL", "公共浴場", "公共浴场")
+_NON_TV_URL_RE = re.compile(
+    r"(?i)((^|/)vod(/|\?|$)|/video/m3u8/20\d\d/\d\d/\d\d/"
+    r"|cdn2020\.com|ddyunbo\.com|baoliaopu|reguabao|avbox\.mov"
+    r"|iesdouyin\.com/aweme|kwimgs\.com/bs3/video|yximgs\.com/bs3/video"
+    r"|newcntv\.qcloudcdn\.com/asp/hls/"
+    r"|ottiptv\.cc/(huya|douyu|bili|yy|kugou)|lunbo\.ottiptv\.cc"
+    r"|bhytv\.pages\.dev"
+    r"|pull[^/]*\.yximgs\.com/gifshow"
+    r"|douyincdn\.com/third/stream-|/(huya|douyu|bilibili|kugou)/\d+"
+    r"|mgtv\.ottiptv\.cc/(vod|live)/)")
+_CHANNEL_MARK_RE = re.compile(
+    r"(?i)(频道|頻道|电视|電視|卫视|衛視|新闻|新聞|体育|體育|少儿|少兒|"
+    r"纪实|紀實|纪录|紀錄|电影|電影|影视|影視|音乐|音樂|财经|財經|生活|"
+    r"教育|时尚|時尚|综合|綜合|公共|都市|民生|文旅|农业|農業|戏曲|戲曲|"
+    r"购物|購物|娱乐|娛樂|综艺|綜藝|精彩|精采|剧场|劇場|CCTV|CGTN|TV\b|CHANNEL|NEWS|SPORT|MOVIE|CINEMA|MUSIC)")
+
+
+def is_non_tv_entry(name: str, raw_group: str = "", url: str = "") -> bool:
+    """非电视直播条目判定：平台/轮播/歌手MV/点播分组、VOD 地址形态、
+    影片标题型台名（带集期/日期/编号、长句无频道标记）。"""
+    g = (raw_group or "").strip()
+    n = (name or "").strip()
+    if any(k.lower() in g.lower() for k in _NON_TV_GROUP_KW):
+        # 分组写轮播/MV 但台名本身是电视频道（湖南卫视/MTV音乐）不误杀
+        if not _CHANNEL_MARK_RE.search(n):
+            return True
+    primary_url = (url or "").split("#", 1)[0]
+    if _NON_TV_URL_RE.search(primary_url):
+        return True
+    # 平台中继地址：台名是真电视频道时保留线路，主播/片名条目排除
+    if re.search(r"(?i)(huyazhibo\.|douyuu\.pages\.dev"
+                 r"|live\.metshop\.top/(huya|yy|douyu)"
+                 r"|goodiptv\.club/douyu|45\.192\.97\.170:8880/play/)",
+                 primary_url) and not _CHANNEL_MARK_RE.search(n):
+        return True
+    if any(k.lower() in n.lower() for k in _NON_TV_NAME_KW):
+        return True
+    if re.fullmatch(r"20\d\d[-/]\d\d[-/]\d\d[ T]\d\d:\d\d(:\d\d)?", n):
+        return True
+    if re.search(r"(第\d+[期集回话話]|加更|EP\d+\b|精选\d+首|精選\d+首|"
+                 r"19\d\d年春晚|20\d\d年春晚)", n):
+        return True
+    if re.match(r"(?i)^[A-Z]{2,}-?\d{3,}\s+\S{6,}", n):
+        return True
+    if re.search(r"[！？!?:：；;].{6,}", n) and not _CHANNEL_MARK_RE.search(n):
+        return True
+    # 长中文标题且无频道标记：多为影片/节目单集标题，非频道名
+    if len(n) >= 16 and len(re.findall(r"[一-鿿]", n)) >= 12 \
+            and not _CHANNEL_MARK_RE.search(n):
+        return True
+    return False
 
 
 # ---------- SSRF ----------
@@ -790,6 +852,8 @@ def classify(name: str, raw_group: str = "") -> str:
     g = (raw_group or "").strip()
     gl = g.lower()
     nl = (name or "").lower()
+    if is_non_tv_entry(name, g):
+        return FILTERED_GROUP
     name_hit = any(k in nl for k in _TEST_NAME_KW) and not (
         any(x in nl for x in _TEST_NAME_EXCEPT)
         and not any(k in nl for k in ("18+", "18＋", "18禁", "情色", "adult", "测试频道", "測試頻道")))
@@ -862,9 +926,8 @@ def classify(name: str, raw_group: str = "") -> str:
     # 平台直播/轮播整源同类不按中文过滤（主播名/片名形态各异）；
     # 其余中文主题组只留中文台，国外非中文台（Asianet/KiKA/Minika 等
     # 已在国家判定过滤，无国别英文台）不混进少儿/影视/纪实等中文组
-    for kw, grp in ((_PLATFORM_KW, "平台直播"), (_ROTATE_KW, "轮播频道")):
-        if any(k.upper() in probe for k in kw):
-            return grp
+    if any(k.upper() in probe for k in _PLATFORM_KW + _ROTATE_KW):
+        return FILTERED_GROUP
     if any(k in probe for k in ("时尚", "時尚")) or "FASHION" in probe.upper():
         return "时尚频道"
     for kw, grp in ((_KIDS_KW, "少儿频道"), (_DOC_KW, "纪实频道"),
@@ -983,7 +1046,10 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
         if not src.get("enabled", True):
             continue
         for rc in raw_by_source.get(src["id"], []):
-            if not rc.url or is_mp4_url(rc.url) or is_blocked_url(rc.url):
+            if not rc.url or is_mp4_url(rc.url) or is_blocked_url(rc.url) \
+                    or is_non_tv_entry(rc.name, rc.group, rc.url) \
+                    or (template is None and (src.get("force_group") or "") in (
+                        "平台直播", "轮播频道", "歌手2026")):
                 continue
             if template is not None:
                 # 只按列表提取：列表外且别名无命中不进；命中则路线归
@@ -1035,10 +1101,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                     "测试频道", "日本成人台", "台湾松视台") and (
                     group in ("体育频道", "影视频道", "少儿频道", "纪实频道",
                               "音乐频道", "新闻频道", "财经频道", "生活频道", "时尚频道",
-                              "教育频道", "地方频道", "国际其他", "平台直播",
-                              "轮播频道")
-                    or (group == FILTERED_GROUP
-                        and force in ("平台直播", "轮播频道"))):
+                              "教育频道", "地方频道", "国际其他")):
                 group = force
             ch = channels.get(key)
             if ch is None:

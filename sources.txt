@@ -86,22 +86,14 @@ https://m3u.ibert.me/txt/fmml_ipv6.txt|cap:1000
 # 平台直播（整源强制平台直播分类，每源限 250 台；445569 的 hhhy/douyu/
 # twitch/kugou 子域 2026-12-25 Actions 实测 DNS 解析失败、tiktok 返回 0 条，
 # 池田要求去掉；iptv/douyin/kuaishou 子域未报错保留）
-https://sub.ottiptv.cc/huyayqk.m3u|group:平台直播|cap:250
-https://sub.ottiptv.cc/douyuyqk.m3u|group:平台直播|cap:250
-https://sub.ottiptv.cc/bililive.m3u|group:平台直播|cap:250
-https://sub.ottiptv.cc/yylunbo.m3u|group:平台直播|cap:250
-https://mgtv.ottiptv.cc/mglist.m3u|group:平台直播|cap:250
-https://douyin.445569.xyz/live.m3u|group:平台直播|cap:250
-https://kuaishou.445569.xyz/list.m3u|group:平台直播|cap:250
 # 体育
 https://jsnzkpg.de5.net/all.m3u|group:体育频道|cap:1000
 https://stymei.pages.dev/live.m3u|group:体育频道|cap:1000
 https://ztha.top/TVBox/lib/fwc.m3u|group:体育频道|cap:1000
 # 轮播/影视/MV（整源强制分类，每源限 250 台；wp.kayyw.com 经典
 # 电视剧源是电影轮播，2026-12-25 池田要求去掉，不再并入）
-http://wangziduoqing.com/yuan/zb.txt|group:轮播频道|cap:250
-https://ztha.top/TVBox/tv/MV.txt|group:音乐频道|cap:250
 # 2026-12-26 追加国内向源：CCSH/IPTV live_lite（2593 条，未超单源上限）
 https://raw.githubusercontent.com/CCSH/IPTV/main/live_lite.m3u
 # best-fan/iptv-sources cn_all（411 条，国内向）
 https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8
+# 2026-12-26 只取电视直播：平台直播/轮播/MV/歌手源已移除，点播标题型条目代码过滤

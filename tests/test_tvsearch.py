@@ -160,14 +160,14 @@ class Top5Test(unittest.TestCase):
             ("Asianet Movies", "", "印度频道"),
             ("KiKA", "", "德国频道"), ("Minika Go", "", "土耳其频道"),
             ("Fashion TV", "", "时尚频道"), ("时尚频道", "", "时尚频道"),
-            ("虎牙直播", "", "平台直播"), ("经典电视剧轮播", "", "轮播频道"),
+            ("虎牙直播", "", core.FILTERED_GROUP), ("经典电视剧轮播", "", core.FILTERED_GROUP),
             ("无名台", "", "国际其他"), ("无名台", "体育", "体育频道"),
             ("无名台", "电影", "影视频道"),
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
         # 只收活线：suspect 线不收录，无活线整台不输出
-        for group in ("平台直播", "地方频道", "中央", "测试频道"):
+        for group in ("地方频道", "中央", "测试频道"):
             c = ch("测试台", group, 2)
             for line in c["lines"]:
                 line.update(status="suspect", width=None, height=None)
@@ -185,7 +185,7 @@ class Top5Test(unittest.TestCase):
             self.assertEqual(sources[0]["force_group"], "平台直播")
             self.assertEqual(raw["s1"][0].headers.get("User-Agent"), "okhttp/3.15")
             channels = core.merge_channels(sources, raw, {})
-            self.assertTrue(all(c["group"] == "平台直播" for c in channels))
+            self.assertEqual(channels, [])  # 平台直播整源排除，只取电视直播
 
 class SortingTest(unittest.TestCase):
     def test_central_first_group_and_inner_order(self):
@@ -415,7 +415,7 @@ class FullCategoryMergeTest(unittest.TestCase):
         by_name = {c["name"]: c["group"] for c in channels}
         self.assertEqual(by_name["Bein Sports"], "卡塔尔频道")
         self.assertEqual(by_name["五星体育"], "体育频道")
-        self.assertEqual(by_name["SomeStreamer"], "平台直播")
+        self.assertNotIn("SomeStreamer", by_name)  # 平台直播排除
         target = core.target_channels(channels)
         self.assertIn("Bein Sports", [c["name"] for c in target])
         for c in target:
@@ -450,6 +450,28 @@ class Mp4FilterTest(unittest.TestCase):
         self.assertEqual(len(core.output_lines(c)), 1)
         c["lines"][1]["url"] = "http://a.example.com/c.mp4?x=1"
         self.assertEqual(core.output_lines(c), [])
+
+class NonTvFilterTest(unittest.TestCase):
+    """只取电视直播：平台/轮播/歌手MV/点播标题排除，成人直播频道保留。"""
+    def test_non_tv_filtered(self):
+        cases = [
+            ("都市OL的情事-希崎杰西嘉", "测试频道", "https://t33.cdn2020.com/video/m3u8/2024/03/31/x/index.m3u8"),
+            ("1本道_2", "测试频道", "https://vip4.ddyunbo.com/20210209/x/index.m3u8"),
+            ("歌手2026 加更版第1期：齐豫连线", "歌手2026", "http://mgtv.ottiptv.cc/vod/1"),
+            ("三国演义", "影视频道", "https://live.metshop.top/huya/11602081"),
+            ("一片住着熊的森林1", "纪实频道", "http://newcntv.qcloudcdn.com/asp/hls/1200/x/default/y"),
+            ("主播甲", "平台直播", "http://a.example.com/1.m3u8"),
+            ("某歌手 - 某歌曲 MV", "MV", "http://a.example.com/2.m3u8"),
+        ]
+        for name, group, url in cases:
+            self.assertTrue(core.is_non_tv_entry(name, group, url), name)
+        for name, group, url in [
+            ("湖南卫视", "轮播", "http://a.example.com/hn.m3u8"),
+            ("松视1台", "测试频道", "http://a.example.com/88"),
+            ("Fashion TV", "时尚频道", "http://a.example.com/f.m3u8"),
+            ("华语电影", "影视频道", "http://a.example.com/m.m3u8"),
+        ]:
+            self.assertFalse(core.is_non_tv_entry(name, group, url), name)
 
 class BlockedHostTest(unittest.TestCase):
     """失效地址 194.147.100.152：提取排除、不测活、不输出。"""

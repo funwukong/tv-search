@@ -150,7 +150,7 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
     for ch in channels:
         # 候选封顶：核心分类多测保最优5线质量；分类新增组少测，
         # 平台/轮播/国际其他每台 2 条足够（主播流单线为主），防整轮超时
-        if ch["group"] in ("平台直播", "轮播频道", "国际其他",
+        if ch["group"] in ("国际其他",
                            "日本成人台", "台湾松视台", "测试频道"):
             cap = 5
         elif ch["group"] in ("香港频道", "台湾频道", "澳门频道", "中央", "卫视",
