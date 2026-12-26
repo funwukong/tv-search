@@ -38,11 +38,11 @@ MAX_SOURCE_CHANNELS = 3000
 
 
 def load_template(channels_path="", alias_path=""):
-    """频道列表模板：显式 --channels 全清单提取；默认读 channels-cn.txt
-    混合口径（中央/卫视/地方按清单提取，其它分组全分类只收活线）。"""
+    """频道列表模板：默认读 channels-all.txt（两份清单合并），所有
+    分组只按清单提取、清单外不进；显式 --channels 换清单。"""
     root = pathlib.Path(__file__).resolve().parent.parent
-    hybrid = not channels_path
-    cp = pathlib.Path(channels_path) if channels_path else root / "channels-cn.txt"
+    hybrid = False
+    cp = pathlib.Path(channels_path) if channels_path else root / "channels-all.txt"
     ap = pathlib.Path(alias_path) if alias_path else root / "alias.txt"
     if not cp.is_file():
         return None

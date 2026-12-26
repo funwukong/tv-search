@@ -77,7 +77,7 @@ class ClassifyTest(unittest.TestCase):
 
     def test_default_full_category_no_template(self):
         from tvsearch import cli
-        tpl=cli.load_template(); self.assertTrue(tpl.hybrid); self.assertGreater(len(tpl.entries),1700)
+        tpl=cli.load_template(); self.assertFalse(tpl.hybrid); self.assertGreater(len(tpl.entries),3000)
         self.assertLess(core.GROUP_ORDER.index("中央"),
                         core.GROUP_ORDER.index("时尚频道"))
         self.assertLess(core.GROUP_ORDER.index("时尚频道"),
