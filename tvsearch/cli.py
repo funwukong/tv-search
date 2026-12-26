@@ -38,10 +38,12 @@ MAX_SOURCE_CHANNELS = 3000
 
 
 def load_template(channels_path="", alias_path=""):
-    """频道列表模板：默认读仓库根 channels.txt + alias.txt（只按列表提取、
-    别名重叠路线并入列表频道）；任一不存在返回 None 走原分类口径。"""
+    """频道列表模板：仅显式 --channels 时启用（只按列表提取）；默认
+    全分类口径（所有国家地区分组、只收活线），不读 channels.txt。"""
+    if not channels_path:
+        return None
     root = pathlib.Path(__file__).resolve().parent.parent
-    cp = pathlib.Path(channels_path) if channels_path else root / "channels.txt"
+    cp = pathlib.Path(channels_path)
     ap = pathlib.Path(alias_path) if alias_path else root / "alias.txt"
     if not cp.is_file():
         return None
@@ -150,14 +152,14 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
         # 平台/轮播/国际其他每台 2 条足够（主播流单线为主），防整轮超时
         if ch["group"] in ("平台直播", "轮播频道", "国际其他",
                            "日本成人台", "台湾松视台", "测试频道"):
-            cap = 2
+            cap = 5
         elif ch["group"] in ("香港频道", "台湾频道", "澳门频道", "中央", "卫视",
                              "4K频道", "广东地方频道", "上海地方频道",
                              "江苏地方频道", "湖南地方频道", "地方频道",
                              "新加坡频道", "马来西亚频道", "美国频道", "英国频道"):
             cap = 8
         else:
-            cap = 4
+            cap = 6
         # 国内可达源优先测（海外测不通不等于国内不活，候选名额先给国内源）
         # mp4 直链不加入检测（merge 已过滤，这里防手工构造频道漏入）
         ordered = sorted((l for l in ch["lines"] if not core.is_mp4_url(l.get("url", ""))
@@ -171,8 +173,6 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
             line.update(res)
     cand, seen = [], set()
     for ch in channels:
-        has_ok = any(l["status"] in ("ok", "untestable") for l in ch["lines"])
-        suspect = []
         ok_count = 0
         for l in ch["lines"]:
             if l["status"] == "ok" and ch["group"] in core.MIN_RESOLUTION_GROUPS \
@@ -181,20 +181,11 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
                 # 平台/轮播无分辨率门槛，不做分辨率实测省整轮时间
                 if id(l) not in seen:
                     seen.add(id(l)); cand.append(l)
-            elif l["status"] == "suspect" and not has_ok and \
-                    ch["group"] in core._FALLBACK_GROUPS and \
-                    ch["group"] not in core.STRICT_HD_GROUPS:
-                suspect.append(l)
-        # 保底候选只实测国内源优先的前 6 条可疑线，防整轮被超时拖垮
-        suspect.sort(key=lambda l: 0 if core.is_domestic_line(l) else 1)
-        for l in suspect[:6]:
-            if id(l) not in seen:
-                seen.add(id(l)); cand.append(l)
+            # 只收活线：suspect/不可测/未测不收录，不做保底分辨率实测
     def _run_resolution(cands, label):
         if not cands:
             return
-        print(f"分辨率实测{label} {len(cands)} 线（所有分组每台至少5条：已证达标测通优先、"
-              f"未知测通其次、次优线补齐，已证低于门槛去掉）…", file=sys.stderr)
+        print(f"分辨率实测{label} {len(cands)} 线（只收测通活线，分辨率仅排序）…", file=sys.stderr)
         for line, res in zip(cands, core.resolution_check_lines(
                 cands, concurrency=48, timeout=max(timeout, 8.0),
                 allow_private=allow_private)):
@@ -238,7 +229,8 @@ def stats(channels, limit=5):
         # 日本成人台/台湾松视台同显示「测试频道」，统计累加不覆盖
         d = out.setdefault(core.display_group(g),
                            {"channels": 0, "with_lines": 0, "lines": 0})
-        d["channels"] += len(chs)
+        d["candidates"] = d.get("candidates", 0) + len(chs)
+        d["channels"] += sum(1 for c in chs if core.output_lines(c, limit))
         d["with_lines"] += sum(1 for c in chs if core.output_lines(c, limit))
         d["lines"] += sum(len(core.output_lines(c, limit)) for c in chs)
     return out
@@ -267,12 +259,13 @@ def write_subscription(target, out_dir, top=5, sources=(), checked=True,
                    "status": [l["status"] for l in lines_out],
                    "fallback": not any(core.meets_resolution(l, c["group"])
                                        and l["status"] == "ok" for l in lines_out)})
-    report = {"groups": stats(target, top), "total_channels": len(target),
+    report = {"groups": stats(target, top),
+              "total_channels": sum(1 for c in target if core.output_lines(c, top)),
+              "candidate_channels": len(target),
               "total_lines": sum(len(core.output_lines(c, top)) for c in target),
               "sources": list(sources), "top": top, "checked": checked,
               "deep": deep, "keyword": keyword,
-              "min_resolution": {"中央/卫视": "1920x1080（每台至少5条：已证达标测通优先，未知测通其次，次优线补齐，已证低于去掉）",
-                                 "其它分组": "720p（每台至少5条：>=1080p优先，>=720p其次，未知测通/次优线补齐，已证低于720去掉）"},
+              "min_resolution": {"口径": "全分类只收测通活线，已证低清不去掉，分辨率仅排序；每台尽量5条不足出全部活线"},
               "hd_channels": hd,
               "files": ["live.m3u", "live.txt"]}
     _atomic_write(out / "report.json", json.dumps(report, ensure_ascii=False, indent=2))
@@ -413,7 +406,7 @@ def _add_pipeline_args(p, keyword=False):
     p.add_argument("--token", default="", help="订阅令牌（可选，地址带 ?token=）")
     p.add_argument("--public-url", default="", help="对外地址前缀，如 https://tv.example.com（反代/域名）")
     p.add_argument("--no-serve", action="store_true", help="只生成订阅文件，不常驻 serve")
-    p.add_argument("--channels", default="", help="频道列表模板（默认仓库 channels.txt，只按列表提取）")
+    p.add_argument("--channels", default="", help="频道列表模板（显式指定才只按列表提取，默认全分类）")
     p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt，重叠路线并入列表频道）")
     p.add_argument("--no-template", action="store_true", help="不用频道列表模板，走原分类口径")
     if keyword:
@@ -440,7 +433,7 @@ def main(argv=None):
     p.add_argument("--token", default="")
     p.add_argument("--public-url", default="")
     p.add_argument("--no-serve", action="store_true")
-    p.add_argument("--channels", default="", help="频道列表模板（默认仓库 channels.txt）")
+    p.add_argument("--channels", default="", help="频道列表模板（显式指定才启用，默认全分类）")
     p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt）")
     p.add_argument("--no-template", action="store_true", help="不用频道列表模板")
 
@@ -456,7 +449,7 @@ def main(argv=None):
     p.add_argument("--no-check", action="store_true", help="不测活（未知线路不输出，仅调试解析分类）")
     p.add_argument("--concurrency", type=int, default=32)
     p.add_argument("--timeout", type=float, default=8.0)
-    p.add_argument("--channels", default="", help="频道列表模板（默认仓库 channels.txt）")
+    p.add_argument("--channels", default="", help="频道列表模板（显式指定才启用，默认全分类）")
     p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt）")
     p.add_argument("--no-template", action="store_true", help="不用频道列表模板")
 

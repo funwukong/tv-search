@@ -28,18 +28,18 @@ class ClassifyTest(unittest.TestCase):
             ("Bernama TV", "", "马来西亚频道"), ("马来西亚新闻", "", "马来西亚频道"),
             ("Astro AEC", "台湾", "马来西亚频道"), ("CH8", "", "新加坡频道"),
             # 同名误分类回归
-            # 国外只取新加坡/马来西亚/美国/英国全取，其他国家只取中文频道
-            ("TV3 (Algeria)", "", core.FILTERED_GROUP), ("TV9 Bangla", "", core.FILTERED_GROUP),
-            ("Channel 5 (Ukraine)", "", core.FILTERED_GROUP), ("Radio Uno Tacna", "", core.FILTERED_GROUP),
+            # 全分类：所有国家地区全取，不分中文/非中文
+            ("TV3 (Algeria)", "", "阿尔及利亚频道"), ("TV9 Bangla", "", "孟加拉频道"),
+            ("Channel 5 (Ukraine)", "", "乌克兰频道"), ("Radio Uno Tacna", "", "国际其他"),
             ("Xinjiang TV 1", "", "地方频道"), ("BBC", "台湾", "英国频道"),
             ("CNN", "港澳台", "美国频道"), ("HBO家庭", "台湾", "美国频道"),
             ("Disney Channel", "", "美国频道"), ("Sky News", "", "英国频道"),
-            ("DW News", "", core.FILTERED_GROUP), ("DW中文", "", "德国频道"),
-            ("France 24", "", core.FILTERED_GROUP), ("France 24中文", "", "法国频道"),
-            ("NHK World", "", core.FILTERED_GROUP), ("NHK新闻资讯台", "", "日本频道"),
-            ("KBS World", "", core.FILTERED_GROUP), ("韩国电影1", "", "韩国频道"),
-            ("Arirang TV", "港澳台", core.FILTERED_GROUP),
-            ("ABC News Australia", "", core.FILTERED_GROUP),
+            ("DW News", "", "德国频道"), ("DW中文", "", "德国频道"),
+            ("France 24", "", "法国频道"), ("France 24中文", "", "法国频道"),
+            ("NHK World", "", "日本频道"), ("NHK新闻资讯台", "", "日本频道"),
+            ("KBS World", "", "韩国频道"), ("韩国电影1", "", "韩国频道"),
+            ("Arirang TV", "港澳台", "韩国频道"),
+            ("ABC News Australia", "", "澳大利亚频道"),
             ("内蒙古新闻综合", "", "地方频道"), ("杭州明珠", "", "地方频道"),
             ("东方卫视", "央视卫视", "卫视"), ("湖南卫视", "央视", "卫视"),
             # 日本成人台单独分组（18+）；裸 NSFW/国外成人不进本组
@@ -50,8 +50,8 @@ class ClassifyTest(unittest.TestCase):
             ("アイドル・グラビア", "", "日本成人台"),
             ("日本成人频道", "", "日本成人台"),
             ("Japanese Adult TV", "", "日本成人台"),
-            ("TV Asahi (NSFW)", "Tokyo", core.FILTERED_GROUP),
-            ("刺激ストロングSPORTS", "", core.FILTERED_GROUP),
+            ("TV Asahi (NSFW)", "Tokyo", "日本频道"),
+            ("刺激ストロングSPORTS", "", "日本频道"),
             ("Playboy", "ADULTO", "测试频道"), ("成人频道", "", "测试频道"),
             # 台湾松视系列台列为测试频道；欧美版/天美/松潘不进本组
             ("松視1台", "測試頻道_0799", "台湾松视台"), ("松视3台", "", "台湾松视台"),
@@ -74,6 +74,14 @@ class ClassifyTest(unittest.TestCase):
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
+
+    def test_default_full_category_no_template(self):
+        from tvsearch import cli
+        self.assertIsNone(cli.load_template())
+        self.assertLess(core.GROUP_ORDER.index("中央"),
+                        core.GROUP_ORDER.index("时尚频道"))
+        self.assertLess(core.GROUP_ORDER.index("时尚频道"),
+                        core.GROUP_ORDER.index("测试频道"))
 
     def test_cctv5_not_plus(self):
         self.assertNotEqual(core.normalize_name("CCTV-5"), core.normalize_name("CCTV5+"))
@@ -99,104 +107,29 @@ class Top5Test(unittest.TestCase):
         self.assertEqual(len(best), 5)
         self.assertEqual([l["latency_ms"] for l in best], [100, 110, 120, 130, 140])
 
-    def test_central_satellite_min_1080p(self):
-        for group in ("中央", "卫视"):
+    def test_only_alive_lines_all_resolutions(self):
+        # 只收测通活线：低清活线也收（分辨率仅排序），不可测不收
+        for group in ("中央", "卫视", "香港频道", "平台直播", "测试频道"):
             c = ch("测试台", group, 5)
-            for line, h in zip(c["lines"], [1080, 720, 2160, None, 1079]):
+            for line, h in zip(c["lines"], [1080, 720, 2160, None, 480]):
                 line["height"] = h
             c["lines"][2]["status"] = "untestable"
             got = core.output_lines(c)
-            self.assertEqual([l["height"] for l in got], [1080, None, 2160], group)
-        # 宽度不足 1920 不达标（1440x1080）
-        c = ch("测试台", "中央", 2)
-        c["lines"][0].update(width=1440, height=1080)
-        c["lines"][1].update(width=1920, height=1080)
-        self.assertEqual([l["width"] for l in core.output_lines(c)], [1920])
-        # 其它分组优先 >=720p
-        c = ch("CNN", "美国频道", 3)
-        for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720), (854, 480)]):
-            line.update(width=w, height=h)
-        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
-
-    def test_other_groups_720_priority_fallback_highest(self):
-        # 其它分组（含地方/平台）：有 >=720p 只出达标线，低清/未知去掉
-        for group in ("广东地方频道", "地方频道", "香港频道", "平台直播", "测试频道"):
-            c = ch("测试台", group, 4)
-            for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720),
-                                                 (854, 480), (None, None)]):
-                line.update(width=w, height=h)
-            got = core.output_lines(c)
-            self.assertEqual([l["height"] for l in got], [1080, 720, None], group)
-        # 1080 够 5 条：720 全去掉；不足 5 条才用 720 补齐，低清不补位
+            self.assertEqual([l["height"] for l in got], [1080, 720, 480, None], group)
+        # 每台尽量 5 条：活线多于 5 取分辨率最高 5 条，不足出全部活线
         c = ch("测试台", "香港频道", 8)
         for line, h in zip(c["lines"], [720, 1080, 2160, 1080, 1080, 1080, 1080, 720]):
             line.update(width=1920, height=h)
         got = core.output_lines(c)
         self.assertEqual(len(got), 5)
         self.assertTrue(all(l["height"] >= 1080 for l in got))
-        c = ch("测试台", "香港频道", 7)
-        for line, h in zip(c["lines"], [720, 720, 1080, 480, 720, 2160, 720]):
-            line.update(width=1920, height=h)
-        got = core.output_lines(c)
-        self.assertEqual([l["height"] for l in got], [2160, 1080, 720, 720, 720])
-        # 1080+720 不足 5 条也不拿低清补位
-        c = ch("测试台", "香港频道", 3)
-        for line, h in zip(c["lines"], [1080, 720, 480]):
-            line.update(width=1920, height=h)
-        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
-        # 无 720：已证低清去掉，只剩未知测通补位
-        c = ch("湖南经视", "湖南地方频道", 3)
-        for line, h in zip(c["lines"], [480, 576, None]):
-            line.update(width=1024, height=h)
-        c["lines"][0]["url"] = "http://live.example.cn/low.m3u8"
-        got = core.output_lines(c)
-        self.assertEqual(len(got), 1); self.assertIsNone(got[0]["height"])
-
-    def test_fallback_one_highest_resolution(self):
-        # 地方海外全测不通：可疑线补齐，国内源优先排前
-        c = ch("四川新闻", "地方频道", 2)
-        for line in c["lines"]:
-            line.update(status="suspect", width=None, height=None)
-        c["lines"][1]["url"] = "http://live.example.cn/c1.m3u8"
-        got = core.output_lines(c)
-        self.assertEqual(len(got), 2); self.assertIn(".cn", got[0]["url"])
-
-    def test_central_satellite_proven_hd_unknown_ok_fallback(self):
-        # 中央/卫视至少 5 条：已证 >=1920x1080 优先，未知测通其次，
-        # 不足用不可测/可疑补齐；已证低于门槛去掉
-        for group in ("中央", "卫视"):
-            c = ch("测试台", group, 6)
-            c["lines"][0].update(width=1280, height=720)            # 已证低清 ok
-            c["lines"][1].update(width=None, height=None)           # 未知 ok
-            c["lines"][2].update(status="suspect", width=None, height=None)
-            c["lines"][3].update(status="untestable", width=None, height=None)
-            c["lines"][4].update(width=1920, height=1079)           # 已证差 1 行
-            c["lines"][5].update(width=1440, height=None)           # 已知宽不足
-            got = core.output_lines(c)
-            self.assertEqual(got, [c["lines"][1], c["lines"][3], c["lines"][2]], group)
-            # 只知一维且达标仍算未知测通，排在全未知前（国内/分辨率序）
-            c["lines"][0].update(width=1920, height=None)
-            self.assertEqual(core.output_lines(c)[:2],
-                             [c["lines"][0], c["lines"][1]], group)
-            # 有已证达标线优先，未知/次优补齐到 5；国内优先排序
-            c["lines"][0].update(width=1920, height=1080)
-            c["lines"][0]["url"] = "http://live.example.cn/hd.m3u8"
-            c["lines"][1].update(width=3840, height=2160)
-            c["lines"][5].update(width=None, height=None)           # 未知 ok
-            got = core.output_lines(c)
-            self.assertEqual([l["height"] for l in got[:2]], [1080, 2160], group)
-            self.assertEqual(len(got), 5, group)
-            # 全可疑也补齐出全部（不足 5 出全部），已证低清仍去掉
-            for line in c["lines"]:
-                line.update(status="suspect", width=None, height=None)
-            self.assertEqual(len(core.output_lines(c)), 5, group)
 
     def test_dead_unknown_excluded(self):
         c = ch("CCTV1", "中央", 3)
         c["lines"][0]["status"] = "dead"; c["lines"][1]["status"] = "unknown"
         got = core.output_lines(c)
-        self.assertEqual(len(got), 2)  # dead 去掉，未测补位
-        self.assertNotIn(c["lines"][0], got)
+        self.assertEqual(len(got), 1)  # 只收测通：dead/未测都不收
+        self.assertEqual(got[0], c["lines"][2])
 
     def test_render_full_categories_and_top5(self):
         # 全分类：影视/国际其他输出，所有成人归并测试频道排最后全部显示
@@ -223,26 +156,22 @@ class Top5Test(unittest.TestCase):
             ("浙江新闻", "", "地方频道"), ("北京新闻", "", "地方频道"),
             ("财经频道", "", "财经频道"), ("购物频道", "", "生活频道"),
             ("教育频道", "", "教育频道"), ("国际频道", "", "国际其他"),
-            ("Bein Sports Extra 2", "", core.FILTERED_GROUP),
-            ("Asianet Movies", "", core.FILTERED_GROUP),
-            ("KiKA", "", core.FILTERED_GROUP), ("Minika Go", "", core.FILTERED_GROUP),
+            ("Bein Sports Extra 2", "", "卡塔尔频道"),
+            ("Asianet Movies", "", "印度频道"),
+            ("KiKA", "", "德国频道"), ("Minika Go", "", "土耳其频道"),
+            ("Fashion TV", "", "时尚频道"), ("时尚频道", "", "时尚频道"),
             ("虎牙直播", "", "平台直播"), ("经典电视剧轮播", "", "轮播频道"),
             ("无名台", "", "国际其他"), ("无名台", "体育", "体育频道"),
             ("无名台", "电影", "影视频道"),
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
-        # 所有分组至少 5 条：未测通可疑线也补位（不足出全部）
-        c = ch("主播甲", "平台直播", 2)
-        for line in c["lines"]:
-            line.update(status="suspect", width=None, height=None)
-            line["source_name"] = "https://sub.ottiptv.cc/huyayqk.m3u"
-        self.assertEqual(len(core.output_lines(c)), 2)
-        c = ch("四川新闻", "地方频道", 2)
-        for line in c["lines"]:
-            line.update(status="suspect", width=None, height=None)
-            line["source_name"] = "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"
-        self.assertEqual(len(core.output_lines(c)), 2)
+        # 只收活线：suspect 线不收录，无活线整台不输出
+        for group in ("平台直播", "地方频道", "中央", "测试频道"):
+            c = ch("测试台", group, 2)
+            for line in c["lines"]:
+                line.update(status="suspect", width=None, height=None)
+            self.assertEqual(core.output_lines(c), [], group)
 
     def test_source_suffix_group_ua_cap(self):
         with tempfile.TemporaryDirectory() as d:
@@ -290,12 +219,11 @@ class SortingTest(unittest.TestCase):
                            m3u.rindex('group-title="台湾频道"'))
 
 class JapaneseAdultTest(unittest.TestCase):
-    def test_min_720_and_fallback(self):
+    def test_only_alive_low_res_included(self):
         c = ch("V Paradise", "日本成人台", 3)
         for line, (w, h) in zip(c["lines"], [(1920, 1080), (1280, 720), (854, 480)]):
             line.update(width=w, height=h)
-        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720])
-        # 无达标/海外测不通：已证低清去掉，无可用线不输出
+        self.assertEqual([l["height"] for l in core.output_lines(c)], [1080, 720, 480])
         c = ch("Pigoo", "日本成人台", 2)
         for line, h in zip(c["lines"], [480, 576]):
             line.update(status="suspect", width=1024, height=h)
@@ -473,9 +401,9 @@ class SourceCapTest(unittest.TestCase):
                 cli.MAX_SOURCE_CHANNELS = orig
             self.assertEqual(len(raw["s1"]), 3)
 
-class ForeignFilterMergeTest(unittest.TestCase):
-    """国外非中文过滤：不进目标/输出，体育整源强制不得复活，平台强制可覆盖。"""
-    def test_filtered_excluded_and_force_rules(self):
+class FullCategoryMergeTest(unittest.TestCase):
+    """全分类：国外非中文台按国家地区收录，整源强制分类不覆盖地区组。"""
+    def test_foreign_included_and_force_rules(self):
         sources = [{"id": "s1", "name": "a", "enabled": True, "force_group": "体育频道"},
                    {"id": "s2", "name": "b", "enabled": True, "force_group": "平台直播"}]
         raw = {"s1": core.parse_subscription(
@@ -485,16 +413,16 @@ class ForeignFilterMergeTest(unittest.TestCase):
                    "直播,#genre#\nSomeStreamer,http://b.example.com/s.m3u8\n")}
         channels = core.merge_channels(sources, raw, {})
         by_name = {c["name"]: c["group"] for c in channels}
-        self.assertEqual(by_name["Bein Sports"], core.FILTERED_GROUP)
+        self.assertEqual(by_name["Bein Sports"], "卡塔尔频道")
         self.assertEqual(by_name["五星体育"], "体育频道")
         self.assertEqual(by_name["SomeStreamer"], "平台直播")
         target = core.target_channels(channels)
-        self.assertNotIn("Bein Sports", [c["name"] for c in target])
+        self.assertIn("Bein Sports", [c["name"] for c in target])
         for c in target:
             for line in c["lines"]:
                 line.update(status="ok", width=1920, height=1080)
-        self.assertNotIn("Bein", core.render_m3u(target))
-        self.assertNotIn("Bein", core.render_txt(target))
+        self.assertIn("Bein", core.render_m3u(target))
+        self.assertIn("Bein", core.render_txt(target))
 
 class Mp4FilterTest(unittest.TestCase):
     """mp4 直链直接过滤：不建台、不检测、不输出（电影/轮播点播文件）。"""

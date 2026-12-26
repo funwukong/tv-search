@@ -670,7 +670,7 @@ _COUNTRY_EXPLICIT_KW = [
     ("英国频道", ("英国", "英國", "UNITED KINGDOM", "BRITAIN", "BRITISH",
                   "ENGLAND", "SCOTLAND", "WALES", "LONDON")),
     ("日本频道", ("日本", "JAPAN", "JAPANESE", "TOKYO", "OSAKA")),
-    ("韩国频道", ("韩国", "韓國", "KOREA", "KOREAN", "SEOUL")),
+    ("韩国频道", ("韩国", "韓國", "KOREA", "KOREAN", "SEOUL", "ARIRANG")),
     ("泰国频道", ("泰国", "泰國", "THAILAND", "BANGKOK")),
     ("越南频道", ("越南", "VIETNAM", "VIETNAMESE")),
     ("印度尼西亚频道", ("印度尼西亚", "印度尼西亞", "印尼", "INDONESIA",
@@ -832,9 +832,7 @@ def classify(name: str, raw_group: str = "") -> str:
     # 国家地区：新加坡/马来西亚/美国/英国全取，其他国家只取中文频道
     country = _country_group(name, probe)
     if country:
-        if country in FULL_FOREIGN_GROUPS or chinese:
-            return country
-        return FILTERED_GROUP
+        return country  # 全分类：所有国家地区全取，不分中文/非中文
     # 港/台/澳源分组明示（台名无专名时按源分组分开；泛「港澳台」分组
     # 残余多为台湾有线台单，归台湾频道，不再保留港澳台合组）
     if any(k in g for k in ("澳门", "澳門")) or "MACAU" in g.upper() or "MACAO" in g.upper():
@@ -848,11 +846,11 @@ def classify(name: str, raw_group: str = "") -> str:
     # 源分组明示国外/国际但判定不出国家：只留中文归国际其他，非中文过滤，
     # 不落中文新闻/影视组
     if any(k in g for k in ("国外", "國外", "国际", "國際", "海外")):
-        return "国际其他" if chinese else FILTERED_GROUP
+        return "国际其他"
     if any(k.upper() in probe for k in _SPORT_KW):
         # 中文体育台留体育组；国外非中文体育台（BeIN 等已在国家判定过滤，
         # 无国别英文体育台）不进中文组
-        return "体育频道" if chinese else FILTERED_GROUP
+        return "体育频道"
     if any(k.upper() in probe for k in _SH_KW):
         return "上海地方频道"
     if any(k.upper() in probe for k in _JS_KW):
@@ -868,30 +866,27 @@ def classify(name: str, raw_group: str = "") -> str:
         if any(k.upper() in probe for k in kw):
             return grp
     if any(k in probe for k in ("时尚", "時尚")) or "FASHION" in probe.upper():
-        return "时尚频道" if chinese or "FASHION" in probe.upper() else FILTERED_GROUP
+        return "时尚频道"
     for kw, grp in ((_KIDS_KW, "少儿频道"), (_DOC_KW, "纪实频道"),
                     (_MOVIE_KW, "影视频道"), (_MUSIC_KW, "音乐频道"),
                     (_FIN_KW, "财经频道"), (_EDU_KW, "教育频道"),
                     (_LIFE_KW, "生活频道")):
         if any(k.upper() in probe for k in kw):
-            return grp if chinese else FILTERED_GROUP
+            return grp
     # 地方频道是国内组，英文台名（Xinjiang TV/HTV-1）也留；在新闻之前
     # （四川新闻归地方不归新闻），在财经/生活/教育之后（北京财经归财经）
     if any(k.upper() in probe for k in _LOCAL_KW):
         return "地方频道"
     if any(k.upper() in probe for k in _NEWS_KW):
-        return "新闻频道" if chinese else FILTERED_GROUP
+        return "新闻频道"
     # 源分组直接写了分类名时兜底认领（国外非中文不借分组名混入）
     for known in TARGET_GROUPS:
         if known in g:
-            if known in FULL_FOREIGN_GROUPS or chinese or known in (
-                    "香港频道", "台湾频道", "澳门频道", "平台直播", "轮播频道"):
-                return known
-            return FILTERED_GROUP
+            return known
     if "央视" in g or "中央" in g:
         return "中央"
     # 无法判定：只留中文归国际其他，英文无名台按国外非中文过滤
-    return "国际其他" if chinese else FILTERED_GROUP
+    return "国际其他"
 
 
 
@@ -1385,31 +1380,19 @@ def _fallback_line(ch: dict) -> list[dict]:
 
 
 def output_lines(ch: dict, limit: int = 5) -> list[dict]:
-    """每台至少保留 limit 条（默认 5，不足出全部）：已证 >=门槛测通
-    优先（其它组 >=1080p 在 >=720p 前），其次分辨率未知测通，不足
-    用次优可用线（不可测 → 可疑 → 未测，国内源优先）补齐；已证
-    低于门槛、dead、mp4、失效地址一律去掉。中央/卫视同口径。"""
+    """只收录测活测通（status=ok）的线路：suspect/不可测/未测/dead
+    一律不收；已证低清口径取消，活的都收（分辨率只参与排序，
+    高分辨率在前）。每台尽量补齐 limit 条（默认 5），活线不足
+    出全部活线；mp4、失效地址仍过滤。"""
     if limit <= 0:
         return []
-    group = ch.get("group", "")
     lines = [l for l in ch["lines"]
-             if not is_mp4_url(l.get("url", ""))
-             and not is_blocked_url(l.get("url", ""))
-             and l.get("status") != "dead"
-             and not _proven_below(l, group)]
-    if not lines:
-        return []
-
-    def tier(l: dict) -> int:
-        status = l.get("status", "unknown")
-        if status == "ok" and meets_resolution(l, group):
-            # 其它组 1080 档在 720 档前；中央/卫视达标即 1080 档
-            return 0 if (l.get("height") or 0) >= 1080 else 1
-        if status == "ok":
-            return 2  # 分辨率未知测通（已证低于已排除）
-        return {"untestable": 3, "suspect": 4}.get(status, 5)
-
-    return sorted(lines, key=lambda l: (tier(l), *_res_rank(l)))[:limit]
+             if l.get("status") == "ok"
+             and not is_mp4_url(l.get("url", ""))
+             and not is_blocked_url(l.get("url", ""))]
+    return sorted(lines, key=lambda l: (-(l.get("height") or 0),
+                                        -(l.get("width") or 0),
+                                        *_res_rank(l)))[:limit]
 
 
 def best_lines(ch: dict, limit: int = 5) -> list[dict]:
