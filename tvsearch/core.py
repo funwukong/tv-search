@@ -1057,7 +1057,9 @@ def classify(name: str, raw_group: str = "") -> str:
                 and "第一财经" not in (name or "") and "第一財經" not in (name or ""):
             return FILTERED_GROUP
         return "财经频道"
-    if any(k.upper() in probe for k in _NEWS_KW) and not _kept_local_news:
+    if any(k.upper() in probe for k in _NEWS_KW) and not _kept_local_news \
+            and not (any(k in g for k in ("国外", "國外", "海外"))
+                     and not any(k.upper() in name_upper for k in _NEWS_KW)):
         if any(k.upper() in probe for k in _LOCAL_KW) and not _kept_local:
             return FILTERED_GROUP
         return "新闻频道"
