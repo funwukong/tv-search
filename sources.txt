@@ -103,3 +103,20 @@ https://raw.githubusercontent.com/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u
 # 2026-12-27 池田指定 passwd.bond myiptv（19 条央视 mybox:// 线，
 # 需专用引擎不可测，按不可测保底口径收录；EXTINF 为 -1,属性 非标准格式）
 https://www.passwd.bond/myiptv.m3u
+# 2026-12-27 池田指定追加源（逐个拉取验证条数/去重/点播过滤后并入）：
+# BuddyChewChew buddylive-combined（269 条，TheTVApp 美国台+MLB/NBA
+# 赛事条目 32 条非电视直播过滤，清单/放宽组保留 39 条）；
+# BuddyChewChew fast-channels roku（296 条 FAST 直播频道，EXTINF
+# 属性逗号分隔已适配解析）；My-Streams tv.m3u 上面已在列不重复。
+https://raw.githubusercontent.com/BuddyChewChew/buddylive-combined/main/combined_playlist.m3u
+https://raw.githubusercontent.com/BuddyChewChew/fast-channels/main/roku/roku.m3u
+# atsushi444/iptv（D壳）General.txt（224 条央卫/港澳直播，清单命中
+# 215 条）；adult2.m3u 1100 条全为番号型点播标题、过滤后 0 条，
+# 只取电视直播故不并入。Supprise0901 live.txt 上面已在列不重复。
+https://raw.githubusercontent.com/atsushi444/iptv/main/%EF%BC%88D%E5%A3%B3%20%EF%BC%89General.txt
+# cluntop/iptv 订阅端点 tv.clun.tcp 实测空响应/403、仓库无播放列表
+# 文件，失效不并入。
+# kyp126/TEST-2 FBL LIVE 1（132 条，SPORT/LIVE 直播为主，清单保留
+# 18 条）；My Sport Highlights 78 条全为集锦点播（64 条 mp4 +
+# 14 条 kind=highlights 接口），点播不采集、不并入体育。
+https://raw.githubusercontent.com/kyp126/TEST-2/master/FBL%20LIVE%201

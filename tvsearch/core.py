@@ -131,9 +131,11 @@ def is_blocked_url(url: str) -> bool:
 # VOD 标题型条目一律排除，测试频道只保留成人直播频道本身。
 _NON_TV_GROUP_KW = ("平台直播", "轮播", "輪播", "歌手2026", "歌手", "MV",
                     "点播", "點播", "VOD", "影视点播", "影視點播", "视频点播",
-                    "短视频", "短視頻", "一起看", "点歌", "點歌")
+                    "短视频", "短視頻", "一起看", "点歌", "點歌", "集锦", "集錦",
+                    "HIGHLIGHTS", "HIGHLIGHT")
 _NON_TV_NAME_KW = ("轮播", "輪播", "点播", "點播", "点歌台", "點歌台",
                    "加更版", "后花园", "後花園", "精选合集", "精選合集",
+                   "集锦", "集錦", "HIGHLIGHTS", "HIGHLIGHT",
                    "1本道", "豆传媒", "豆傳媒", "SWAG ", "SWIC-", "ED Mosaic",
                    "EDEA-", "都市OL", "公共浴場", "公共浴场")
 _NON_TV_URL_RE = re.compile(
@@ -145,7 +147,9 @@ _NON_TV_URL_RE = re.compile(
     r"|bhytv\.pages\.dev"
     r"|pull[^/]*\.yximgs\.com/gifshow"
     r"|douyincdn\.com/third/stream-|/(huya|douyu|bilibili|kugou)/\d+"
-    r"|mgtv\.ottiptv\.cc/(vod|live)/)")
+    r"|mgtv\.ottiptv\.cc/(vod|live)/"
+    r"|kind=highlights|highlight-media|/api/members/watch/"
+    r"|streamable\.com/video/|/video/mp4(?:-mobile)?/)")
 _CHANNEL_MARK_RE = re.compile(
     r"(?i)(频道|頻道|电视|電視|卫视|衛視|新闻|新聞|体育|體育|少儿|少兒|"
     r"纪实|紀實|纪录|紀錄|电影|電影|影视|影視|音乐|音樂|财经|財經|生活|"
@@ -178,7 +182,9 @@ def is_non_tv_entry(name: str, raw_group: str = "", url: str = "") -> bool:
     if re.search(r"(第\d+[期集回话話]|加更|EP\d+\b|精选\d+首|精選\d+首|"
                  r"19\d\d年春晚|20\d\d年春晚)", n):
         return True
-    if re.match(r"(?i)^[A-Z]{2,}-?\d{3,}\s+\S{6,}", n):
+    # 番号型点播标题（DLDSS-579 娼婦 …/XJX-0911.约炮…）：标题被空格
+    # 切成短段时旧 \S{6,} 漏检，adult2 实测漏 29 条
+    if re.match(r"(?i)^[A-Z]{2,}-?\d{3,}[\s.].{4,}", n):
         return True
     if re.search(r"[！？!?:：；;].{6,}", n) and not _CHANNEL_MARK_RE.search(n):
         return True
@@ -400,6 +406,11 @@ def _extinf_name(rest: str) -> tuple[dict, str]:
         elif ch in ("\"", "'") and i > 0 and rest[i - 1] == "=":
             quote = ch
         elif ch == ",":
+            # Roku fast-channels 非标准形态：属性间也用逗号分隔
+            # (-1 tvg-id="..", tvg-name="..", group-title="..",台名)，
+            # 逗号后跟属性时不是台名分隔，跳过继续找
+            if re.match(r"\s*[\w-]+=(?:\"|')", rest[i + 1:]):
+                continue
             return _parse_attrs(rest[:i]), rest[i + 1:].strip()
     return _parse_attrs(rest), ""
 

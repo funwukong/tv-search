@@ -468,6 +468,16 @@ class NonTvFilterTest(unittest.TestCase):
             ("一片住着熊的森林1", "纪实频道", "http://newcntv.qcloudcdn.com/asp/hls/1200/x/default/y"),
             ("主播甲", "平台直播", "http://a.example.com/1.m3u8"),
             ("某歌手 - 某歌曲 MV", "MV", "http://a.example.com/2.m3u8"),
+            # 体育集锦点播（kyp126 My Sport Highlights）：mp4 与
+            # kind=highlights 观看接口都不是电视直播
+            ("NEW-MCI", "1227",
+             "https://dasfootball.com/api/members/watch/bsd-1/?kind=highlights"),
+            ("IPS-BRE", "1227", "https://cdn.example.com/video/mp4/x.mp4"),
+            ("足球集锦", "体育频道", "http://a.example.com/h.m3u8"),
+            # 番号型点播标题（atsushi444 adult2），标题短段空格切分不漏检
+            ("DLDSS-579 娼婦 今夜抱かれます 美咲かんな", "DAHLIA",
+             "http://a.example.com/d.m3u8"),
+            ("XJX-0911.约炮公司的同事", "ASIATICO", "http://a.example.com/x.m3u8"),
         ]
         for name, group, url in cases:
             self.assertTrue(core.is_non_tv_entry(name, group, url), name)
@@ -476,8 +486,22 @@ class NonTvFilterTest(unittest.TestCase):
             ("松视1台", "测试频道", "http://a.example.com/88"),
             ("Fashion TV", "时尚频道", "http://a.example.com/f.m3u8"),
             ("华语电影", "影视频道", "http://a.example.com/m.m3u8"),
+            ("beIN Sports 1", "SPORT", "http://a.example.com/bein.m3u8"),
         ]:
             self.assertFalse(core.is_non_tv_entry(name, group, url), name)
+
+    def test_roku_comma_separated_extinf_attrs(self):
+        # BuddyChewChew fast-channels roku：属性间逗号分隔的非标准
+        # EXTINF，台名/分组不得被属性串污染
+        text = ("#EXTM3U\n"
+                "#EXTINF:-1 tvg-id=\"abc\", tvg-name=\"Scripps News\", "
+                "tvg-logo=\"https://img.example.com/a.jpg\", "
+                "group-title=\"News\",Scripps News\n"
+                "https://a.example.com/scripps.m3u8\n")
+        ch = core.parse_subscription(text)
+        self.assertEqual(len(ch), 1)
+        self.assertEqual(ch[0].name, "Scripps News")
+        self.assertEqual(ch[0].group, "News")
 
 class ClassifyNormTest(unittest.TestCase):
     def test_display_name_and_order(self):
