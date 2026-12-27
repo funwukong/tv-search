@@ -842,6 +842,10 @@ _LOCAL_KW = ("北京", "天津", "河北", "山西", "内蒙古", "內蒙古", "
              "河南", "湖北", "广西", "廣西", "海南", "四川", "贵州", "貴州",
              "云南", "雲南", "西藏", "陕西", "陝西", "甘肃", "甘肅", "青海",
              "宁夏", "寧夏", "新疆", "XINJIANG", "重庆", "重慶", "浙江", "杭州", "地方频道",
+             "海口", "石家庄", "龍游", "龙游", "清河", "太原", "呼和浩特", "沈阳",
+             "長春", "长春", "哈尔滨", "合肥", "福州", "南昌", "济南", "郑州",
+             "武汉", "南宁", "成都", "贵阳", "昆明", "拉萨", "西安", "兰州",
+             "西宁", "银川", "乌鲁木齐",
              "地方頻道", "省台", "市台", "县台", "縣台")
 # 国家地区判定（台名+源分组）两遍：先明示国名/城市（ABC News Australia
 # 是澳大利亚台、不得被 ABC 品牌带进美国；Channel 5 (Ukraine) 同理），
@@ -1038,6 +1042,13 @@ def classify(name: str, raw_group: str = "") -> str:
     if any(k in name_upper for k in ("FASHION", "VOGUE", "ELLE TV",
                                      "GLAMOUR", "BAZAAR")):
         return "时尚频道"
+    # 去地方组守卫：沪粤苏湘以外地方台借纪实/娱乐/时尚/新闻/财经主题词
+    # 也不收录（海口生活娱乐/石家庄文化娱乐/吉林纪录片等）
+    if any(k.upper() in probe for k in _LOCAL_KW) and not any(
+            k.upper() in probe for k in _GD_KW + _SH_KW + _JS_KW + _HN_KW) and any(
+            k.upper() in probe for k in _DOC_KW + _ENT_KW + _FASHION_KW
+            + _NEWS_KW + _FIN_KW):
+        return FILTERED_GROUP
     # 探索/纪实品牌优先于国家判定：Discovery/国家地理/动物星球/BBC Earth
     # 归纪实频道多列出来，不再埋进美国/英国组（池田 2026-12-27 点名探索少）
     if any(k.upper() in probe for k in _DOC_KW):
