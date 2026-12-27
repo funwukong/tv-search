@@ -67,8 +67,9 @@ def load_sources(specs, allow_private=False, template=None):
     sources, raw = [], {}
     stats = []
     for i, spec in enumerate(specs):
-        # 源后缀（可组合）：|only:<分类>[,<分类>…] 只取该分类台（如成人源只取
-        # 日本成人台+台湾松视台）；|group:<分类> 整源强制分类（平台直播/轮播
+        # 源后缀（可组合）：|only:<分类/源分组>[,…] 只取该分类或源分组台
+        # （如 atsushi444/adult 只取 ADULTO 的 24/7 直播频道，其余
+        # 11544 条点播标题不采集）；|group:<分类> 整源强制分类（平台直播/轮播
         # 等主播名无关键词可判）；|ua:<UA> 拉取与测活/播放带指定 UA（南风/
         # 综合直播等源站认 UA）；|cap:<n> 单源条数上限（平台/轮播大源防探活爆炸）
         only_groups, force_group, ua, cap = set(), "", "", MAX_SOURCE_CHANNELS
@@ -126,6 +127,12 @@ def load_sources(specs, allow_private=False, template=None):
             for rc in channels:
                 rc.headers.setdefault("User-Agent", ua)
         raw[sid] = channels
+        if only_groups:
+            # only 先于清单门控：源分组名（ADULTO）或分类名命中才保留，
+            # 其余条目不进候选池（点播大源只取直播频道组）
+            raw[sid] = [rc for rc in raw[sid]
+                        if rc.group in only_groups
+                        or core.classify(rc.name, rc.group) in only_groups]
         if template is not None and not getattr(template, "hybrid", False):
             # 只按列表提取在 cap 截断前过滤，列表台不被源前段无关台挤掉；
             # 测试/音乐/时尚/纪实放宽清单门控（整源强制/分类判定该组直接保留，
@@ -136,9 +143,6 @@ def load_sources(specs, allow_private=False, template=None):
                         and (template.resolve(rc.name)
                              or core.relaxed_live_group(rc.name, rc.group, rc.url,
                                                         force_group))]
-        elif only_groups:
-            raw[sid] = [rc for rc in raw[sid]
-                        if core.classify(rc.name, rc.group) in only_groups]
         if len(raw[sid]) > cap:
             print(f"警告：源 {spec} {len(raw[sid])} 条超上限，截断到 "
                   f"{cap} 条", file=sys.stderr)

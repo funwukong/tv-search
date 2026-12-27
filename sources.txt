@@ -120,3 +120,7 @@ https://raw.githubusercontent.com/atsushi444/iptv/main/%EF%BC%88D%E5%A3%B3%20%EF
 # 18 条）；My Sport Highlights 78 条全为集锦点播（64 条 mp4 +
 # 14 条 kind=highlights 接口），点播不采集、不并入体育。
 https://raw.githubusercontent.com/kyp126/TEST-2/master/FBL%20LIVE%201
+# atsushi444/adult playlist.m3u（11580 条，绝大多数点播标题/mp4：
+# 只取 ADULTO 组 36 条 24/7 直播频道，整源强制测试频道，成人只进
+# 测试频道；其余 11544 条点播不采集）
+https://raw.githubusercontent.com/atsushi444/adult/main/playlist.m3u|only:ADULTO|group:测试频道|cap:100

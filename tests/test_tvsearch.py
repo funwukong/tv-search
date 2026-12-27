@@ -379,6 +379,26 @@ class SpecifiedSourcesTest(unittest.TestCase):
             self.assertEqual(sorted(names), ["ADULT 7/24 | JAPAN 1", "松視1台"])
             self.assertEqual([rc.name for rc in raw["s2"]], ["湖南卫视"])
 
+    def test_only_raw_group_with_template(self):
+        # atsushi444/adult：只取 ADULTO 源分组的 24/7 直播频道，
+        # 点播标题组不采集；成人整源强制测试频道
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d, "adult.m3u")
+            p.write_text(
+                "#EXTM3U\n"
+                "#EXTINF:-1 group-title=\"ADULTO\",ADULT 7/24 | PORN HOUSE 1\n"
+                "http://a.example.com/live1.m3u8\n"
+                "#EXTINF:-1 group-title=\"DAHLIA\",DLDSS-579 娼婦 美咲かんな\n"
+                "http://a.example.com/vod1.m3u8\n",
+                encoding="utf-8")
+            tpl = cli.load_template()
+            sources, raw = cli.load_sources(
+                [f"{p}|only:ADULTO|group:测试频道|cap:100"], template=tpl)
+            self.assertEqual([rc.name for rc in raw["s1"]],
+                             ["ADULT 7/24 | PORN HOUSE 1"])
+            channels = core.merge_channels(sources, raw, {}, template=tpl)
+            self.assertEqual([c["group"] for c in channels], ["测试频道"])
+
     def test_domestic_source_keywords(self):
         for src in ("https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
                     "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u8",
