@@ -827,8 +827,9 @@ _ENT_KW = ("娱乐", "娛樂", "综艺", "綜藝", "文娱", "文娛", "华娱",
 _FASHION_KW = ("时尚", "時尚", "时装", "時裝", "潮流", "美妆", "美妝",
                "FASHION", "VOGUE", "ELLE TV", "GLAMOUR", "BAZAAR", "LUXE TV")
 _MUSIC_KW = ("音乐", "音樂", "MTV", "MV频道", "MV頻道", "音乐之声", "音樂之聲")
-_NEWS_KW = ("新闻", "新聞")
-_FIN_KW = ("财经", "財經", "证券", "證券", "股票", "期货", "期貨")
+_NEWS_KW = ("新闻", "新聞", "资讯", "資訊", "NEWS", "INEWS")
+_FIN_KW = ("财经", "財經", "证券", "證券", "股票", "期货", "期貨", "金融",
+           "股市", "CNBC", "BLOOMBERG", "第一财经", "第一財經")
 _LIFE_KW = ("生活", "购物", "購物", "家居", "美食", "旅游", "旅遊", "时尚", "時尚",
             "健康", "养生", "養生", "棋牌", "戏曲", "戲曲", "文化", "佛教", "宗教",
             "农业", "農業", "农村", "農村", "乡村", "鄉村")
@@ -1045,6 +1046,21 @@ def classify(name: str, raw_group: str = "") -> str:
     if "娱乐新闻" not in (name or "") and "娛樂新聞" not in (name or "") and \
             any(k.upper() in probe for k in _ENT_KW):
         return "娱乐频道"
+    # 新闻/财经台归对应组多列出来（池田 2026-12-27）；沪粤苏湘以外
+    # 地方新闻/财经台仍不收录（去地方组口径）
+    _kept_local = any(k.upper() in probe for k in _GD_KW + _SH_KW + _JS_KW + _HN_KW)
+    # 沪粤苏湘地方新闻台留地方组（上海新闻综合/南京新闻综合），不挪新闻组
+    _kept_local_news = _kept_local and any(k in (name or "") for k in (
+        "上海", "广州", "深圳", "南京", "苏州", "长沙", "湖南", "江苏", "广东"))
+    if any(k.upper() in probe for k in _FIN_KW) and not _kept_local_news:
+        if any(k.upper() in probe for k in _LOCAL_KW) and not _kept_local \
+                and "第一财经" not in (name or "") and "第一財經" not in (name or ""):
+            return FILTERED_GROUP
+        return "财经频道"
+    if any(k.upper() in probe for k in _NEWS_KW) and not _kept_local_news:
+        if any(k.upper() in probe for k in _LOCAL_KW) and not _kept_local:
+            return FILTERED_GROUP
+        return "新闻频道"
     # 国家地区：新加坡/马来西亚/美国/英国全取，其他国家只取中文频道
     country = _country_group(name, probe)
     if country:
@@ -1117,7 +1133,8 @@ GATED_GROUPS = {"中央", "卫视", "广东地方频道", "上海地方频道", 
 # 条目直接收录归对应组（测试频道最后）；MV/点播标题/VOD 地址仍由
 # is_non_tv_entry 过滤，只留直播频道本身。其它分组清单口径不变。
 TEST_GROUPS = {"测试频道", "日本成人台", "台湾松视台"}
-RELAXED_GROUPS = TEST_GROUPS | {"音乐频道", "时尚频道", "纪实频道", "娱乐频道"}
+RELAXED_GROUPS = TEST_GROUPS | {"音乐频道", "时尚频道", "纪实频道", "娱乐频道",
+                               "新闻频道", "财经频道"}
 
 
 def relaxed_live_group(name: str, raw_group: str = "", url: str = "",

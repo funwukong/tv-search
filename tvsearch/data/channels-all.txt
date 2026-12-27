@@ -2569,11 +2569,44 @@ GMANEWSTV
 NHK新闻资讯台
 SET iNews
 ZEENEWS
+新闻频道
+环球新闻
+国际新闻
+资讯台
+新闻台
+BBC News
+CNN
+Sky News
+半岛新闻
+凤凰资讯台
+TVB新闻台
+now新闻台
+有线新闻台
+Al Jazeera
+France 24
+DW News
+Euronews
+NHK World
+CNA
 
 【财经频道】
 SBN全球财经台
 证券服务
 证券资讯
+财经频道
+第一财经
+东方财经
+CNBC
+Bloomberg
+股市频道
+金融频道
+财经台
+证券频道
+期货频道
+CNBC Asia
+Bloomberg Television
+凤凰财经
+TVB财经
 
 【音乐频道】
 动感音乐
