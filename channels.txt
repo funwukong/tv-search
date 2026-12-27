@@ -915,6 +915,18 @@ CCTV-4K 超高清
 爱上4K
 苏州4K
 苏州4K频道
+CCTV-4K
+广东4K
+深圳4K
+北京冬奥纪实4K
+Love Nature 4K
+FashionTV UHD
+NASA TV UHD
+SES UHD Demo
+Insight TV 4K
+Travelxp 4K
+Stingray 4K
+Museum 4K
 
 【广东地方频道】 
 4K南国都市
@@ -2364,6 +2376,43 @@ IHOT爱时尚
 CCTV女性时尚
 FashionBox
 4K时尚
+FashionTV
+World Fashion Channel
+Fashion One
+Fashion TV Paris
+Vogue Runway
+ELLE TV
+Harper's Bazaar TV
+Glamour TV
+FTV UHD
+Fashion TV Africa
+Fashion TV India
+Fashion TV Asia
+Fashion TV Europe
+Fashion TV Middle East
+Fashion TV Latin America
+Fashion TV North America
+Fashion TV Australia
+Fashion TV Brazil
+Fashion TV Japan
+
+【纪实频道】
+Discovery
+National Geographic
+History
+BBC Earth
+Animal Planet
+Smithsonian
+CuriosityStream
+Love Nature
+DocuBox
+CGTN Documentary
+CCTV-9
+凤凰纪实
+上海纪实
+湖南金鹰纪实
+重庆科教
+北京纪实科教
 
 【教育频道】  
 内江科教生活
