@@ -92,6 +92,19 @@ class ClassifyTest(unittest.TestCase):
         self.assertNotEqual(core.normalize_name("Channel 5 (Ukraine) (1080p)"),
                             core.normalize_name("Channel 5 (720p)"))
 
+    def test_name_case_traditional_normalized(self):
+        # 台名匹配忽略大小写/简繁/全角/分隔符差异，采更多活台不拆台
+        for a, b in [("TVB翡翠台", "tvb翡翠台"), ("東森新聞台", "东森新闻台"),
+                     ("緯來體育台", "纬来体育台"), ("龍華電影台", "龙华电影台"),
+                     ("靖天歡樂台", "靖天欢乐台"), ("愛爾達體育台", "爱尔达体育台"),
+                     ("江蘇衛視", "江苏卫视"), ("ＣＣＴＶ５", "CCTV5"),
+                     ("Channel-5", "channel 5"), ("HBO電影台", "hbo电影台")]:
+            self.assertEqual(core.normalize_name(a), core.normalize_name(b), (a, b))
+        # 清单匹配同样归一：繁体台名命中清单简体台
+        tpl = cli.load_template()
+        self.assertIsNotNone(tpl.resolve("東森新聞台"))
+        self.assertEqual(tpl.resolve("東森新聞台"), tpl.resolve("东森新闻台"))
+
 def ch(name, group, n=8):
     return {"key": name, "name": name, "group": group, "tvg_id": "", "logo": "",
             "lines": [{"url": f"http://example.com/{name}/{i}.m3u8", "status": "ok",

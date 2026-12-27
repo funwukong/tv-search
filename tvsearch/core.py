@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import ipaddress
+import unicodedata
 import json
 import re
 import socket
@@ -535,10 +536,11 @@ _CCTV_DESC = ("综合", "财经", "综艺", "中文国际", "体育", "电影", 
               "农村", "国防军事", "奥林匹克")
 
 
-_TRAD2SIMP = str.maketrans({"視": "视", "電": "电", "頻": "频", "紅": "红",
-                            "臺": "台", "灣": "湾", "驚": "惊", "艷": "艳", "豔": "艳", "極": "极",
-                            "國": "国", "際": "际", "鳳": "凤", "衛": "卫",
-                            "廣": "广", "東": "东", "門": "门", "澳": "澳"})
+# 繁->简归一表（台名匹配忽略简繁差异：東森新聞=东森新闻、緯來體育=纬来体育；
+# 旧表只有 18 字，港澳台繁体台名大批对不上清单/同台拆两台）
+_TRAD2SIMP_PAIRS = "視视電电頻频紅红臺台灣湾驚惊艷艳豔艳極极國国際际鳳凤衛卫廣广東东門门綜综藝艺聞闻體体娛娱樂乐蘇苏陝陕遼辽寧宁龍龙劇剧場场兒儿紀纪錄录實实时时財财經经農农戲戏購购鄉乡縣县區区陽阳陰阴雲云貴贵慶庆濟济濱滨瀋沈爾尔烏乌魯鲁齊齐蘭兰銀银漢汉長长瀟潇贛赣閩闽粵粤瓊琼滬沪晉晋鬆松綠绿藍蓝黃黄鐵铁鋼钢礦矿歡欢興兴間间愛爱達达運运动动靂雳鏡镜華华緯纬來来語语內内肅肃镜镜壹壹寰寰宇宇森森時时"
+_TRAD2SIMP = str.maketrans({_TRAD2SIMP_PAIRS[i]: _TRAD2SIMP_PAIRS[i + 1]
+                            for i in range(0, len(_TRAD2SIMP_PAIRS) - 1, 2)})
 
 
 _CCTV_STD = {1:"综合",2:"财经",3:"综艺",4:"中文国际",5:"体育",6:"电影",
@@ -562,7 +564,7 @@ _SAT_STD = {"上海卫视":"东方卫视","内蒙卫视":"内蒙古卫视","福�
 def canonical_name(name: str) -> str:
     """中央/卫视标准台名归一（补齐防重复）：变体名统一到标准名，
     非中央卫视台返回空串。"""
-    n = (name or "").strip().translate(_TRAD2SIMP)
+    n = unicodedata.normalize("NFKC", name or "").strip().translate(_TRAD2SIMP)
     n = re.sub(r"[（(【\[][^）)】\]]*[）)】\]]", "", n)
     n = re.sub(r"\s+", "", n)
     n = re.sub(r"(?i)(超高清|高清|超清|标清|蓝光|HD|FHD|UHD|1080P|720P|HEVC|H\.?265|IPV6|V6)+$", "", n)
@@ -601,8 +603,9 @@ def normalize_name(name: str) -> str:
     canon = canonical_name(name)
     if canon:
         return re.sub(r"\s+", "", canon)
-    # 繁简同台合并（松視1台=松视1台、彩虹電影=彩虹电影）
-    name = (name or "").translate(_TRAD2SIMP)
+    # 繁简同台合并（松視1台=松视1台、彩虹電影=彩虹电影）；NFKC 把
+    # 全角字母/数字（ＣＣＴＶ５）折成半角
+    name = unicodedata.normalize("NFKC", name or "").translate(_TRAD2SIMP)
     # 只剥分辨率/状态括号（720p/Geo-blocked 等）；国家括号保留，
     # 防 Channel 5 (Ukraine) 与新加坡 Channel 5 误合并
     n = re.sub(r"[（(【\[]([^）)】\]]*)[）)】\]]",
@@ -629,7 +632,10 @@ def normalize_name(name: str) -> str:
             if n.endswith(desc) and len(n) > len(desc) + 3:
                 n = n[: -len(desc)]
                 break
-    return n.upper() if re.fullmatch(r"[A-Za-z0-9+ ]+", n or "") else n
+    # 大小写与分隔符不敏感（TVB翡翠台=tvb翡翠台、Channel-5=channel 5）：
+    # 汉字 upper 无影响，英文段统一大写，分隔符 -_·. 去掉
+    n = re.sub(r"[-_·・.]", "", n)
+    return n.upper()
 
 
 _TRAD_SIMP = str.maketrans({

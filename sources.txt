@@ -32,9 +32,28 @@ https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u8
 https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/Internet_iTV.m3u
 https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/LiTV.m3u
 https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/KuTV.m3u
-# ljlfct01（zb 直播 txt + 直播 TVBox 配置 JSON，lives 子源自动跟随）
+# ljlfct01 zb 直播 txt
 https://raw.githubusercontent.com/ljlfct01/ljlfct01.github.io/main/zb
-https://raw.githubusercontent.com/ljlfct01/ljlfct01.github.io/main/%E7%9B%B4%E6%92%AD
+# ljlfct01「直播」文件 lives 订阅地址逐个提取加入（2026-12-27 池田
+# 纠正：不以配置文件本身作源；代理包裹的 GitHub 地址还原 raw 原地址
+# 去重，ua 按配置 okhttp/3.15，大聚合 cap:1000 防探活爆炸）。
+# 未加入：2号 404、8号 403 空、12号 403（失效）；7号 iptv.445569
+# 与 13号 zilong best_sorted 已在列重复；23号 zb 代理与 zb 重复；
+# 19/20/21/22号带 key/token 不扩散；虎牙/斗鱼一起看与轮播非电视直播。
+https://sttottv.ccwu.cc/ZB.TXT|ua:okhttp/3.15|cap:1000
+https://sttv-c3j.pages.dev/ZBBY.txt|ua:okhttp/3.15|cap:1000
+https://stzjtv.ccwu.cc/txt|ua:okhttp/3.15|cap:1000
+https://lytvs.top/py/custom_lives.m3u|ua:okhttp/3.15|cap:1000
+https://stiptv01.cc.cd/txt/hotel_tvn.txt|ua:okhttp/3.15|cap:1000
+https://xsmt.ccwu.cc/xsmt/smt.php?|ua:okhttp/3.15|cap:1000
+https://raw.githubusercontent.com/accordcm/accordcm.github.io/main/tv111.m3u|ua:okhttp/3.15|cap:1000
+https://raw.githubusercontent.com/q1017673817/iptvz/main/zubo_all.txt|ua:okhttp/3.15|cap:1000
+https://raw.githubusercontent.com/fleung49/star/main/mit|ua:okhttp/3.15|cap:1000
+https://raw.githubusercontent.com/Freeman0501/freelist/main/freeTV/ordered_merged.m3u|ua:okhttp/3.15|cap:1000
+https://sttv-c3j.pages.dev/TV543.m3u|ua:okhttp/3.15|cap:1000
+https://iptv543.com/bbb.php|ua:okhttp/3.15|cap:1000
+https://raw.githubusercontent.com/tianze889/tvds/main/fyzb.txt|ua:okhttp/3.15|cap:1000
+https://sttv-c3j.pages.dev/ZB.txt|ua:okhttp/3.15|cap:1000
 # isw866/iptv dazuiv4（国内向）
 https://raw.githubusercontent.com/isw866/iptv/main/dazuiv4.m3u
 # judy-gotv/iptv（海外聚合，只取与指定分类相关文件：台湾 4gtv/litv/ofiii、
