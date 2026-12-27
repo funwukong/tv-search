@@ -658,3 +658,25 @@ class RobustLinesTest(unittest.TestCase):
             self.assertEqual(report["missing_count"], 1)
             self.assertNotIn("secret", json.dumps(report))
             self.assertIn("generated_at", report)
+
+class GuardByChannelsTest(unittest.TestCase):
+    def _guard(self):
+        import importlib.util, pathlib
+        spec = importlib.util.spec_from_file_location(
+            "update_tv", pathlib.Path(__file__).parent.parent / "scripts" / "update_tv.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        return mod.check_guard
+    def test_line_cap_change_not_rejected(self):
+        # 旧版不限线 1606台/5265线，新版每台5线线路大降但台数相当 -> 放行
+        old = {"total_channels": 1606, "total_lines": 5265,
+               "groups": {"中央": {"with_lines": 49, "lines": 1501}}}
+        new = {"total_channels": 1500, "total_lines": 2400,
+               "groups": {"中央": {"with_lines": 48, "lines": 400}}}
+        self.assertIsNone(self._guard()(new, old))
+    def test_channel_collapse_rejected(self):
+        old = {"total_channels": 1606, "groups": {"中央": {"with_lines": 49}}}
+        self.assertIsNotNone(self._guard()(
+            {"total_channels": 500, "total_lines": 2000, "groups": {}}, old))
+        self.assertIsNotNone(self._guard()(
+            {"total_channels": 1500, "total_lines": 2000,
+             "groups": {"中央": {"with_lines": 5}}}, old))

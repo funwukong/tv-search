@@ -2,8 +2,8 @@
 """定时更新入口：读 sources.txt 公开源 -> tvsearch 测活/分类/最优5线
 （中央/卫视/4K 10线）-> tv.m3u/tv.txt + tv-no-test.m3u（不含测试频道）。
 
-保护：新结果线路过少、较上一版跌破一半，或中央/卫视/港台任一组
-整组消失/跌破三成时拒绝覆盖，保留上一版。源健康（连续失败轮次）
+保护：按台数比较（限线口径变化不误伤）——新结果台数过少、较上一版
+跌破一半，或中央/卫视/港台任一组有线台数跌破三成时拒绝覆盖，保留上一版。源健康（连续失败轮次）
 记入 tv-report.json 的 source_health，连续 3 轮失败点名待清理。
 跨轮测活状态 tv-state.json 持久化 fail_streak/成功率。
 """
@@ -18,6 +18,25 @@ def count_m3u_lines(path: pathlib.Path) -> int:
         return 0
     return sum(1 for ln in path.read_text(encoding="utf-8", errors="ignore").splitlines()
                if ln.strip() and not ln.startswith("#"))
+
+def _group_channels(report: dict, group: str) -> int:
+    g = (report.get("groups") or {}).get(group) or {}
+    return int(g.get("with_lines") or g.get("channels") or 0)
+
+def check_guard(report: dict, old_report: dict) -> str | None:
+    """按台数护栏：每台限线数（top）变化只改变线路总数，不应触发拒绝。"""
+    new_lines = int(report.get("total_lines") or 0)
+    new_ch = int(report.get("total_channels") or 0)
+    old_ch = int(old_report.get("total_channels") or 0)
+    if new_lines < 50 or new_ch < 50:
+        return f"新结果 {new_ch} 台 / {new_lines} 线过少，疑似源站/出口故障"
+    if old_ch and new_ch < old_ch * 0.5:
+        return f"台数 {old_ch} -> {new_ch} 跌破一半"
+    for g in GUARD_GROUPS:
+        old_g, new_g = _group_channels(old_report, g), _group_channels(report, g)
+        if old_g >= 10 and new_g < old_g * 0.3:
+            return f"{g} 有线台数 {old_g} -> {new_g} 跌破三成"
+    return None
 
 def main() -> int:
     sources = [ln.strip() for ln in (ROOT / "sources.txt").read_text(encoding="utf-8").splitlines()
@@ -39,20 +58,12 @@ def main() -> int:
             old_report = json.loads((ROOT / "tv-report.json").read_text(encoding="utf-8"))
         except Exception:
             old_report = {}
-    new_lines = int(report.get("total_lines") or 0)
-    old_lines = count_m3u_lines(ROOT / "tv.m3u")
-    print(f"新结果 {report.get('total_channels')} 台 / {new_lines} 线；现有 tv.m3u {old_lines} 线")
+    print(f"新结果 {report.get('total_channels')} 台 / {report.get('total_lines')} 线；"
+          f"上一版 {old_report.get('total_channels')} 台 / {old_report.get('total_lines')} 线")
     print(json.dumps(report.get("groups"), ensure_ascii=False, indent=2))
-    if new_lines < 50:
-        print("拒绝覆盖：存活线路 <50，疑似源站/出口故障，保留上一版", file=sys.stderr); return 1
-    if old_lines and new_lines < old_lines * 0.5:
-        print("拒绝覆盖：线路较上一版跌破一半，保留上一版", file=sys.stderr); return 1
-    for g in GUARD_GROUPS:
-        old_g = ((old_report.get("groups") or {}).get(g) or {}).get("lines", 0)
-        new_g = ((report.get("groups") or {}).get(g) or {}).get("lines", 0)
-        if old_g >= 20 and new_g < old_g * 0.3:
-            print(f"拒绝覆盖：{g} 线路 {old_g} -> {new_g} 跌破三成，保留上一版",
-                  file=sys.stderr); return 1
+    reason = check_guard(report, old_report)
+    if reason:
+        print(f"拒绝覆盖：{reason}，保留上一版", file=sys.stderr); return 1
     # 分组 diff + 源健康三振
     report["group_diff"] = {
         g: {"lines": (report.get("groups") or {}).get(g, {}).get("lines", 0)

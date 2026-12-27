@@ -57,7 +57,7 @@ python -m unittest discover -s tests -v
 
 ## GitHub 定时运行（每 6 小时）
 
-`.github/workflows/main.yml` 每 6 小时（cron `17 */6 * * *` UTC）自动读取 `sources.txt` 公开源，搜索聚合 → 测活 → 分类 → 每台最优 5 条（不足取全部存活），更新仓库根目录 `tv.m3u` / `tv.txt` / `tv-report.json` 并提交；也可手动触发。保护：存活线路 <50、较上一版跌破一半，或中央/卫视/港台任一组跌破三成时拒绝覆盖。另出 `tv-no-test.m3u`（不含测试频道）；`--exclude-test` 同效。`--epg <XMLTV>` 生成 epg.xml 并回填台标，`--logo-template` 台标模板，`--state` 跨轮测活状态。
+`.github/workflows/main.yml` 每 6 小时（cron `17 */6 * * *` UTC）自动读取 `sources.txt` 公开源，搜索聚合 → 测活 → 分类 → 每台最优 5 条（不足取全部存活），更新仓库根目录 `tv.m3u` / `tv.txt` / `tv-report.json` 并提交；也可手动触发。保护（按台数比较，限线口径变化不误伤）：台数/线路 <50、台数较上一版跌破一半，或中央/卫视/港台任一组有线台数跌破三成时拒绝覆盖。另出 `tv-no-test.m3u`（不含测试频道）；`--exclude-test` 同效。`--epg <XMLTV>` 生成 epg.xml 并回填台标，`--logo-template` 台标模板，`--state` 跨轮测活状态。
 
 订阅地址：
 - `https://raw.githubusercontent.com/funwukong/tv-search/main/tv.m3u`
