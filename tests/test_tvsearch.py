@@ -105,6 +105,23 @@ class ClassifyTest(unittest.TestCase):
         self.assertIsNotNone(tpl.resolve("東森新聞台"))
         self.assertEqual(tpl.resolve("東森新聞台"), tpl.resolve("东森新闻台"))
 
+    def test_template_group_not_hijacked_by_source_group(self):
+        # 清单台出现在成人/新闻源分组里仍归清单组（央卫主台不进测试频道）
+        tpl = cli.load_template()
+        sources = [{"id": "s1", "name": "x", "enabled": True, "force_group": ""}]
+        raw = {"s1": [
+            core.RawChannel(name="CCTV-1综合", group="成人频道",
+                            url="http://example.com/1.m3u8"),
+            core.RawChannel(name="湖南卫视", group="新闻频道",
+                            url="http://example.com/2.m3u8"),
+            core.RawChannel(name="PORNBOX 1", group="ADULTO",
+                            url="http://example.com/3.m3u8")]}
+        got = {c["name"]: c["group"]
+               for c in core.merge_channels(sources, raw, {}, template=tpl)}
+        self.assertEqual(got["CCTV-1 综合"], "中央")
+        self.assertEqual(got["湖南卫视"], "卫视")
+        self.assertEqual(got["PORNBOX 1"], "测试频道")
+
 def ch(name, group, n=8):
     return {"key": name, "name": name, "group": group, "tvg_id": "", "logo": "",
             "lines": [{"url": f"http://example.com/{name}/{i}.m3u8", "status": "ok",

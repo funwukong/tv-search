@@ -1309,6 +1309,10 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                         ch = {"key": key, "name": display_name(hit[0]), "group": group,
                               "tvg_id": rc.tvg_id, "logo": rc.logo, "lines": []}
                         channels[key] = ch
+                    else:
+                        # 清单分组权威：先被放宽组（源分组含成人/新闻等）
+                        # 建台的清单台，分组纠回清单组，不被源分组劫持
+                        ch["group"] = group
                     if not ch["tvg_id"] and rc.tvg_id:
                         ch["tvg_id"] = rc.tvg_id
                     if not ch["logo"] and rc.logo:
@@ -1340,6 +1344,11 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
             group = classify(rc.name, rc.group)
             if relaxed:
                 group = relaxed
+            if relaxed_hit:
+                # 清单台不被源分组劫持：CCTV/卫视条目出现在成人/新闻
+                # 源分组里仍归中央/卫视（2026-12-27 ljlfct01 子源
+                # 逐个加入后央卫主台整批被投票改到测试频道）
+                group = relaxed_hit[1]
             # 源强制分类（平台直播/轮播/体育等整源同类，主播名无关键词可判）：
             # 成人判定不被强制覆盖；国外非中文过滤只被平台直播/轮播强制
             # 覆盖（主播名无国别），体育/音乐整源不得把国外非中文台复活；
