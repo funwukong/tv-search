@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""定时更新入口：读 sources.txt 公开源 -> tvsearch 测活/分类/最优5线 -> tv.m3u/tv.txt。
+"""定时更新入口：读 sources.txt 公开源 -> tvsearch 测活/分类/最优5线
+（中央/卫视/4K 10线）-> tv.m3u/tv.txt + tv-no-test.m3u（不含测试频道）。
 
-保护：新结果线路数过少，或较现有 tv.m3u 暴跌过半时拒绝覆盖（防源站/出口
-临时故障把订阅清空），工作流失败退出、保留上一版。
+保护：新结果线路过少、较上一版跌破一半，或中央/卫视/港台任一组
+整组消失/跌破三成时拒绝覆盖，保留上一版。源健康（连续失败轮次）
+记入 tv-report.json 的 source_health，连续 3 轮失败点名待清理。
+跨轮测活状态 tv-state.json 持久化 fail_streak/成功率。
 """
 from __future__ import annotations
 import json, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+GUARD_GROUPS = ("中央", "卫视", "香港频道", "台湾频道")
 
 def count_m3u_lines(path: pathlib.Path) -> int:
     if not path.is_file():
@@ -21,26 +25,62 @@ def main() -> int:
     if not sources:
         print("sources.txt 为空", file=sys.stderr); return 1
     cmd = [sys.executable, "-m", "tvsearch", "build", "--out-dir", "output",
-           "--top", "0", "--concurrency", "96", "--timeout", "6"]
+           "--top", "5", "--concurrency", "96", "--timeout", "6",
+           "--state", "tv-state.json"]
     for s in sources:
         cmd += ["--source", s]
     print("+", " ".join(cmd), flush=True)
     subprocess.run(cmd, cwd=ROOT, check=True)
 
     report = json.loads((ROOT / "output" / "report.json").read_text(encoding="utf-8"))
+    old_report = {}
+    if (ROOT / "tv-report.json").is_file():
+        try:
+            old_report = json.loads((ROOT / "tv-report.json").read_text(encoding="utf-8"))
+        except Exception:
+            old_report = {}
     new_lines = int(report.get("total_lines") or 0)
     old_lines = count_m3u_lines(ROOT / "tv.m3u")
     print(f"新结果 {report.get('total_channels')} 台 / {new_lines} 线；现有 tv.m3u {old_lines} 线")
     print(json.dumps(report.get("groups"), ensure_ascii=False, indent=2))
     if new_lines < 50:
         print("拒绝覆盖：存活线路 <50，疑似源站/出口故障，保留上一版", file=sys.stderr); return 1
-    if old_lines and new_lines < old_lines * 0.35:
-        print("拒绝覆盖：线路较上一版暴跌过半，保留上一版", file=sys.stderr); return 1
+    if old_lines and new_lines < old_lines * 0.5:
+        print("拒绝覆盖：线路较上一版跌破一半，保留上一版", file=sys.stderr); return 1
+    for g in GUARD_GROUPS:
+        old_g = ((old_report.get("groups") or {}).get(g) or {}).get("lines", 0)
+        new_g = ((report.get("groups") or {}).get(g) or {}).get("lines", 0)
+        if old_g >= 20 and new_g < old_g * 0.3:
+            print(f"拒绝覆盖：{g} 线路 {old_g} -> {new_g} 跌破三成，保留上一版",
+                  file=sys.stderr); return 1
+    # 分组 diff + 源健康三振
+    report["group_diff"] = {
+        g: {"lines": (report.get("groups") or {}).get(g, {}).get("lines", 0)
+            - (old_report.get("groups") or {}).get(g, {}).get("lines", 0)}
+        for g in (report.get("groups") or {})}
+    health = dict(old_report.get("source_health") or {})
+    for st in report.get("source_stats") or []:
+        src = st.get("source", "")
+        health[src] = 0 if st.get("ok") else health.get(src, 0) + 1
+    report["source_health"] = health
+    report["dead_sources"] = [s for s, n in health.items() if n >= 3]
+    if report["dead_sources"]:
+        print("连续3轮失败待清理源:", report["dead_sources"], file=sys.stderr)
+    (ROOT / "output" / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     shutil.copyfile(ROOT / "output" / "live.m3u", ROOT / "tv.m3u")
     shutil.copyfile(ROOT / "output" / "live.txt", ROOT / "tv.txt")
     shutil.copyfile(ROOT / "output" / "report.json", ROOT / "tv-report.json")
-    print("已更新 tv.m3u / tv.txt / tv-report.json")
+    # 不含测试频道版：同一批结果过滤 group-title=测试频道 的条目
+    out, skip = [], False
+    for ln in (ROOT / "tv.m3u").read_text(encoding="utf-8").splitlines():
+        if ln.startswith("#EXTINF"):
+            skip = 'group-title="测试频道"' in ln
+        if not skip:
+            out.append(ln)
+    (ROOT / "tv-no-test.m3u").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("已更新 tv.m3u / tv.txt / tv-no-test.m3u / tv-report.json")
     return 0
 
 if __name__ == "__main__":

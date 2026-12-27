@@ -289,9 +289,9 @@ class SubscriptionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             target = [ch("湖南卫视", "卫视", 8), ch("CCTV1", "中央", 2)]
             report = cli.write_subscription(target, d, top=5, sources=["x"], keyword="湖南")
-            self.assertEqual(report["total_lines"], 7)  # 5 + 2
+            self.assertEqual(report["total_lines"], 10)  # 卫视分档10线内8 + 中央2
             m3u = pathlib.Path(d, "live.m3u").read_text(encoding="utf-8")
-            self.assertEqual(m3u.count("#EXTINF"), 7)
+            self.assertEqual(m3u.count("#EXTINF"), 10)
             self.assertIn("卫视,#genre#", pathlib.Path(d, "live.txt").read_text(encoding="utf-8"))
             self.assertEqual(json.loads(pathlib.Path(d, "report.json").read_text())["keyword"], "湖南")
             self.assertFalse(list(pathlib.Path(d).glob("*.tmp")))
@@ -618,3 +618,43 @@ class HybridListTest(unittest.TestCase):
         self.assertIn("CCTV-1 综合",names); self.assertIn("TVB翡翠台",names)
         self.assertIn("南京新闻综合",names)
         self.assertNotIn("湖南卫视",names); self.assertNotIn("苏州新闻综合",names)
+
+
+class RobustLinesTest(unittest.TestCase):
+    def test_dedupe_and_host_diversity(self):
+        c = ch("翡翠台", "香港频道", 6)
+        for i, l in enumerate(c["lines"]):
+            l["url"] = f"http://{'a' if i < 5 else 'b'}.example.com/{i}.m3u8"
+            l["latency_ms"] = 100 + i
+        c["lines"].append(dict(c["lines"][0]))  # 重复 URL 去重
+        got = core.output_lines(c, 5)
+        self.assertEqual(len(got), 5)
+        self.assertIn("b.example.com", got[1]["url"])  # host 多样化优先
+
+    def test_untestable_fallback_and_tvbus(self):
+        c = ch("翡翠台", "香港频道", 1)
+        c["lines"][0].update(status="untestable", url="tvbus://abc")
+        self.assertEqual(len(core.output_lines(c)), 1)
+        res = core.check_line({"url": "tvbus://abc", "headers": {}})
+        self.assertEqual(res["status"], "untestable")
+
+    def test_decode_gbk(self):
+        self.assertEqual(core.decode_text("湖南卫视".encode("gbk")), "湖南卫视")
+
+    def test_exclude_test_and_tvg_fallback(self):
+        channels = [ch("成人台", "测试频道", 1), ch("湖南卫视", "卫视", 1)]
+        m3u = core.render_m3u(channels, exclude_test=True)
+        self.assertNotIn("成人台", m3u)
+        self.assertIn('tvg-id="', m3u)
+        self.assertNotIn('tvg-id=""', m3u)
+
+    def test_report_missing_and_redact(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = ch("无名台", "香港频道", 1)
+            c["lines"][0]["status"] = "suspect"
+            c["lines"][0]["error"] = "HTTP 403"
+            report = cli.write_subscription(
+                [c], d, top=5, sources=["https://x.example.com/a.m3u?token=secret"])
+            self.assertEqual(report["missing_count"], 1)
+            self.assertNotIn("secret", json.dumps(report))
+            self.assertIn("generated_at", report)

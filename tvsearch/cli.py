@@ -17,7 +17,7 @@
   带 --public-url https://tv.example.com 时按该前缀打印（反代/域名场景）。
 """
 from __future__ import annotations
-import argparse, hmac, json, os, pathlib, socket, sys, urllib.parse
+import argparse, datetime, hashlib, hmac, json, os, pathlib, socket, sys, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import core
 
@@ -27,8 +27,8 @@ def _fetch_text(spec, allow_private=False, ua=""):
         status, _h, body, _f, _t = core.http_get(spec, headers, timeout=30, allow_private=allow_private, deadline_s=180)
         if status >= 400:
             raise ValueError(f"HTTP {status}")
-        return body.decode("utf-8", "ignore")
-    return pathlib.Path(spec).read_text(encoding="utf-8", errors="ignore")
+        return core.decode_text(body)
+    return core.decode_text(pathlib.Path(spec).read_bytes())
 
 
 # 单源条数上限：TVBox 配置 lives 可指向几万条的巨型聚合（ljlfct01「直播」
@@ -44,7 +44,13 @@ def load_template(channels_path="", alias_path=""):
     hybrid = False
     cp = pathlib.Path(channels_path) if channels_path else root / "channels-all.txt"
     ap = pathlib.Path(alias_path) if alias_path else root / "alias.txt"
+    if channels_path and not cp.is_file():
+        raise SystemExit(f"频道列表模板不存在: {channels_path}")
+    if not cp.is_file():  # pip 安装后清单在包内 data/
+        pkg = pathlib.Path(__file__).resolve().parent / "data"
+        cp, ap = pkg / "channels-all.txt", pkg / "alias.txt"
     if not cp.is_file():
+        print("警告：找不到频道列表模板，走全分类口径", file=sys.stderr)
         return None
     tpl = core.ChannelTemplate(cp.read_text(encoding="utf-8", errors="ignore"),
                                ap.read_text(encoding="utf-8", errors="ignore")
@@ -55,8 +61,11 @@ def load_template(channels_path="", alias_path=""):
           f"{'（混合：中央/卫视/地方按清单）' if hybrid else ''}", file=sys.stderr)
     return tpl
 
+LAST_SOURCE_STATS = []
+
 def load_sources(specs, allow_private=False, template=None):
     sources, raw = [], {}
+    stats = []
     for i, spec in enumerate(specs):
         # 源后缀（可组合）：|only:<分类>[,<分类>…] 只取该分类台（如成人源只取
         # 日本成人台+台湾松视台）；|group:<分类> 整源强制分类（平台直播/轮播
@@ -108,6 +117,8 @@ def load_sources(specs, allow_private=False, template=None):
         except Exception as e:
             # 单个公开源临时不可达不拖垮整轮（定时任务口径）；全灭才退出
             print(f"警告：订阅源拉取失败已跳过 {spec}: {e}", file=sys.stderr)
+            stats.append({"source": redact_source(spec), "ok": False,
+                          "error": str(e)[:200], "channels": 0})
             continue
         sources.append({"id": sid, "name": spec, "enabled": True,
                         "force_group": force_group})
@@ -135,9 +146,20 @@ def load_sources(specs, allow_private=False, template=None):
             rest = [rc for rc in raw[sid] if rc not in pri]
             raw[sid] = (pri + rest)[:cap]
         print(f"源 {spec}: {len(raw[sid])} 条", file=sys.stderr)
+        stats.append({"source": redact_source(spec), "ok": True,
+                      "channels": len(raw[sid])})
     if not sources:
         raise SystemExit("全部订阅源拉取失败")
+    LAST_SOURCE_STATS[:] = stats
     return sources, raw
+
+def redact_source(spec):
+    """报告里源地址脱敏：去掉 query（token 不落盘）。"""
+    base = str(spec).split("|")[0]
+    if base.startswith(("http://", "https://")):
+        u = urllib.parse.urlsplit(base)
+        return urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, "", ""))
+    return pathlib.Path(base).name
 
 def build_channels(specs, allow_private=False, template="auto"):
     if template == "auto":
@@ -175,7 +197,9 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
     for ch in channels:
         ok_count = 0
         for l in ch["lines"]:
-            if l["status"] == "ok":  # 全部测通线实测分辨率，判720P门槛
+            if l["status"] == "ok" and not l.get("height"):  # L1 已带分辨率不重复拉
+                pass
+            if l["status"] == "ok" and not l.get("height"):
                 ok_count += 1
                 # 平台/轮播无分辨率门槛，不做分辨率实测省整轮时间
                 if id(l) not in seen:
@@ -217,9 +241,48 @@ def apply_check(channels, deep=False, concurrency=32, timeout=8.0, allow_private
                 if res:
                     # 深测失败不抹掉已实测分辨率
                     line.update({k: v for k, v in res.items() if v not in (None, "")})
+    # 健壮补测：活线 <2 的台，suspect/unknown 线再测一轮（一次抖动不丢台）
+    weak = [l for ch in channels
+            if sum(1 for x in ch["lines"] if x["status"] == "ok") < 2
+            for l in ch["lines"] if l["status"] in ("suspect", "unknown")
+            and not core.is_mp4_url(l.get("url", ""))]
+    if weak:
+        print(f"补测弱台线路 {len(weak)} 条…", file=sys.stderr)
+        for line, res in zip(weak, core.check_lines(
+                weak, concurrency=concurrency, per_host=6, timeout=timeout,
+                allow_private=allow_private, force=True)):
+            if res and res.get("status") == "ok":
+                line.update(res)
     for ch in channels:
         ch["lines"].sort(key=core.line_rank2)
     return channels
+
+# ---------- 跨轮状态（fail_streak/成功率不每轮清零） ----------
+def load_state(channels, state_path):
+    if not state_path or not pathlib.Path(state_path).is_file():
+        return
+    try:
+        state = json.loads(pathlib.Path(state_path).read_text(encoding="utf-8"))
+    except Exception:
+        return
+    for ch in channels:
+        for l in ch["lines"]:
+            h = state.get(l["url"]) or {}
+            for k in ("checks", "oks", "fail_streak", "last_ok"):
+                if h.get(k):
+                    l[k] = h[k]
+
+def save_state(channels, state_path):
+    if not state_path:
+        return
+    state = {}
+    for ch in channels:
+        for l in ch["lines"]:
+            if l.get("checks"):
+                state[l["url"]] = {k: l.get(k) or 0 for k in
+                                   ("checks", "oks", "fail_streak", "last_ok")}
+    _atomic_write(pathlib.Path(state_path),
+                  json.dumps(state, ensure_ascii=False))
 
 def stats(channels, limit=0):
     out = {}
@@ -239,12 +302,18 @@ def _atomic_write(path: pathlib.Path, text: str):
     tmp.write_text(text, encoding="utf-8")
     os.replace(tmp, path)
 
-def write_subscription(target, out_dir, top=0, sources=(), checked=True,
-                       deep=False, keyword=""):
+def write_subscription(target, out_dir, top=5, sources=(), checked=True,
+                       deep=False, keyword="", epg_text="", logo_template="",
+                       exclude_test=False):
     """把已测活分类的频道写成订阅文件 live.m3u/live.txt + report.json。返回 report。"""
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
-    _atomic_write(out / "live.m3u", core.render_m3u(target, limit=top))
-    _atomic_write(out / "live.txt", core.render_txt(target, limit=top))
+    _atomic_write(out / "live.m3u", core.render_m3u(
+        target, limit=top, exclude_test=exclude_test, logo_template=logo_template,
+        epg_url="epg.xml" if epg_text else ""))
+    _atomic_write(out / "live.txt", core.render_txt(
+        target, limit=top, exclude_test=exclude_test))
+    if epg_text:
+        _atomic_write(out / "epg.xml", epg_text)
     hd = []
     for c in target:
         if c["group"] not in core.MIN_RESOLUTION_GROUPS:
@@ -258,13 +327,29 @@ def write_subscription(target, out_dir, top=0, sources=(), checked=True,
                    "status": [l["status"] for l in lines_out],
                    "fallback": not any(core.meets_resolution(l, c["group"])
                                        and l["status"] == "ok" for l in lines_out)})
-    report = {"groups": stats(target, top),
+    missing = [{"group": core.display_group(c["group"]), "name": c["name"],
+                "candidates": len(c["lines"])}
+               for c in target if not core.output_lines(c, top)]
+    single = [c["name"] for c in target if len(core.output_lines(c, top)) == 1]
+    fail_reasons = {}
+    for c in target:
+        for l in c["lines"]:
+            if l.get("status") in ("suspect", "dead") and l.get("error"):
+                k = str(l["error"])[:60]
+                fail_reasons[k] = fail_reasons.get(k, 0) + 1
+    report = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "groups": stats(target, top),
+              "missing_channels": missing, "missing_count": len(missing),
+              "single_line_channels": single, "single_line_count": len(single),
+              "source_stats": list(LAST_SOURCE_STATS),
+              "fail_reasons": dict(sorted(fail_reasons.items(),
+                                           key=lambda x: -x[1])[:20]),
               "total_channels": sum(1 for c in target if core.output_lines(c, top)),
               "candidate_channels": len(target),
               "total_lines": sum(len(core.output_lines(c, top)) for c in target),
-              "sources": list(sources), "top": top, "checked": checked,
+              "sources": [redact_source(x) for x in sources], "top": top, "checked": checked,
               "deep": deep, "keyword": keyword,
-              "min_resolution": {"口径": "只收测通活线且未已证低于720P；有多少条保留多少条",
+              "min_resolution": {"口径": "测通活线未已证低于720P；默认5线央卫10线；无活线保底不可测线",
                                  "已证>=720P线": sum(1 for c in target for l in core.output_lines(c, top) if (l.get("height") or 0) >= 720),
                                  "分辨率未知测通线": sum(1 for c in target for l in core.output_lines(c, top) if not (l.get("height") or 0)),
                                  "已证低于720P去掉线": sum(1 for c in target for l in c["lines"] if l.get("status") == "ok" and core.proven_below_720(l))},
@@ -317,7 +402,9 @@ def print_subscription(out_dir, host, port, token="", public_url="", serving=Tru
 
 # ---------- serve 订阅端点（只出 live.m3u/live.txt，不开目录列表） ----------
 _FILES = {"/live.m3u": ("live.m3u", "audio/x-mpegurl; charset=utf-8"),
-          "/live.txt": ("live.txt", "text/plain; charset=utf-8")}
+          "/live.txt": ("live.txt", "text/plain; charset=utf-8"),
+          "/epg.xml": ("epg.xml", "application/xml; charset=utf-8")}
+_SERVE_SEM = threading.BoundedSemaphore(32)
 
 def make_handler(directory, token=""):
     root = pathlib.Path(directory)
@@ -328,18 +415,32 @@ def make_handler(directory, token=""):
                              urllib.parse.urlsplit(self.path).path))
         def _send(self, code, body, ctype="text/plain; charset=utf-8", head=False):
             data = body if isinstance(body, bytes) else body.encode("utf-8")
+            etag = '"' + hashlib.sha256(data).hexdigest()[:32] + '"'
+            if code == 200 and self.headers.get("If-None-Match") == etag:
+                self.send_response(304)
+                self.send_header("ETag", etag)
+                self.end_headers()
+                return
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-cache")
+            self.send_header("ETag", etag)
             self.end_headers()
             if not head:
                 self.wfile.write(data)
         def _handle(self, head=False):
+            if not _SERVE_SEM.acquire(blocking=False):
+                return self._send(503, "busy\n", head=head)
+            try:
+                return self._handle_inner(head)
+            finally:
+                _SERVE_SEM.release()
+        def _handle_inner(self, head=False):
             parsed = urllib.parse.urlsplit(self.path)
             path = urllib.parse.unquote(parsed.path)
             if path in ("/", "/healthz"):
-                return self._send(200, "tv-search 订阅服务\n/live.m3u\n/live.txt\n", head=head)
+                return self._send(200, "tv-search 订阅服务\n/live.m3u\n/live.txt\n/epg.xml\n", head=head)
             entry = _FILES.get(path)
             if entry is None:
                 return self._send(404, "not found\n", head=head)
@@ -360,6 +461,9 @@ def make_handler(directory, token=""):
     return Handler
 
 def serve_subscription(directory, host="0.0.0.0", port=34511, token="", public_url=""):
+    if host not in ("127.0.0.1", "localhost", "::1") and not token:
+        print("警告：serve 对外监听且未设 --token，局域网内任何人可拉订阅",
+              file=sys.stderr)
     try:
         server = ThreadingHTTPServer((host, port), make_handler(directory, token))
     except OSError as e:
@@ -373,17 +477,49 @@ def serve_subscription(directory, host="0.0.0.0", port=34511, token="", public_u
         server.server_close()
     return 0
 
+def build_epg(target, args):
+    spec = getattr(args, "epg", "")
+    if not spec:
+        return ""
+    try:
+        if spec.startswith(("http://", "https://")):
+            status, _h, body, _f, _t = core.http_get(
+                spec, timeout=30, max_bytes=64 * 1024 * 1024,
+                allow_private=getattr(args, "allow_private", False), deadline_s=120)
+            if status >= 400:
+                raise ValueError(f"HTTP {status}")
+            data = body
+        else:
+            data = pathlib.Path(spec).read_bytes()
+        epg = core.parse_xmltv(data)
+        matched = core.match_epg(target, epg, {})
+        for ch in target:  # EPG 台标/tvg-id 回填
+            eid = matched.get(ch["key"])
+            if eid:
+                ch["tvg_id"] = ch.get("tvg_id") or eid
+                ch["logo"] = ch.get("logo") or (epg["channels"].get(eid) or {}).get("logo", "")
+        print(f"EPG 匹配 {len(matched)}/{len(target)} 台", file=sys.stderr)
+        return core.render_xmltv(target, epg, matched)
+    except Exception as e:
+        print(f"警告：EPG 拉取/解析失败已跳过: {e}", file=sys.stderr)
+        return ""
+
 def generate_and_serve(channels, args, keyword=""):
     """搜索聚合后一键生成订阅：测活 → 分类/关键词过滤 → 写文件 → serve 端点。"""
     target = core.target_channels(channels)
     if keyword:
         target = core.search_channels(target, keyword)
+    load_state(target, getattr(args, "state", ""))
     if not getattr(args, "no_check", False):
         apply_check(target, deep=args.deep, concurrency=args.concurrency,
                     timeout=args.timeout, allow_private=args.allow_private)
+        save_state(target, getattr(args, "state", ""))
     report = write_subscription(target, args.out_dir, top=args.top, sources=args.source,
                                 checked=not getattr(args, "no_check", False),
-                                deep=args.deep, keyword=keyword)
+                                deep=args.deep, keyword=keyword,
+                                epg_text=build_epg(target, args),
+                                logo_template=getattr(args, "logo_template", ""),
+                                exclude_test=getattr(args, "exclude_test", False))
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if report["total_lines"] == 0:
         print("警告：没有存活线路进订阅（源站不可达/被拦，或 --no-check 未测活）。"
@@ -398,7 +534,7 @@ def _add_pipeline_args(p, keyword=False):
     p.add_argument("--source", action="append", required=True, help="订阅地址或本地 m3u/txt 文件，可重复")
     p.add_argument("--allow-private", action="store_true", help="允许内网源（默认 SSRF 拦私网）")
     p.add_argument("--out-dir", default="output")
-    p.add_argument("--top", type=int, default=0, help="每台保留条数，0=全部保留")
+    p.add_argument("--top", type=int, default=5, help="每台保留条数（默认5，中央/卫视/4K 10），0=全部保留")
     p.add_argument("--deep", action="store_true", help="L2 深测（分辨率/余量）参与排序")
     p.add_argument("--no-check", action="store_true", help="不测活（未知线路不输出，仅调试解析分类）")
     p.add_argument("--concurrency", type=int, default=32)
@@ -411,6 +547,10 @@ def _add_pipeline_args(p, keyword=False):
     p.add_argument("--channels", default="", help="频道列表模板（显式指定才只按列表提取，默认全分类）")
     p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt，重叠路线并入列表频道）")
     p.add_argument("--no-template", action="store_true", help="不用频道列表模板，走原分类口径")
+    p.add_argument("--epg", default="", help="XMLTV EPG 地址或本地文件，生成 epg.xml 并回填台标")
+    p.add_argument("--logo-template", default="", help="台标模板，如 https://x/{id}.png")
+    p.add_argument("--exclude-test", action="store_true", help="订阅不含测试频道")
+    p.add_argument("--state", default="", help="跨轮测活状态文件（fail_streak/成功率持久化）")
     if keyword:
         p.add_argument("--keyword", default="", help="只生成搜索命中的台（留空=分类全部）")
 
@@ -425,7 +565,7 @@ def main(argv=None):
     p.add_argument("--check", action="store_true", help="搜索结果先测活再显示")
     p.add_argument("--subscribe", action="store_true", help="搜索后生成订阅（测活+写 live.m3u/txt+serve 端点）")
     p.add_argument("--out-dir", default="output")
-    p.add_argument("--top", type=int, default=0)
+    p.add_argument("--top", type=int, default=5)
     p.add_argument("--deep", action="store_true")
     p.add_argument("--no-check", action="store_true")
     p.add_argument("--concurrency", type=int, default=32)
@@ -438,6 +578,10 @@ def main(argv=None):
     p.add_argument("--channels", default="", help="频道列表模板（显式指定才启用，默认全分类）")
     p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt）")
     p.add_argument("--no-template", action="store_true", help="不用频道列表模板")
+    p.add_argument("--epg", default="", help="XMLTV EPG 地址或本地文件")
+    p.add_argument("--logo-template", default="")
+    p.add_argument("--exclude-test", action="store_true", help="订阅不含测试频道")
+    p.add_argument("--state", default="", help="跨轮测活状态文件")
 
     p = sub.add_parser("subscribe", help="一键：搜索聚合→测活→分类→最优5条→生成订阅地址/文件")
     _add_pipeline_args(p, keyword=True)
@@ -446,7 +590,7 @@ def main(argv=None):
     p.add_argument("--source", action="append", required=True)
     p.add_argument("--allow-private", action="store_true")
     p.add_argument("--out-dir", default="output")
-    p.add_argument("--top", type=int, default=0, help="每台保留条数，0=全部保留")
+    p.add_argument("--top", type=int, default=5, help="每台保留条数（默认5，中央/卫视/4K 10），0=全部保留")
     p.add_argument("--deep", action="store_true", help="L2 深测（分辨率/余量）参与排序")
     p.add_argument("--no-check", action="store_true", help="不测活（未知线路不输出，仅调试解析分类）")
     p.add_argument("--concurrency", type=int, default=32)
@@ -454,6 +598,10 @@ def main(argv=None):
     p.add_argument("--channels", default="", help="频道列表模板（显式指定才启用，默认全分类）")
     p.add_argument("--alias", default="", help="别名表（默认仓库 alias.txt）")
     p.add_argument("--no-template", action="store_true", help="不用频道列表模板")
+    p.add_argument("--epg", default="", help="XMLTV EPG 地址或本地文件")
+    p.add_argument("--logo-template", default="")
+    p.add_argument("--exclude-test", action="store_true", help="订阅不含测试频道")
+    p.add_argument("--state", default="", help="跨轮测活状态文件")
 
     p = sub.add_parser("serve", help="把已生成的订阅目录以 HTTP 提供 live.m3u/live.txt 端点")
     p.add_argument("--dir", default="output"); p.add_argument("--port", type=int, default=34511)
@@ -488,11 +636,16 @@ def main(argv=None):
 
     # build：先按分类过滤再测活，不测注定被过滤的台
     target = core.target_channels(channels)
+    load_state(target, getattr(args, "state", ""))
     if not args.no_check:
         apply_check(target, deep=args.deep, concurrency=args.concurrency,
                     timeout=args.timeout, allow_private=args.allow_private)
+        save_state(target, getattr(args, "state", ""))
     report = write_subscription(target, args.out_dir, top=args.top, sources=args.source,
-                                checked=not args.no_check, deep=args.deep)
+                                checked=not args.no_check, deep=args.deep,
+                                epg_text=build_epg(target, args),
+                                logo_template=getattr(args, "logo_template", ""),
+                                exclude_test=getattr(args, "exclude_test", False))
     print(json.dumps(report, ensure_ascii=False, indent=2))
     print(f"已输出 {args.out_dir}/live.m3u、{args.out_dir}/live.txt（分类、每台最优 {args.top} 条）；"
           f"生成订阅地址：python -m tvsearch serve --dir {args.out_dir} --port 34511")

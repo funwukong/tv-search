@@ -14,3 +14,6 @@ tvsearch="tvsearch.cli:main"
 
 [tool.setuptools.packages.find]
 include=["tvsearch*"]
+
+[tool.setuptools.package-data]
+tvsearch=["data/*.txt"]
