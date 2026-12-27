@@ -638,6 +638,19 @@ class RobustLinesTest(unittest.TestCase):
         res = core.check_line({"url": "tvbus://abc", "headers": {}})
         self.assertEqual(res["status"], "untestable")
 
+    def test_mybox_source_extinf_comma_attrs(self):
+        # passwd.bond myiptv：-1,属性 非标准 EXTINF + mybox:// 线
+        text = ("#EXTM3U\n"
+                "#EXTINF:-1,tvg-id=\"CCTV1\" tvg-name=\"CCTV1\" "
+                "group-title=\"央视\",CCTV1\n"
+                "mybox://token/cctv1\n"
+                "#EXTINF:-1,CCTV2\nhttp://a.example.com/c2.m3u8\n")
+        raw = core.parse_subscription(text)
+        self.assertEqual([(r.name, r.group, r.tvg_id) for r in raw],
+                         [("CCTV1", "央视", "CCTV1"), ("CCTV2", "", "")])
+        res = core.check_line({"url": raw[0].url, "headers": {}})
+        self.assertEqual(res["status"], "untestable")
+
     def test_decode_gbk(self):
         self.assertEqual(core.decode_text("湖南卫视".encode("gbk")), "湖南卫视")
 

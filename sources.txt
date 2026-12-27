@@ -100,3 +100,6 @@ https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8
 # 2026-12-26 补齐中央卫视追加高热度国内源
 https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u
 https://raw.githubusercontent.com/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u
+# 2026-12-27 池田指定 passwd.bond myiptv（19 条央视 mybox:// 线，
+# 需专用引擎不可测，按不可测保底口径收录；EXTINF 为 -1,属性 非标准格式）
+https://www.passwd.bond/myiptv.m3u

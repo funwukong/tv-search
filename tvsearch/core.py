@@ -93,7 +93,7 @@ def strict_resolution_unknown(line: dict) -> bool:
 MIN_HEIGHT_GROUPS = {g: v[1] for g, v in MIN_RESOLUTION_GROUPS.items()}
 UNTESTABLE_SCHEMES = {"udp", "rtp", "rtsp", "rtmp", "mms", "p2p", "p3p", "p4p",
                       "p5p", "p6p", "p7p", "p8p", "p9p", "sop", "tvbus", "mk",
-                      "mitv", "zlive", "c38", "sp", "webview"}
+                      "mitv", "zlive", "c38", "sp", "webview", "mybox"}
 
 def decode_text(data: bytes) -> str:
     """订阅文本解码：UTF-8 优先，GBK/Big5 兜底（国内源常见 GBK）。"""
@@ -387,7 +387,12 @@ def _parse_attrs(text: str) -> dict:
 
 def _extinf_name(rest: str) -> tuple[dict, str]:
     """#EXTINF 后半段 -> (属性, 台名)：引号外第一个逗号才算分隔
-    （台名含逗号此前被 rsplit 截断；属性值含逗号不误切）。"""
+    （台名含逗号此前被 rsplit 截断；属性值含逗号不误切）。
+    非标准形态 -1,tvg-id=".." group-title="..",台名（passwd.bond
+    myiptv）：时长后逗号后跟属性时，该逗号不是台名分隔，先剥掉。"""
+    m = re.match(r"\s*-?\d+(?:\.\d+)?\s*,\s*(?=[\w-]+=(?:\"|'))", rest)
+    if m:
+        rest = rest[m.end():]
     quote = ""
     for i, ch in enumerate(rest):
         if quote:
