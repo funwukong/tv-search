@@ -150,7 +150,11 @@ class Top5Test(unittest.TestCase):
     def test_full_category_classify(self):
         cases = [
             ("五星体育", "", "体育频道"), ("华语电影", "", "影视频道"), ("金鹰卡通", "", "少儿频道"),
-            ("Discovery探索", "", "美国频道"), ("国家地理", "", "纪实频道"),
+            ("Discovery探索", "", "纪实频道"), ("探索频道", "", "纪实频道"),
+            ("动物星球频道", "", "纪实频道"), ("BBC Earth", "", "纪实频道"),
+            ("湖南娱乐", "", "娱乐频道"), ("江苏综艺", "", "娱乐频道"),
+            ("娱乐新闻台", "", "新闻频道"), ("时装频道", "", "时尚频道"),
+            ("潮流频道", "", "时尚频道"), ("国家地理", "", "纪实频道"),
             ("MTV音乐", "", "美国频道"), ("音乐之声", "", "音乐频道"), ("四川新闻", "", "地方频道"),
             ("浙江新闻", "", "地方频道"), ("北京新闻", "", "地方频道"),
             ("财经频道", "", "财经频道"), ("购物频道", "", "生活频道"),
@@ -577,12 +581,14 @@ class ChannelTemplateTest(unittest.TestCase):
             "音乐,#genre#\n清单外音乐台,http://a.example.com/1.m3u8\n"
             "时尚,#genre#\n清单外时尚台,http://a.example.com/2.m3u8\n"
             "纪实,#genre#\n清单外纪实台,http://a.example.com/4.m3u8\n"
+            "娱乐,#genre#\n清单外娱乐台,http://a.example.com/5.m3u8\n"
             "MV点播,#genre#\n某歌手MV精选,http://a.example.com/3.m3u8\n")}
         channels = core.merge_channels(sources, raw, {}, template=t)
         by_name = {c["name"]: c["group"] for c in channels}
         self.assertEqual(by_name, {"清单外音乐台": "音乐频道",
                                    "清单外时尚台": "时尚频道",
-                                   "清单外纪实台": "纪实频道"})
+                                   "清单外纪实台": "纪实频道",
+                                   "清单外娱乐台": "娱乐频道"})
 
 
 class CanonicalCentralSatelliteTest(unittest.TestCase):

@@ -2284,7 +2284,6 @@ Z频道
 功夫台
 动作影院
 动作电影
-动物星球频道
 千禧经典
 华语剧台
 哒啵电竞
@@ -2443,6 +2442,24 @@ DocuBox
 北京纪实科教
 History
 Love Nature
+探索频道
+探索頻道
+探索科学频道
+探索科學頻道
+探索家庭健康
+国家地理
+国家地理频道
+Nat Geo
+Nat Geo TV
+动物星球
+Discovery
+Discovery Asia
+Discovery科学频道
+国家地理野生
+国家地理野生频道
+BBC Earth
+动物星球频道
+探索旅游生活
 
 【时尚频道】
 IHOT爱时尚
@@ -2473,6 +2490,37 @@ Fashion TV North America
 Fashion TV Australia
 Fashion TV Brazil
 Fashion TV Japan
+时装频道
+潮流频道
+美妆频道
+FASHIONPLUS
+LUXE TV
+女性时尚频道
+时尚生活
+潮流音乐时尚
+
+【娱乐频道】
+娱乐频道
+综艺频道
+华娱电视
+凤凰娱乐
+娱乐台
+综艺台
+星空娱乐
+E! Entertainment
+ET娱乐
+三立综艺
+华视综艺
+东森娱乐
+纬来娱乐
+八大综艺
+TVBS娱乐
+中天综艺
+民视娱乐
+华娱卫视
+星卫娱乐频道
+综艺大集合频道
+欢乐台
 
 【生活频道】
 IHOT爱美食
@@ -2550,9 +2598,6 @@ CNBC
 CNBC Asia 财经台
 CNN
 CNNｊ
-Discovery
-Discovery Asia
-Discovery科学频道
 DLIFE
 DMAX
 DREAMWORKS
@@ -2575,11 +2620,8 @@ Nickelodeon
 Paramount Network
 TLC旅游生活
 TLC旅游生活频道
-国家地理野生
-国家地理野生频道
 
 【英国频道】
-BBC Earth
 BBC Lifestyle
 BBC News
 Sky News

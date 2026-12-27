@@ -28,7 +28,7 @@ FILTERED_GROUP = "国外非中文频道"
 GROUP_ORDER = ["中央", "卫视", "香港频道", "台湾频道", "澳门频道", "4K频道",
                "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道",
                "地方频道",
-               "体育频道", "影视频道", "少儿频道", "纪实频道", "时尚频道",
+               "体育频道", "影视频道", "少儿频道", "纪实频道", "时尚频道", "娱乐频道",
                "生活频道", "教育频道", "新闻频道", "财经频道", "音乐频道",
                "新加坡频道", "马来西亚频道", "美国频道", "英国频道",
                "日本频道", "韩国频道",
@@ -820,7 +820,12 @@ _KIDS_KW = ("少儿", "少兒", "儿童", "兒童", "卡通", "动漫", "動漫"
 _DOC_KW = ("纪实", "紀實", "纪录", "紀錄", "探索", "DISCOVERY", "国家地理",
            "國家地理", "NAT GEO", "NATIONAL GEOGRAPHIC", "BBC EARTH",
            "LOVE NATURE", "ANIMAL PLANET", "SMITHSONIAN", "CURIOSITY",
-           "DOCUBOX", "HISTORY", "动物世界", "動物世界", "历史频道", "歷史頻道")
+           "DOCUBOX", "HISTORY", "动物世界", "動物世界", "动物星球", "動物星球",
+           "历史频道", "歷史頻道", "求索", "凤凰纪实", "鳳凰紀實")
+_ENT_KW = ("娱乐", "娛樂", "综艺", "綜藝", "文娱", "文娛", "华娱", "華娛",
+           "ENTERTAINMENT", "星卫娱乐", "星衛娛樂")
+_FASHION_KW = ("时尚", "時尚", "时装", "時裝", "潮流", "美妆", "美妝",
+               "FASHION", "VOGUE", "ELLE TV", "GLAMOUR", "BAZAAR", "LUXE TV")
 _MUSIC_KW = ("音乐", "音樂", "MTV", "MV频道", "MV頻道", "音乐之声", "音樂之聲")
 _NEWS_KW = ("新闻", "新聞")
 _FIN_KW = ("财经", "財經", "证券", "證券", "股票", "期货", "期貨")
@@ -1024,6 +1029,14 @@ def classify(name: str, raw_group: str = "") -> str:
     if any(k in name_upper for k in ("FASHION", "VOGUE", "ELLE TV",
                                      "GLAMOUR", "BAZAAR")):
         return "时尚频道"
+    # 探索/纪实品牌优先于国家判定：Discovery/国家地理/动物星球/BBC Earth
+    # 归纪实频道多列出来，不再埋进美国/英国组（池田 2026-12-27 点名探索少）
+    if any(k.upper() in probe for k in _DOC_KW):
+        return "纪实频道"
+    # 娱乐/综艺台归娱乐频道组多列出来（娱乐新闻仍归新闻组，见下方例外）
+    if "娱乐新闻" not in (name or "") and "娛樂新聞" not in (name or "") and \
+            any(k.upper() in probe for k in _ENT_KW):
+        return "娱乐频道"
     # 国家地区：新加坡/马来西亚/美国/英国全取，其他国家只取中文频道
     country = _country_group(name, probe)
     if country:
@@ -1059,7 +1072,7 @@ def classify(name: str, raw_group: str = "") -> str:
     # 已在国家判定过滤，无国别英文台）不混进少儿/影视/纪实等中文组
     if any(k.upper() in probe for k in _PLATFORM_KW + _ROTATE_KW):
         return FILTERED_GROUP
-    if any(k in probe for k in ("时尚", "時尚")) or any(k in probe.upper() for k in ("FASHION", "VOGUE", "ELLE TV", "GLAMOUR", "BAZAAR")):
+    if any(k.upper() in probe for k in _FASHION_KW):
         return "时尚频道"
     for kw, grp in ((_KIDS_KW, "少儿频道"), (_DOC_KW, "纪实频道"),
                     (_MOVIE_KW, "影视频道"), (_MUSIC_KW, "音乐频道"),
@@ -1096,7 +1109,7 @@ GATED_GROUPS = {"中央", "卫视", "地方频道", "广东地方频道", "上�
 # 条目直接收录归对应组（测试频道最后）；MV/点播标题/VOD 地址仍由
 # is_non_tv_entry 过滤，只留直播频道本身。其它分组清单口径不变。
 TEST_GROUPS = {"测试频道", "日本成人台", "台湾松视台"}
-RELAXED_GROUPS = TEST_GROUPS | {"音乐频道", "时尚频道", "纪实频道"}
+RELAXED_GROUPS = TEST_GROUPS | {"音乐频道", "时尚频道", "纪实频道", "娱乐频道"}
 
 
 def relaxed_live_group(name: str, raw_group: str = "", url: str = "",

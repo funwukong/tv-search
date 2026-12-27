@@ -2807,3 +2807,18 @@ TVB练习生,TVB练习生
 Fashion TV,fashiontv,时尚电视,FashionTV,Fashion TV HD
 生活时尚,生活时尚HD,sitv生活时尚,Lifestyle Channel,生活时尚频道
 爱时尚,IHOT爱时尚,ihot爱时尚,爱时尚频道
+
+探索频道,探索頻道,探索频道HD,探索頻道HD,Discovery Channel,discoverychannelhd,探索台
+探索科学频道,探索科學頻道,Discovery Science
+探索家庭健康,Discovery Family,Discovery Family Channel,探索家庭
+国家地理,国家地理频道,Nat Geo,Nat Geo TV,National Geographic Channel,国家地理HD
+动物星球,动物星球频道,Animal Planet,动物星球HD
+BBC Earth,bbcearth,BBC地球
+时装频道,时装台,Fashion Channel HD
+潮流频道,潮流台
+美妆频道,美妆台
+FASHIONPLUS,fashionplus,FASHIONPLUS (FAST)
+娱乐频道,娱乐台,综艺频道,综艺台,Entertainment Channel
+华娱电视,华娱台,华娱卫视
+凤凰娱乐,凤凰娱乐台
+星空娱乐,星空娱乐台
