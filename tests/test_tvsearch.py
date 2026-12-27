@@ -159,6 +159,9 @@ class Top5Test(unittest.TestCase):
             ("Asianet Movies", "", "印度频道"),
             ("KiKA", "", "德国频道"), ("Minika Go", "", "土耳其频道"),
             ("Fashion TV", "", "时尚频道"), ("时尚频道", "", "时尚频道"),
+            ("Fashion TV India", "", "时尚频道"), ("Fashion TV Paris", "", "时尚频道"),
+            ("ELLE TV", "", "时尚频道"), ("杭州西湖明珠", "", "地方频道"),
+            ("明珠台", "", "香港频道"),
             ("虎牙直播", "", core.FILTERED_GROUP), ("经典电视剧轮播", "", core.FILTERED_GROUP),
             ("无名台", "", "国际其他"), ("无名台", "体育", "体育频道"),
             ("无名台", "电影", "影视频道"),
@@ -567,17 +570,19 @@ class ChannelTemplateTest(unittest.TestCase):
         self.assertTrue(all(c["group"] == "测试频道" for c in channels))
 
     def test_music_fashion_bypass_template_gate(self):
-        # 音乐/时尚同放宽：清单外相关直播台收录归对应组，MV点播仍过滤
+        # 音乐/时尚/纪实同放宽：清单外相关直播台收录归对应组，MV点播仍过滤
         t = core.ChannelTemplate(self.LIST, self.ALIAS)
         sources = [{"id": "s1", "name": "b", "enabled": True, "force_group": ""}]
         raw = {"s1": core.parse_subscription(
             "音乐,#genre#\n清单外音乐台,http://a.example.com/1.m3u8\n"
             "时尚,#genre#\n清单外时尚台,http://a.example.com/2.m3u8\n"
+            "纪实,#genre#\n清单外纪实台,http://a.example.com/4.m3u8\n"
             "MV点播,#genre#\n某歌手MV精选,http://a.example.com/3.m3u8\n")}
         channels = core.merge_channels(sources, raw, {}, template=t)
         by_name = {c["name"]: c["group"] for c in channels}
         self.assertEqual(by_name, {"清单外音乐台": "音乐频道",
-                                   "清单外时尚台": "时尚频道"})
+                                   "清单外时尚台": "时尚频道",
+                                   "清单外纪实台": "纪实频道"})
 
 
 class CanonicalCentralSatelliteTest(unittest.TestCase):

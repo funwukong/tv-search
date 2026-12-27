@@ -248,6 +248,11 @@ Viu 频道
 香港佛陀
 香港国际财经台
 美亚电影
+翡翠台
+黄金翡翠台
+香港开电视
+香港面包台
+耀才财经台
 
 【台湾频道】
 AXN台湾
@@ -458,6 +463,12 @@ GTV游戏竞技
 创世电视
 金光布袋戏
 靖洋戏剧
+达文西频道
+达芬奇频道
+镜新闻
+靖洋卡通台
+靖洋戏剧台
+高点综合台
 
 【澳门频道】
 澳视卫星
@@ -477,6 +488,21 @@ BesTV4K电影
 多彩文体4K
 爱上4K
 纯享4K
+4K超清
+4k Travel
+北京卫视4K超高清
+深圳4K
+北京冬奥纪实4K
+苏州4K频道
+NASA TV UHD
+SES UHD Demo
+Insight TV 4K
+Travelxp 4K
+Stingray 4K
+Museum 4K
+广东4K
+河北4K
+苏州4K
 
 【广东地方频道】
 东莞新闻
@@ -497,7 +523,6 @@ BesTV4K电影
 南方影视
 南方经济
 岭南戏曲
-广东4K
 广东体育
 广东公共
 广东国际
@@ -675,7 +700,6 @@ BesTV4K电影
 盐城2
 盐城3
 盐城城市公共
-苏州4K
 苏州4K超高清
 苏州娱乐
 苏州文化生活
@@ -784,7 +808,6 @@ HRBTV1
 张家口新闻综合
 承德新闻综合
 沧州新闻综合
-河北4K
 河北三农
 河北公共
 河北农民
@@ -1985,9 +2008,7 @@ NEWTV超级电视
 缙云新闻综合
 罗城综合
 罗山综合
-翡翠台
 翼城综合
-耀才财经台
 耿马综合
 舒兰新闻综合
 舞钢新闻综合
@@ -2065,7 +2086,6 @@ NEWTV超级电视
 镇巴综合
 镇平新闻综合
 镇雄电视台
-镜新闻
 镜电视新闻台
 长兴新闻综合
 长武综合
@@ -2097,8 +2117,6 @@ NEWTV超级电视
 青田电视台
 青神综合
 靖宇综合
-靖洋卡通台
-靖洋戏剧台
 靖边综合
 靖远综合
 静宁新闻综合
@@ -2106,8 +2124,6 @@ NEWTV超级电视
 项城新闻
 顺义电视台
 风云音乐
-香港开电视
-香港面包台
 香蕉台
 马尔康综合
 马山新闻综合
@@ -2115,7 +2131,6 @@ NEWTV超级电视
 高台电视台
 高平综合
 高点电视台
-高点综合台
 高点育乐台
 鲁山综合
 鹤壁综合
@@ -2124,7 +2139,6 @@ NEWTV超级电视
 麻栗坡电视台
 黄南新闻综合
 黄河电视台
-黄金翡翠台
 黄陵综合
 黄龙综合
 黎城综合
@@ -2173,6 +2187,7 @@ JSPORTS3HD
 JSPORTS4HD
 TRACESPORTSTARS
 TRACEURBAN
+EUROSPORT
 
 【影视频道】
 CHC动作电影
@@ -2383,6 +2398,8 @@ Z频道
 高网
 黑莓电影
 龙视文体
+MCE我的欧洲电影
+MYCINEMAEUROPEHD我的欧洲电影
 
 【少儿频道】
 IHOT爱动漫
@@ -2415,6 +2432,17 @@ NewTV精品纪录
 求索纪录
 纪实人文
 金鹰纪实
+National Geographic
+Animal Planet
+Smithsonian
+CuriosityStream
+DocuBox
+凤凰纪实
+湖南金鹰纪实
+重庆科教
+北京纪实科教
+History
+Love Nature
 
 【时尚频道】
 IHOT爱时尚
@@ -2423,6 +2451,28 @@ IPTV魅力时尚
 FASHIONBOX
 FASHION ONE
 Fashion TV
+时尚频道
+时尚电视
+爱时尚
+魅力时尚
+4K时尚
+World Fashion Channel
+Vogue Runway
+ELLE TV
+Harper's Bazaar TV
+Glamour TV
+FTV UHD
+Fashion TV Paris
+Fashion TV Africa
+Fashion TV India
+Fashion TV Asia
+Fashion TV Europe
+Fashion TV Middle East
+Fashion TV Latin America
+Fashion TV North America
+Fashion TV Australia
+Fashion TV Brazil
+Fashion TV Japan
 
 【生活频道】
 IHOT爱美食
@@ -2472,6 +2522,23 @@ SBN全球财经台
 音乐现场
 MTVLIVEHD
 
+【新加坡频道】
+CH5
+CH8
+CHU
+CNA
+CNA International
+MEDIACORP
+新加坡
+
+【马来西亚频道】
+Astro AEC
+Astro AOD
+Astro欢喜台
+Berita RTM (1080p)
+TV1
+TV2 (Malaysia) (1080p)
+
 【美国频道】
 AMC电影
 Bloomberg Television
@@ -2500,7 +2567,6 @@ HBO家庭
 HBO巨献
 HGTV
 HGTV居家乐活频道
-HISTORY
 Lifetime
 MTV
 MTV综合
@@ -2516,20 +2582,8 @@ TLC旅游生活频道
 BBC Earth
 BBC Lifestyle
 BBC News
-DW
-DW德国之声
-Euronews
-EUROSPORT
-France 24
-FRANCE24F
-FRANCE24英文台
-MCE我的欧洲电影
-MEDICIARTSHD
-MYCINEMAEUROPEHD我的欧洲电影
 Sky News
-TV5MONDE
-TV5MONDEASIE
-TV5MONDESTYLE
+Sky News Weather
 
 【韩国频道】
 ARIRANGTV
@@ -2543,22 +2597,39 @@ tvN电影Asia
 韩国娱乐台KMTV
 CGN中文台
 
-【国际其他】
+【印度频道】
+MTVINDIA
+
+【法国频道】
+Euronews
+France 24
+FRANCE24F
+FRANCE24英文台
+TV5MONDE
+TV5MONDEASIE
+TV5MONDESTYLE
+
+【德国频道】
+DW
+DW德国之声
+
+【澳大利亚频道】
 ABC Australia
+
+【卡塔尔频道】
+半岛国际新闻台
+半岛电视台英语频道
+半岛英语新闻台Al Jazeera English
+
+【国际其他】
 LIVEABC互动英语频道
-Love Nature
 LUXE TV Channel
 LUXETVHD
 MOOV演唱会/MV台
 MOVIEMOVIE
-MTVINDIA
 MUSI
 NETFLIX
-半岛国际新闻台
-半岛电视台英语频道
-半岛英语新闻台Al Jazeera English
-达文西频道
-达芬奇频道
+MEDICIARTSHD
 
 【测试频道】
 ADULT 7/24 | JAPAN 1

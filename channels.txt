@@ -1,7 +1,6 @@
 【香港频道】
 AXN
 Animax
-FashionBox
 Global Trekker
 HOY 76
 HOY 77
@@ -13,7 +12,6 @@ HOY78
 HOY资讯台
 J 2
 KIX
-LOVE NATURE
 NOW 80s
 NOW NEWS
 NOW ROCK
@@ -231,7 +229,6 @@ FTV News
 FTVLIVE
 Genius Go Go Go
 Ginx TV電競頻道
-
 HBO Signature Taiwan
 HGTV
 HKS
@@ -251,7 +248,6 @@ Momo 2
 Momo TV
 NOW  Prime
 NOW 新聞台
-NOW 直播台
 NOW 財經台
 NU
 NU2
@@ -276,7 +272,6 @@ TTV News
 TVBS
 TVBS asia
 TVBS 歡樂台
-TVBS-Asia
 TVBS-G  HD
 TVBS-N HD
 TVBS亚洲
@@ -335,7 +330,6 @@ thrill电影台
 中天亚洲台
 中天亞洲台
 中天娛樂台
-中天娱乐
 中天娱乐
 中天新聞
 中天新聞二
@@ -624,7 +618,7 @@ CCTV-15 音樂
 CCTV-17 农业农村
 CCTV-2 財經
 CCTV-3 綜藝
-CCTV-4 中文國際 
+CCTV-4 中文國際
 CCTV-4中文国际欧洲
 CCTV-5+ 体育赛事
 CCTV-6 HD
@@ -641,8 +635,7 @@ CCTV-央视高网
 CCTV-女性时尚
 CCTV-怀旧剧场
 CCTV-文化精品
-CCTV-梨园
-CCTV-电视指南
+CCTV-CCTV-电视指南
 CCTV-第一剧场
 CCTV-风云剧场
 CCTV-风云足球
@@ -661,7 +654,6 @@ CCTV1港澳版
 CCTV2
 CCTV3
 CCTV4
-CCTV4K
 CCTV4中文国际美洲
 CCTV4欧洲
 CCTV4美洲
@@ -743,7 +735,6 @@ cctv8k-av3a
 上海外语
 上海新闻综合
 上海第一财经
-上海纪实
 上视纪实人文
 世界地理HD
 东方影视
@@ -839,10 +830,6 @@ BRTV财经
 东南卫视
 东方卫视
 中国农林卫视
-中国教育1台
-中国教育2台
-中国教育3台
-中国教育4台
 云南卫视
 亚旅卫视
 亚美卫视
@@ -919,8 +906,6 @@ CCTV-4K
 广东4K
 深圳4K
 北京冬奥纪实4K
-Love Nature 4K
-FashionTV UHD
 NASA TV UHD
 SES UHD Demo
 Insight TV 4K
@@ -930,7 +915,6 @@ Museum 4K
 
 【广东地方频道】 
 4K南国都市
-
 NEW广东
 东莞新闻综合
 东莞新闻频道
@@ -1057,7 +1041,7 @@ NewTV哈哈炫动
 普陀电视台
 炫动卡通
 点掌财经
-生活时尚HD
+上海生活时尚
 纪实人文FHD
 纪实科教
 都市剧场
@@ -1685,7 +1669,6 @@ YBTV-2
 梅河口综合
 梧州新闻综合
 梨园
-梨园频道
 梨树综合
 楚雄新闻
 榆树综合频道
@@ -2193,7 +2176,6 @@ YBTV-2
 龙游新闻综合
 
 【体育频道】  
-
 天津体育
 山东体育休闲
 摩托专场
@@ -2223,7 +2205,6 @@ NewTV动作电影
 南宁影视娱乐
 恐怖片系列
 成龙专场
-
 李连杰专场
 林正英专场
 柳舟计
@@ -2361,7 +2342,6 @@ NewTV动作电影
 长春市民生活
 阜阳生活频道
 雅安文化生活
-魅力时尚
 龙游生活娱乐
 
 【时尚频道】
@@ -2372,11 +2352,8 @@ Fashion TV
 爱时尚
 IHOT爱时尚
 魅力时尚
-女性时尚
-CCTV女性时尚
 FashionBox
 4K时尚
-FashionTV
 World Fashion Channel
 Fashion One
 Fashion TV Paris
@@ -2406,8 +2383,6 @@ Smithsonian
 CuriosityStream
 Love Nature
 DocuBox
-CGTN Documentary
-CCTV-9
 凤凰纪实
 上海纪实
 湖南金鹰纪实
@@ -2438,6 +2413,7 @@ CNA
 CNA International
 MEDIACORP
 新加坡
+CNA亚洲新闻
 
 【马来西亚频道】 
 Astro AEC
@@ -2447,12 +2423,8 @@ Berita RTM (1080p)
 Foodnetwork Hd
 NatGeo Wild HD
 Nick Jr
-Nickelodeon
-Paramount Network
 TV1
 TV2 (Malaysia) (1080p)
-Tvn
-WION
 
 【美国频道】  79
 30A Darcizzle Offshore
@@ -2472,7 +2444,6 @@ ACC Digital Network
 ACC Network
 AMC
 American Heroes Channel
-Animal Planet (Primehome)
 BBC America
 Big Ten Network
 Bloomberg
@@ -2520,7 +2491,6 @@ Nicktoons
 Nicktoons CIS
 One America News
 Real America's Voice
-SABC News
 SEC Network
 Tennis Channel
 The Travel Channel
@@ -2531,28 +2501,40 @@ YES Network
 Yahoo Finance
 beIN SPORTS XTRA
 beIN Sports USA
+Nickelodeon
+Paramount Network
 
+【南非频道】
+SABC News
 
-【国际频道】
+【英国频道】
 BBC News (Primehome)
 DAZN体育1
 DAZN体育2
-Euronews
-FRANCE 24
-History
-NHK World
 Radio BBC
 SKY NEWS
 Sky News Weather
+
+【日本频道】
+NHK World
+
+【韩国频道】
 CGN中文
 韩国电影1
 韩国电影2
 韩国阿里郎WORLDworld
+
+【法国频道】
+Euronews
+FRANCE 24
+
+【俄罗斯频道】
 俄罗斯 Ⅰ FM 音乐频道
 俄罗斯 Ⅰ OR 音乐频道
 俄罗斯IGITV蓝光
 俄罗斯女孩安娜
-CNA亚洲新闻
+
+【国际其他】
 Channel [V]
 
 【歌手2026】

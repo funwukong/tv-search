@@ -665,7 +665,7 @@ _HK_NAME_KW = ("香港", "HONG KONG", "凤凰", "鳳凰", "翡翠", "VIUTV", "VI
                "NOW爆谷", "NOW直播", "NOW SPORTS", "NOW NEWS", "NOW PRIME",
                "NOW ROCK", "NOW GOLF", "NOW英超", "NOW 英超")
 # 明珠单独判（杭州明珠是浙江地方台）；TVB 须不跟 S（TVBS 台湾）
-_HK_NAME_RE = re.compile(r"(?i)(?<![A-Z])TVB(?!S)|(?<!杭州)明珠|(?<![A-Z])J2(?![0-9A-Z])")
+_HK_NAME_RE = re.compile(r"(?i)(?<![A-Z])TVB(?!S)|(?<!杭州)(?<!西湖)明珠|(?<![A-Z])J2(?![0-9A-Z])")
 _TW_NAME_KW = ("台湾", "台灣", "TAIWAN", "东森", "東森", "中天", "民视", "民視",
                "三立", "年代", "纬来", "緯來", "八大", "台视", "台視", "华视",
                "華視", "公视", "公視", "中视", "中視", "TVBS", "非凡", "壹电视",
@@ -1003,6 +1003,11 @@ def classify(name: str, raw_group: str = "") -> str:
         return "卡塔尔频道"
     if any(k in name_upper for k in ("CCTV", "CGTN", "CETV", "央视", "中央新影")):
         return "中央"
+    # 英文时尚品牌优先于国家判定：Fashion TV India/Paris/Japan 等
+    # 地区版是时尚台，不得被国名带进印度/法国/日本组
+    if any(k in name_upper for k in ("FASHION", "VOGUE", "ELLE TV",
+                                     "GLAMOUR", "BAZAAR")):
+        return "时尚频道"
     # 国家地区：新加坡/马来西亚/美国/英国全取，其他国家只取中文频道
     country = _country_group(name, probe)
     if country:
@@ -1069,13 +1074,13 @@ def classify(name: str, raw_group: str = "") -> str:
 # 只补列表外变体；同一别名指向多个列表频道视为歧义，不猜、不合并。
 GATED_GROUPS = {"中央", "卫视", "地方频道", "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道"}
 
-# 测试/音乐/时尚放宽清单门控（2026-12-26）：成人直播源台名与清单名
-# 对不上，按清单精确匹配会整批挡掉致测试频道 0 台；音乐/时尚同口径。
-# 这三组不按清单台名匹配：整源强制该组、或分类判定为该组的电视直播
+# 测试/音乐/时尚/纪实放宽清单门控（2026-12-26）：成人直播源台名与清单名
+# 对不上，按清单精确匹配会整批挡掉致测试频道 0 台；音乐/时尚/纪实同口径。
+# 这几组不按清单台名匹配：整源强制该组、或分类判定为该组的电视直播
 # 条目直接收录归对应组（测试频道最后）；MV/点播标题/VOD 地址仍由
 # is_non_tv_entry 过滤，只留直播频道本身。其它分组清单口径不变。
 TEST_GROUPS = {"测试频道", "日本成人台", "台湾松视台"}
-RELAXED_GROUPS = TEST_GROUPS | {"音乐频道", "时尚频道"}
+RELAXED_GROUPS = TEST_GROUPS | {"音乐频道", "时尚频道", "纪实频道"}
 
 
 def relaxed_live_group(name: str, raw_group: str = "", url: str = "",
@@ -1197,7 +1202,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                 # 列表频道、分组按列表（不被源分组/强制分类改组）。
                 # hybrid（中央/卫视/地方清单）：清单外但属门控分组不进，
                 # 其它分组走下方全分类。
-                # 测试/音乐/时尚例外（relaxed）：不按清单台名门控，落到下方
+                # 测试/音乐/时尚/纪实例外（relaxed）：不按清单台名门控，落到下方
                 # 合并归对应组；命中清单时借清单名作合并键防同台拆两台。
                 hit = template.resolve(rc.name)
                 if hit is None:
