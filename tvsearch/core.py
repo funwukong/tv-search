@@ -27,7 +27,6 @@ UA_DEFAULT = "Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 Chrome/120 
 FILTERED_GROUP = "国外非中文频道"
 GROUP_ORDER = ["中央", "卫视", "香港频道", "台湾频道", "澳门频道", "4K频道",
                "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道",
-               "地方频道",
                "体育频道", "影视频道", "少儿频道", "纪实频道", "时尚频道", "娱乐频道",
                "生活频道", "教育频道", "新闻频道", "财经频道", "音乐频道",
                "新加坡频道", "马来西亚频道", "美国频道", "英国频道",
@@ -1080,10 +1079,10 @@ def classify(name: str, raw_group: str = "") -> str:
                     (_LIFE_KW, "生活频道")):
         if any(k.upper() in probe for k in kw):
             return grp
-    # 地方频道是国内组，英文台名（Xinjiang TV/HTV-1）也留；在新闻之前
-    # （四川新闻归地方不归新闻），在财经/生活/教育之后（北京财经归财经）
+    # 去掉地方频道组（池田 2026-12-27）：上海/广东/江苏/湖南地方已在
+    # 上方保留，其它地方台不收录（四川新闻/杭州明珠等直接过滤）
     if any(k.upper() in probe for k in _LOCAL_KW):
-        return "地方频道"
+        return FILTERED_GROUP
     if any(k.upper() in probe for k in _NEWS_KW):
         return "新闻频道"
     # 源分组直接写了分类名时兜底认领（国外非中文不借分组名混入）
@@ -1101,7 +1100,7 @@ def classify(name: str, raw_group: str = "") -> str:
 # 与列表名重叠（别名/正则命中某列表频道）时，其路线添加到该列表频道
 # 名下。列表内已有的变体名各自保留（列表明确列了就不擅自并台），别名
 # 只补列表外变体；同一别名指向多个列表频道视为歧义，不猜、不合并。
-GATED_GROUPS = {"中央", "卫视", "地方频道", "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道"}
+GATED_GROUPS = {"中央", "卫视", "广东地方频道", "上海地方频道", "江苏地方频道", "湖南地方频道"}
 
 # 测试/音乐/时尚/纪实放宽清单门控（2026-12-26）：成人直播源台名与清单名
 # 对不上，按清单精确匹配会整批挡掉致测试频道 0 台；音乐/时尚/纪实同口径。
@@ -1222,6 +1221,12 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                     or (template is None and (src.get("force_group") or "") in (
                         "平台直播", "轮播频道", "歌手2026")):
                 continue
+            # 去掉地方频道组：清单地方台整组不收录，娱乐/纪实/时尚放宽
+            # 也不得把其它地方台带进来（沪粤苏湘地方清单组不受影响）
+            if template is not None:
+                _hit = template.resolve(rc.name)
+                if _hit is not None and _hit[1] == "地方频道":
+                    continue
             relaxed = relaxed_live_group(rc.name, rc.group, rc.url,
                                          src.get("force_group") or "")
             relaxed_hit = template.resolve(rc.name) \
@@ -1288,7 +1293,7 @@ def merge_channels(sources: list[dict], raw_by_source: dict[str, list[RawChannel
                     "测试频道", "日本成人台", "台湾松视台") and (
                     group in ("体育频道", "影视频道", "少儿频道", "纪实频道",
                               "音乐频道", "新闻频道", "财经频道", "生活频道", "时尚频道",
-                              "教育频道", "地方频道", "国际其他")):
+                              "教育频道", "国际其他")):
                 group = force
             ch = channels.get(key)
             if ch is None:
@@ -1620,7 +1625,7 @@ def _res_rank(line: dict) -> tuple:
 
 _DOMESTIC_GROUPS = {"香港频道", "台湾频道", "澳门频道", "中央", "卫视",
                     "广东地方频道", "上海地方频道",
-                    "江苏地方频道", "湖南地方频道", "地方频道"}
+                    "江苏地方频道", "湖南地方频道"}
 # 日本成人台/台湾松视台台数少，每台保底 1 条（海外测不通不等于国内不活）
 _FALLBACK_GROUPS = _DOMESTIC_GROUPS | {"日本成人台", "台湾松视台", "测试频道"}
 

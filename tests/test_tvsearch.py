@@ -31,7 +31,7 @@ class ClassifyTest(unittest.TestCase):
             # 全分类：所有国家地区全取，不分中文/非中文
             ("TV3 (Algeria)", "", "阿尔及利亚频道"), ("TV9 Bangla", "", "孟加拉频道"),
             ("Channel 5 (Ukraine)", "", "乌克兰频道"), ("Radio Uno Tacna", "", "国际其他"),
-            ("Xinjiang TV 1", "", "地方频道"), ("BBC", "台湾", "英国频道"),
+            ("Xinjiang TV 1", "", core.FILTERED_GROUP), ("BBC", "台湾", "英国频道"),
             ("CNN", "港澳台", "美国频道"), ("HBO家庭", "台湾", "美国频道"),
             ("Disney Channel", "", "美国频道"), ("Sky News", "", "英国频道"),
             ("DW News", "", "德国频道"), ("DW中文", "", "德国频道"),
@@ -40,7 +40,7 @@ class ClassifyTest(unittest.TestCase):
             ("KBS World", "", "韩国频道"), ("韩国电影1", "", "韩国频道"),
             ("Arirang TV", "港澳台", "韩国频道"),
             ("ABC News Australia", "", "澳大利亚频道"),
-            ("内蒙古新闻综合", "", "地方频道"), ("杭州明珠", "", "地方频道"),
+            ("内蒙古新闻综合", "", core.FILTERED_GROUP), ("杭州明珠", "", core.FILTERED_GROUP),
             ("东方卫视", "央视卫视", "卫视"), ("湖南卫视", "央视", "卫视"),
             # 日本成人台单独分组（18+）；裸 NSFW/国外成人不进本组
             ("V Paradise", "CS放送", "日本成人台"), ("Pigoo (NSFW)", "CS", "日本成人台"),
@@ -70,7 +70,7 @@ class ClassifyTest(unittest.TestCase):
             ("極限电影台", "測試頻道_0799", "台湾松视台"),
             ("彩虹k频道", "", "台湾松视台"), ("彩虹K頻道", "", "台湾松视台"),
             ("松视1欧美版", "", "测试频道"), ("松视天美086", "", "测试频道"),
-            ("松潘新闻综合", "地方频道", "地方频道"),
+            ("松潘新闻综合", "地方频道", core.FILTERED_GROUP),
         ]
         for name, group, want in cases:
             self.assertEqual(core.classify(name, group), want, name)
@@ -155,8 +155,8 @@ class Top5Test(unittest.TestCase):
             ("湖南娱乐", "", "娱乐频道"), ("江苏综艺", "", "娱乐频道"),
             ("娱乐新闻台", "", "新闻频道"), ("时装频道", "", "时尚频道"),
             ("潮流频道", "", "时尚频道"), ("国家地理", "", "纪实频道"),
-            ("MTV音乐", "", "美国频道"), ("音乐之声", "", "音乐频道"), ("四川新闻", "", "地方频道"),
-            ("浙江新闻", "", "地方频道"), ("北京新闻", "", "地方频道"),
+            ("MTV音乐", "", "美国频道"), ("音乐之声", "", "音乐频道"), ("四川新闻", "", core.FILTERED_GROUP),
+            ("浙江新闻", "", core.FILTERED_GROUP), ("北京新闻", "", core.FILTERED_GROUP),
             ("财经频道", "", "财经频道"), ("购物频道", "", "生活频道"),
             ("教育频道", "", "教育频道"), ("国际频道", "", "国际其他"),
             ("Bein Sports Extra 2", "", "卡塔尔频道"),
@@ -164,7 +164,7 @@ class Top5Test(unittest.TestCase):
             ("KiKA", "", "德国频道"), ("Minika Go", "", "土耳其频道"),
             ("Fashion TV", "", "时尚频道"), ("时尚频道", "", "时尚频道"),
             ("Fashion TV India", "", "时尚频道"), ("Fashion TV Paris", "", "时尚频道"),
-            ("ELLE TV", "", "时尚频道"), ("杭州西湖明珠", "", "地方频道"),
+            ("ELLE TV", "", "时尚频道"), ("杭州西湖明珠", "", core.FILTERED_GROUP),
             ("明珠台", "", "香港频道"),
             ("虎牙直播", "", core.FILTERED_GROUP), ("经典电视剧轮播", "", core.FILTERED_GROUP),
             ("无名台", "", "国际其他"), ("无名台", "体育", "体育频道"),
@@ -611,19 +611,21 @@ class CanonicalCentralSatelliteTest(unittest.TestCase):
 
 class HybridListTest(unittest.TestCase):
     def test_gated_groups(self):
-        tpl = core.ChannelTemplate("【中央】\nCCTV-1\n【卫视】\n山东卫视\n【地方频道】\n南京新闻综合\n", "")
+        tpl = core.ChannelTemplate("【中央】\nCCTV-1\n【卫视】\n山东卫视\n【江苏地方频道】\n南京新闻综合\n【地方频道】\n山东综艺\n", "")
         tpl.hybrid = True
         src=[{"id":"s1","name":"x","enabled":True}]
         raw={"s1":[core.RawChannel("CCTV1综合","http://a/1.m3u8","央视"),
                    core.RawChannel("湖南卫视","http://a/2.m3u8","卫视"),
                    core.RawChannel("TVB翡翠台","http://a/3.m3u8","香港"),
                    core.RawChannel("南京新闻综合","http://a/4.m3u8","地方"),
-                   core.RawChannel("苏州新闻综合","http://a/5.m3u8","地方")]}
+                   core.RawChannel("苏州新闻综合","http://a/5.m3u8","地方"),
+                   core.RawChannel("山东综艺","http://a/6.m3u8","地方")]}
         chs=core.merge_channels(src,raw,{},template=tpl)
         names={c["name"] for c in chs}
         self.assertIn("CCTV-1 综合",names); self.assertIn("TVB翡翠台",names)
         self.assertIn("南京新闻综合",names)
         self.assertNotIn("湖南卫视",names); self.assertNotIn("苏州新闻综合",names)
+        self.assertNotIn("山东综艺",names)  # 去掉地方组：其它地方台不收录
 
 
 class RobustLinesTest(unittest.TestCase):

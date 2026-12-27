@@ -130,9 +130,12 @@ def load_sources(specs, allow_private=False, template=None):
             # 只按列表提取在 cap 截断前过滤，列表台不被源前段无关台挤掉；
             # 测试/音乐/时尚/纪实放宽清单门控（整源强制/分类判定该组直接保留，
             # MV/点播仍过滤），否则台名对不上清单整批被挡成 0 台
-            raw[sid] = [rc for rc in raw[sid] if template.resolve(rc.name)
-                        or core.relaxed_live_group(rc.name, rc.group, rc.url,
-                                                   force_group)]
+            raw[sid] = [rc for rc in raw[sid]
+                        if not (template.resolve(rc.name)
+                                and template.resolve(rc.name)[1] == "地方频道")
+                        and (template.resolve(rc.name)
+                             or core.relaxed_live_group(rc.name, rc.group, rc.url,
+                                                        force_group))]
         elif only_groups:
             raw[sid] = [rc for rc in raw[sid]
                         if core.classify(rc.name, rc.group) in only_groups]
