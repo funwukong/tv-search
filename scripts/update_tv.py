@@ -3,7 +3,10 @@
 （中央/卫视/4K 10线）-> tv.m3u/tv.txt + tv-no-test.m3u（不含测试频道）。
 
 保护：按台数比较（限线口径变化不误伤）——新结果台数过少、较上一版
-跌破一半，或中央/卫视/港台任一组有线台数跌破三成时拒绝覆盖，保留上一版。源健康（连续失败轮次）
+跌破八成，中央/卫视任一组有线台数跌破六成，或港台任一组跌破三成时
+拒绝覆盖，保留上一版（2026-12-27 首轮加源中央 44->23、卫视 46->16、
+总台数 1326->970 曾穿过旧护栏被发布，故收紧；近几轮正常波动总台数
+不低于上一版 85%、中央不低于 86%）。源健康（连续失败轮次）
 记入 tv-report.json 的 source_health，连续 3 轮失败点名待清理。
 跨轮测活状态 tv-state.json 持久化 fail_streak/成功率。
 """
@@ -11,7 +14,7 @@ from __future__ import annotations
 import json, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GUARD_GROUPS = ("中央", "卫视", "香港频道", "台湾频道")
+GUARD_GROUPS = {"中央": 0.6, "卫视": 0.6, "香港频道": 0.3, "台湾频道": 0.3}
 
 def count_m3u_lines(path: pathlib.Path) -> int:
     if not path.is_file():
@@ -30,12 +33,12 @@ def check_guard(report: dict, old_report: dict) -> str | None:
     old_ch = int(old_report.get("total_channels") or 0)
     if new_lines < 50 or new_ch < 50:
         return f"新结果 {new_ch} 台 / {new_lines} 线过少，疑似源站/出口故障"
-    if old_ch and new_ch < old_ch * 0.5:
-        return f"台数 {old_ch} -> {new_ch} 跌破一半"
-    for g in GUARD_GROUPS:
+    if old_ch and new_ch < old_ch * 0.8:
+        return f"台数 {old_ch} -> {new_ch} 跌破八成"
+    for g, floor in GUARD_GROUPS.items():
         old_g, new_g = _group_channels(old_report, g), _group_channels(report, g)
-        if old_g >= 10 and new_g < old_g * 0.3:
-            return f"{g} 有线台数 {old_g} -> {new_g} 跌破三成"
+        if old_g >= 10 and new_g < old_g * floor:
+            return f"{g} 有线台数 {old_g} -> {new_g} 跌破护栏（{floor:.0%}）"
     return None
 
 def main() -> int:

@@ -775,3 +775,27 @@ class GuardByChannelsTest(unittest.TestCase):
         self.assertIsNotNone(self._guard()(
             {"total_channels": 1500, "total_lines": 2000,
              "groups": {"中央": {"with_lines": 5}}}, old))
+    def test_20261227_hijack_run_rejected(self):
+        # 2026-12-27 首轮加源实数：总台数 1326->970、中央 44->23、卫视 46->16，
+        # 旧护栏（总跌破一半、组跌破三成）放行发布，新护栏必须拒绝
+        old = {"total_channels": 1326, "total_lines": 2322, "groups": {
+            "中央": {"with_lines": 44}, "卫视": {"with_lines": 46}}}
+        new = {"total_channels": 970, "total_lines": 2033, "groups": {
+            "中央": {"with_lines": 23}, "卫视": {"with_lines": 16}}}
+        self.assertIsNotNone(self._guard()(new, old))
+        # 总台数达标但中央单独腰斩也要拒绝
+        new2 = {"total_channels": 1400, "total_lines": 2400, "groups": {
+            "中央": {"with_lines": 23}, "卫视": {"with_lines": 46}}}
+        self.assertIsNotNone(self._guard()(new2, old))
+    def test_normal_fluctuation_not_rejected(self):
+        # 近几轮正常波动实数：1362->1326 台、中央 51->44；1593->1355 台、中央 50->50
+        old = {"total_channels": 1362, "total_lines": 2415, "groups": {
+            "中央": {"with_lines": 51}, "卫视": {"with_lines": 46}}}
+        new = {"total_channels": 1326, "total_lines": 2322, "groups": {
+            "中央": {"with_lines": 44}, "卫视": {"with_lines": 46}}}
+        self.assertIsNone(self._guard()(new, old))
+        old2 = {"total_channels": 1593, "total_lines": 2835, "groups": {
+            "中央": {"with_lines": 50}, "卫视": {"with_lines": 45}}}
+        new2 = {"total_channels": 1355, "total_lines": 2397, "groups": {
+            "中央": {"with_lines": 50}, "卫视": {"with_lines": 46}}}
+        self.assertIsNone(self._guard()(new2, old2))
