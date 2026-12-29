@@ -143,3 +143,8 @@ https://raw.githubusercontent.com/kyp126/TEST-2/master/FBL%20LIVE%201
 # 只取 ADULTO 组 36 条 24/7 直播频道，整源强制测试频道，成人只进
 # 测试频道；其余 11544 条点播不采集）
 https://raw.githubusercontent.com/atsushi444/adult/main/playlist.m3u|only:ADULTO|group:测试频道|cap:100
+# 2026-12-29 指定 l64142139/tv APTV.m3u（643 条：央视31/卫视41/
+# 港澳台84/4K19/咪咕36/数字19/辽宁16/CHC3，小品轮播351+历年春晚43
+# 多为 mp4 点播由现有过滤剔除；标准 EXTINF、全 http/https，清单
+# 合并保留 184 线/165 台，移动 CDN+hrtv 为主）
+https://raw.githubusercontent.com/l64142139/tv/refs/heads/main/APTV.m3u
