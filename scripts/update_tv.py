@@ -11,7 +11,16 @@
 跨轮测活状态 tv-state.json 持久化 fail_streak/成功率。
 """
 from __future__ import annotations
-import json, pathlib, shutil, subprocess, sys
+import json, os, pathlib, shutil, subprocess, sys
+
+def fail_note(title: str, detail: str) -> None:
+    """失败原因写进 Actions annotation + step summary，公开页可直接看到，
+    不用登录翻日志才能分清护栏拒绝还是程序崩溃。"""
+    print(f"::error title={title}::{detail}", flush=True)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"## {title}\n\n{detail}\n")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GUARD_GROUPS = {"中央": 0.6, "卫视": 0.6, "香港频道": 0.3, "台湾频道": 0.3}
@@ -52,7 +61,12 @@ def main() -> int:
     for s in sources:
         cmd += ["--source", s]
     print("+", " ".join(cmd), flush=True)
-    subprocess.run(cmd, cwd=ROOT, check=True)
+    try:
+        subprocess.run(cmd, cwd=ROOT, check=True)
+    except subprocess.CalledProcessError as e:
+        fail_note("测活构建失败", f"tvsearch build 退出码 {e.returncode}，"
+                  "不是护栏拒绝；上一版订阅保留未覆盖。详见本步日志末尾 traceback。")
+        return 1
 
     report = json.loads((ROOT / "output" / "report.json").read_text(encoding="utf-8"))
     old_report = {}
@@ -66,7 +80,10 @@ def main() -> int:
     print(json.dumps(report.get("groups"), ensure_ascii=False, indent=2))
     reason = check_guard(report, old_report)
     if reason:
-        print(f"拒绝覆盖：{reason}，保留上一版", file=sys.stderr); return 1
+        fail_note("护栏拒绝覆盖", f"{reason}；新结果 {report.get('total_channels')} 台 / "
+                  f"{report.get('total_lines')} 线，上一版 {old_report.get('total_channels')} 台 / "
+                  f"{old_report.get('total_lines')} 线，保留上一版。")
+        return 1
     # 分组 diff + 源健康三振
     report["group_diff"] = {
         g: {"lines": (report.get("groups") or {}).get(g, {}).get("lines", 0)
