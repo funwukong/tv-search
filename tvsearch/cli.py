@@ -71,16 +71,22 @@ def load_sources(specs, allow_private=False, template=None):
         # （如 atsushi444/adult 只取 ADULTO 的 24/7 直播频道，其余
         # 11544 条点播标题不采集）；|group:<分类> 整源强制分类（平台直播/轮播
         # 等主播名无关键词可判）；|ua:<UA> 拉取与测活/播放带指定 UA（南风/
-        # 综合直播等源站认 UA）；|cap:<n> 单源条数上限（平台/轮播大源防探活爆炸）
+        # 综合直播等源站认 UA）；|cap:<n> 单源条数上限（平台/轮播大源防探活爆炸）；
+        # |exclude:<子串>[,…] 台名或源分组含该子串的条目整批剔除（如
+        # zbdsj0515 的「频道密码」条目与「捐赠获取密码」分组不入产品）
         only_groups, force_group, ua, cap = set(), "", "", MAX_SOURCE_CHANNELS
+        exclude_subs = []
         while "|" in spec:
             head, _, tail = spec.rpartition("|")
             kind, sep, val = tail.partition(":")
-            if not sep or kind.strip() not in ("only", "group", "ua", "cap"):
+            if not sep or kind.strip() not in ("only", "group", "ua", "cap",
+                                               "exclude"):
                 break
             spec, val = head.strip(), val.strip()
             if kind.strip() == "only":
                 only_groups = {g.strip() for g in val.split(",") if g.strip()}
+            elif kind.strip() == "exclude":
+                exclude_subs = [g.strip() for g in val.split(",") if g.strip()]
             elif kind.strip() == "group":
                 force_group = val
             elif kind.strip() == "ua":
@@ -127,6 +133,10 @@ def load_sources(specs, allow_private=False, template=None):
             for rc in channels:
                 rc.headers.setdefault("User-Agent", ua)
         raw[sid] = channels
+        if exclude_subs:
+            raw[sid] = [rc for rc in raw[sid]
+                        if not any(s in rc.name or s in rc.group
+                                   for s in exclude_subs)]
         if only_groups:
             # only 先于清单门控：源分组名（ADULTO）或分类名命中才保留，
             # 其余条目不进候选池（点播大源只取直播频道组）

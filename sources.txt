@@ -151,3 +151,13 @@ https://raw.githubusercontent.com/atsushi444/adult/main/playlist.m3u|only:ADULTO
 # 多为 mp4 点播由现有过滤剔除；标准 EXTINF、全 http/https，清单
 # 合并保留 184 线/165 台，移动 CDN+hrtv 为主）
 https://raw.githubusercontent.com/l64142139/tv/refs/heads/main/APTV.m3u
+# 2026-12-30 指定 tianze889/vbd zbdsj0515.txt（TVBox genre txt，
+# 9201 条/89 组：港澳台/央卫咪咕/云南电信/地方/数字/4K 等，轮播
+# 影视/电影剧场等点播组由现有过滤剔除；清单合并保留 2744 条/
+# 841 台名，未超单源上限 3000 不加 cap）。密码去掉：无账号密码
+# URL/密码字段。广告/密码条目全部过滤：港澳台主线组头 16 条捐赠
+# 广告（软件作者/资源宝藏库/制作维护/捐赠X元获取/频道密码/电视家/
+# U盘版/感谢支持等）+ 3 个「捐赠获取密码」分组（数字高清/付费频道/
+# 影视轮播 589 条、其中候选 176 条），exclude 子串命中共 606 条
+# 整批剔除不入产品，候选 2568 条
+https://raw.githubusercontent.com/tianze889/vbd/refs/heads/main/zbdsj0515.txt|exclude:密码,软件作者,资源宝藏库,制作维护,捐赠,电视家,U盘版,包稳定,个电视应用,留言领取,感谢支持,高清影视软件,最新港澳台直播

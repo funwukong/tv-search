@@ -429,6 +429,21 @@ class SpecifiedSourcesTest(unittest.TestCase):
             channels = core.merge_channels(sources, raw, {}, template=tpl)
             self.assertEqual([c["group"] for c in channels], ["测试频道"])
 
+    def test_exclude_password_entries_and_groups(self):
+        # zbdsj0515：|exclude:密码 剔除「频道密码」条目与
+        # 「捐赠获取密码」分组整批，正常台保留
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d, "live.txt")
+            p.write_text(
+                "港澳台,#genre#\n"
+                "频道密码,https://a.example.com/pw.m3u8\n"
+                "凤凰中文,https://a.example.com/fh.m3u8\n"
+                "付费频道(捐赠5元获取密码),#genre#\n"
+                "翡翠台,https://a.example.com/tvb.m3u8\n",
+                encoding="utf-8")
+            sources, raw = cli.load_sources([f"{p}|exclude:密码"])
+            self.assertEqual([rc.name for rc in raw["s1"]], ["凤凰中文"])
+
     def test_domestic_source_keywords(self):
         for src in ("https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
                     "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u8",
