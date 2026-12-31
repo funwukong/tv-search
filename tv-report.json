@@ -1,46 +1,46 @@
 {
-  "generated_at": "2026-12-31T06:33:33.648476+00:00",
+  "generated_at": "2026-12-31T14:48:09.833824+00:00",
   "groups": {
     "中央": {
       "channels": 52,
       "with_lines": 52,
-      "lines": 429,
+      "lines": 426,
       "candidates": 57
     },
     "卫视": {
       "channels": 47,
       "with_lines": 47,
-      "lines": 404,
+      "lines": 398,
       "candidates": 56
     },
     "香港频道": {
       "channels": 61,
       "with_lines": 61,
-      "lines": 172,
+      "lines": 174,
       "candidates": 79
     },
     "台湾频道": {
-      "channels": 115,
-      "with_lines": 115,
-      "lines": 288,
+      "channels": 116,
+      "with_lines": 116,
+      "lines": 292,
       "candidates": 164
     },
     "澳门频道": {
       "channels": 5,
       "with_lines": 5,
-      "lines": 17,
+      "lines": 19,
       "candidates": 5
     },
     "4K频道": {
       "channels": 12,
       "with_lines": 12,
-      "lines": 39,
+      "lines": 35,
       "candidates": 17
     },
     "广东地方频道": {
-      "channels": 46,
-      "with_lines": 46,
-      "lines": 137,
+      "channels": 45,
+      "with_lines": 45,
+      "lines": 134,
       "candidates": 63
     },
     "上海地方频道": {
@@ -50,40 +50,40 @@
       "candidates": 12
     },
     "江苏地方频道": {
-      "channels": 25,
-      "with_lines": 25,
-      "lines": 45,
-      "candidates": 55
+      "channels": 23,
+      "with_lines": 23,
+      "lines": 31,
+      "candidates": 54
     },
     "湖南地方频道": {
       "channels": 5,
       "with_lines": 5,
       "lines": 11,
-      "candidates": 23
+      "candidates": 17
     },
     "体育频道": {
       "channels": 12,
       "with_lines": 12,
-      "lines": 34,
+      "lines": 33,
       "candidates": 26
     },
     "影视频道": {
-      "channels": 41,
-      "with_lines": 41,
-      "lines": 103,
+      "channels": 38,
+      "with_lines": 38,
+      "lines": 90,
       "candidates": 120
     },
     "少儿频道": {
-      "channels": 8,
-      "with_lines": 8,
-      "lines": 18,
+      "channels": 7,
+      "with_lines": 7,
+      "lines": 15,
       "candidates": 13
     },
     "纪实频道": {
-      "channels": 36,
-      "with_lines": 36,
-      "lines": 59,
-      "candidates": 137
+      "channels": 32,
+      "with_lines": 32,
+      "lines": 57,
+      "candidates": 128
     },
     "时尚频道": {
       "channels": 6,
@@ -92,15 +92,15 @@
       "candidates": 22
     },
     "娱乐频道": {
-      "channels": 14,
-      "with_lines": 14,
-      "lines": 14,
+      "channels": 13,
+      "with_lines": 13,
+      "lines": 13,
       "candidates": 42
     },
     "生活频道": {
-      "channels": 9,
-      "with_lines": 9,
-      "lines": 13,
+      "channels": 8,
+      "with_lines": 8,
+      "lines": 10,
       "candidates": 14
     },
     "教育频道": {
@@ -110,16 +110,16 @@
       "candidates": 0
     },
     "新闻频道": {
-      "channels": 142,
-      "with_lines": 142,
-      "lines": 181,
-      "candidates": 383
+      "channels": 121,
+      "with_lines": 121,
+      "lines": 159,
+      "candidates": 370
     },
     "财经频道": {
       "channels": 13,
       "with_lines": 13,
       "lines": 19,
-      "candidates": 34
+      "candidates": 32
     },
     "音乐频道": {
       "channels": 8,
@@ -130,7 +130,7 @@
     "新加坡频道": {
       "channels": 6,
       "with_lines": 6,
-      "lines": 14,
+      "lines": 16,
       "candidates": 6
     },
     "马来西亚频道": {
@@ -140,15 +140,15 @@
       "candidates": 6
     },
     "美国频道": {
-      "channels": 19,
-      "with_lines": 19,
-      "lines": 33,
+      "channels": 20,
+      "with_lines": 20,
+      "lines": 42,
       "candidates": 22
     },
     "英国频道": {
       "channels": 2,
       "with_lines": 2,
-      "lines": 2,
+      "lines": 3,
       "candidates": 2
     },
     "日本频道": {
@@ -160,7 +160,7 @@
     "韩国频道": {
       "channels": 5,
       "with_lines": 5,
-      "lines": 12,
+      "lines": 13,
       "candidates": 8
     },
     "泰国频道": {
@@ -398,9 +398,9 @@
       "candidates": 0
     },
     "测试频道": {
-      "channels": 914,
-      "with_lines": 914,
-      "lines": 923,
+      "channels": 909,
+      "with_lines": 909,
+      "lines": 918,
       "candidates": 1149
     }
   },
@@ -558,7 +558,7 @@
     {
       "group": "香港频道",
       "name": "经典香港电影",
-      "candidates": 5
+      "candidates": 6
     },
     {
       "group": "香港频道",
@@ -569,6 +569,11 @@
       "group": "台湾频道",
       "name": "公视台语",
       "candidates": 1
+    },
+    {
+      "group": "台湾频道",
+      "name": "公视台语台",
+      "candidates": 3
     },
     {
       "group": "台湾频道",
@@ -777,16 +782,6 @@
     },
     {
       "group": "台湾频道",
-      "name": "靖天综合",
-      "candidates": 1
-    },
-    {
-      "group": "台湾频道",
-      "name": "靖天综合台",
-      "candidates": 10
-    },
-    {
-      "group": "台湾频道",
       "name": "靖天育乐",
       "candidates": 1
     },
@@ -917,13 +912,18 @@
     },
     {
       "group": "广东地方频道",
+      "name": "广东移动",
+      "candidates": 9
+    },
+    {
+      "group": "广东地方频道",
       "name": "广东综艺4K",
       "candidates": 3
     },
     {
       "group": "上海地方频道",
       "name": "上海新闻综合",
-      "candidates": 6
+      "candidates": 7
     },
     {
       "group": "上海地方频道",
@@ -942,8 +942,13 @@
     },
     {
       "group": "江苏地方频道",
+      "name": "江苏教育",
+      "candidates": 17
+    },
+    {
+      "group": "江苏地方频道",
       "name": "江苏国际",
-      "candidates": 10
+      "candidates": 11
     },
     {
       "group": "江苏地方频道",
@@ -953,17 +958,12 @@
     {
       "group": "江苏地方频道",
       "name": "南京十八",
-      "candidates": 9
+      "candidates": 10
     },
     {
       "group": "江苏地方频道",
       "name": "南京少儿",
       "candidates": 3
-    },
-    {
-      "group": "江苏地方频道",
-      "name": "南京生活",
-      "candidates": 4
     },
     {
       "group": "江苏地方频道",
@@ -988,12 +988,12 @@
     {
       "group": "江苏地方频道",
       "name": "无锡都市资讯",
-      "candidates": 8
+      "candidates": 6
     },
     {
       "group": "江苏地方频道",
       "name": "徐州新闻综合",
-      "candidates": 5
+      "candidates": 6
     },
     {
       "group": "江苏地方频道",
@@ -1013,7 +1013,7 @@
     {
       "group": "江苏地方频道",
       "name": "南通新闻综合",
-      "candidates": 11
+      "candidates": 12
     },
     {
       "group": "江苏地方频道",
@@ -1023,7 +1023,7 @@
     {
       "group": "江苏地方频道",
       "name": "连云港新闻综合",
-      "candidates": 5
+      "candidates": 6
     },
     {
       "group": "江苏地方频道",
@@ -1032,23 +1032,18 @@
     },
     {
       "group": "江苏地方频道",
-      "name": "淮安影视娱乐",
-      "candidates": 1
-    },
-    {
-      "group": "江苏地方频道",
       "name": "淮安新闻综合",
-      "candidates": 10
+      "candidates": 11
     },
     {
       "group": "江苏地方频道",
       "name": "盐城1",
-      "candidates": 4
+      "candidates": 5
     },
     {
       "group": "江苏地方频道",
       "name": "泰州新闻综合",
-      "candidates": 4
+      "candidates": 5
     },
     {
       "group": "江苏地方频道",
@@ -1058,7 +1053,7 @@
     {
       "group": "江苏地方频道",
       "name": "宿迁新闻综合",
-      "candidates": 4
+      "candidates": 5
     },
     {
       "group": "江苏地方频道",
@@ -1073,7 +1068,17 @@
     {
       "group": "江苏地方频道",
       "name": "句容生活",
-      "candidates": 4
+      "candidates": 3
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "吴江新闻综合",
+      "candidates": 1
+    },
+    {
+      "group": "江苏地方频道",
+      "name": "宜兴新闻综合",
+      "candidates": 9
     },
     {
       "group": "江苏地方频道",
@@ -1088,17 +1093,17 @@
     {
       "group": "江苏地方频道",
       "name": "江阴新闻综合",
-      "candidates": 3
+      "candidates": 4
     },
     {
       "group": "湖南地方频道",
       "name": "湖南经视",
-      "candidates": 21
+      "candidates": 20
     },
     {
       "group": "湖南地方频道",
       "name": "湖南都市",
-      "candidates": 21
+      "candidates": 20
     },
     {
       "group": "湖南地方频道",
@@ -1108,7 +1113,7 @@
     {
       "group": "湖南地方频道",
       "name": "湖南国际",
-      "candidates": 12
+      "candidates": 11
     },
     {
       "group": "湖南地方频道",
@@ -1118,21 +1123,16 @@
     {
       "group": "湖南地方频道",
       "name": "长沙政法",
-      "candidates": 5
+      "candidates": 3
     },
     {
       "group": "湖南地方频道",
       "name": "长沙新闻",
-      "candidates": 6
+      "candidates": 5
     },
     {
       "group": "湖南地方频道",
       "name": "长沙新闻综合",
-      "candidates": 1
-    },
-    {
-      "group": "湖南地方频道",
-      "name": "株洲综合",
       "candidates": 1
     },
     {
@@ -1147,38 +1147,13 @@
     },
     {
       "group": "湖南地方频道",
-      "name": "岳阳公共",
-      "candidates": 1
-    },
-    {
-      "group": "湖南地方频道",
-      "name": "常德综合",
-      "candidates": 1
-    },
-    {
-      "group": "湖南地方频道",
-      "name": "张家界1台",
-      "candidates": 1
-    },
-    {
-      "group": "湖南地方频道",
-      "name": "张家界2台",
-      "candidates": 2
-    },
-    {
-      "group": "湖南地方频道",
-      "name": "郴州综合",
-      "candidates": 2
-    },
-    {
-      "group": "湖南地方频道",
       "name": "娄底综合",
       "candidates": 1
     },
     {
       "group": "湖南地方频道",
       "name": "湖南爱晚",
-      "candidates": 15
+      "candidates": 14
     },
     {
       "group": "体育频道",
@@ -1213,22 +1188,22 @@
     {
       "group": "体育频道",
       "name": "JSPORTS1HD",
-      "candidates": 1
+      "candidates": 2
     },
     {
       "group": "体育频道",
       "name": "JSPORTS2HD",
-      "candidates": 1
+      "candidates": 2
     },
     {
       "group": "体育频道",
       "name": "JSPORTS3HD",
-      "candidates": 1
+      "candidates": 2
     },
     {
       "group": "体育频道",
       "name": "JSPORTS4HD",
-      "candidates": 1
+      "candidates": 2
     },
     {
       "group": "体育频道",
@@ -1243,7 +1218,7 @@
     {
       "group": "体育频道",
       "name": "TRACEURBAN",
-      "candidates": 15
+      "candidates": 14
     },
     {
       "group": "体育频道",
@@ -1329,6 +1304,11 @@
       "group": "影视频道",
       "name": "IHOT爱都市",
       "candidates": 1
+    },
+    {
+      "group": "影视频道",
+      "name": "IHOT爱院线",
+      "candidates": 2
     },
     {
       "group": "影视频道",
@@ -1468,7 +1448,7 @@
     {
       "group": "影视频道",
       "name": "中华特产",
-      "candidates": 4
+      "candidates": 5
     },
     {
       "group": "影视频道",
@@ -1522,8 +1502,18 @@
     },
     {
       "group": "影视频道",
+      "name": "平湖民生休闲",
+      "candidates": 3
+    },
+    {
+      "group": "影视频道",
       "name": "幸福空间居家台",
       "candidates": 6
+    },
+    {
+      "group": "影视频道",
+      "name": "开化国家公园",
+      "candidates": 4
     },
     {
       "group": "影视频道",
@@ -1533,7 +1523,7 @@
     {
       "group": "影视频道",
       "name": "新片放映厅",
-      "candidates": 5
+      "candidates": 6
     },
     {
       "group": "影视频道",
@@ -1608,7 +1598,7 @@
     {
       "group": "影视频道",
       "name": "财富天下",
-      "candidates": 9
+      "candidates": 10
     },
     {
       "group": "影视频道",
@@ -1657,8 +1647,13 @@
     },
     {
       "group": "少儿频道",
+      "name": "新动漫",
+      "candidates": 12
+    },
+    {
+      "group": "少儿频道",
       "name": "淘BABY",
-      "candidates": 2
+      "candidates": 1
     },
     {
       "group": "少儿频道",
@@ -1673,11 +1668,6 @@
     {
       "group": "纪实频道",
       "name": "1950他们正年轻",
-      "candidates": 1
-    },
-    {
-      "group": "纪实频道",
-      "name": "Animal Planet SD",
       "candidates": 1
     },
     {
@@ -1703,31 +1693,21 @@
     {
       "group": "纪实频道",
       "name": "Discovery",
-      "candidates": 7
+      "candidates": 6
     },
     {
       "group": "纪实频道",
-      "name": "Discovery Family Channel SD",
-      "candidates": 1
+      "name": "Discovery Channel",
+      "candidates": 6
     },
     {
       "group": "纪实频道",
       "name": "Discovery Kids Tamil",
-      "candidates": 2
+      "candidates": 3
     },
     {
       "group": "纪实频道",
       "name": "Discovery Life",
-      "candidates": 2
-    },
-    {
-      "group": "纪实频道",
-      "name": "Discovery Life SD",
-      "candidates": 1
-    },
-    {
-      "group": "纪实频道",
-      "name": "Discovery SD",
       "candidates": 1
     },
     {
@@ -1748,7 +1728,7 @@
     {
       "group": "纪实频道",
       "name": "Discovery World Tamil",
-      "candidates": 2
+      "candidates": 3
     },
     {
       "group": "纪实频道",
@@ -1772,13 +1752,13 @@
     },
     {
       "group": "纪实频道",
-      "name": "History SD",
+      "name": "History Channel",
       "candidates": 1
     },
     {
       "group": "纪实频道",
       "name": "History Tamil",
-      "candidates": 2
+      "candidates": 3
     },
     {
       "group": "纪实频道",
@@ -1792,8 +1772,8 @@
     },
     {
       "group": "纪实频道",
-      "name": "Investigation Discovery SD",
-      "candidates": 1
+      "name": "Investigation Discovery",
+      "candidates": 2
     },
     {
       "group": "纪实频道",
@@ -1812,23 +1792,13 @@
     },
     {
       "group": "纪实频道",
-      "name": "Nat Geo WILD SD",
-      "candidates": 1
-    },
-    {
-      "group": "纪实频道",
       "name": "National Geographic",
-      "candidates": 4
+      "candidates": 3
     },
     {
       "group": "纪实频道",
       "name": "National Geographic Japan",
       "candidates": 4
-    },
-    {
-      "group": "纪实频道",
-      "name": "National Geographic SD",
-      "candidates": 1
     },
     {
       "group": "纪实频道",
@@ -1952,6 +1922,11 @@
     },
     {
       "group": "纪实频道",
+      "name": "全纪实",
+      "candidates": 1
+    },
+    {
+      "group": "纪实频道",
       "name": "冰血长津湖",
       "candidates": 1
     },
@@ -2003,7 +1978,7 @@
     {
       "group": "纪实频道",
       "name": "探索家庭健康",
-      "candidates": 5
+      "candidates": 4
     },
     {
       "group": "纪实频道",
@@ -2103,7 +2078,7 @@
     {
       "group": "纪实频道",
       "name": "纪实人文",
-      "candidates": 7
+      "candidates": 6
     },
     {
       "group": "纪实频道",
@@ -2128,11 +2103,6 @@
     {
       "group": "纪实频道",
       "name": "通化县",
-      "candidates": 1
-    },
-    {
-      "group": "纪实频道",
-      "name": "金鹰纪实频道",
       "candidates": 1
     },
     {
@@ -2323,12 +2293,12 @@
     {
       "group": "娱乐频道",
       "name": "无锡娱乐频道 [720P] [720P] [720P] [720P]",
-      "candidates": 3
+      "candidates": 1
     },
     {
       "group": "娱乐频道",
       "name": "最强综艺趴",
-      "candidates": 2
+      "candidates": 3
     },
     {
       "group": "娱乐频道",
@@ -2344,6 +2314,11 @@
       "group": "娱乐频道",
       "name": "淮安影院娱乐",
       "candidates": 2
+    },
+    {
+      "group": "娱乐频道",
+      "name": "湖州文化娱乐频道[1280*720]",
+      "candidates": 1
     },
     {
       "group": "娱乐频道",
@@ -2421,6 +2396,11 @@
       "candidates": 3
     },
     {
+      "group": "生活频道",
+      "name": "龙游生活娱乐",
+      "candidates": 3
+    },
+    {
       "group": "新闻频道",
       "name": "218 News",
       "candidates": 1
@@ -2458,7 +2438,12 @@
     {
       "group": "新闻频道",
       "name": "Asianet News",
-      "candidates": 2
+      "candidates": 3
+    },
+    {
+      "group": "新闻频道",
+      "name": "Atlanta News First",
+      "candidates": 1
     },
     {
       "group": "新闻频道",
@@ -2478,11 +2463,6 @@
     {
       "group": "新闻频道",
       "name": "BBC NEWS(125)",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
-      "name": "BBC World News HD SD",
       "candidates": 1
     },
     {
@@ -2593,12 +2573,7 @@
     {
       "group": "新闻频道",
       "name": "ESPNEWS",
-      "candidates": 4
-    },
-    {
-      "group": "新闻频道",
-      "name": "ESPNews SD",
-      "candidates": 1
+      "candidates": 3
     },
     {
       "group": "新闻频道",
@@ -2623,11 +2598,6 @@
     {
       "group": "新闻频道",
       "name": "Fox News Channel",
-      "candidates": 2
-    },
-    {
-      "group": "新闻频道",
-      "name": "FOX News Channel SD",
       "candidates": 1
     },
     {
@@ -2717,13 +2687,18 @@
     },
     {
       "group": "新闻频道",
+      "name": "News 1 India",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
       "name": "News 12 New York",
       "candidates": 1
     },
     {
       "group": "新闻频道",
       "name": "News 18 Tamil",
-      "candidates": 2
+      "candidates": 3
     },
     {
       "group": "新闻频道",
@@ -2742,11 +2717,6 @@
     },
     {
       "group": "新闻频道",
-      "name": "Newsmax TV SD",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
       "name": "NHK新闻資訊台",
       "candidates": 1
     },
@@ -2757,6 +2727,11 @@
     },
     {
       "group": "新闻频道",
+      "name": "Republic TV Bharat",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
       "name": "Reuters",
       "candidates": 1
     },
@@ -2764,11 +2739,6 @@
       "group": "新闻频道",
       "name": "RT RU",
       "candidates": 1
-    },
-    {
-      "group": "新闻频道",
-      "name": "Scripps News",
-      "candidates": 2
     },
     {
       "group": "新闻频道",
@@ -2812,12 +2782,12 @@
     },
     {
       "group": "新闻频道",
-      "name": "USA Today",
+      "name": "TVB新闻台",
       "candidates": 1
     },
     {
       "group": "新闻频道",
-      "name": "WBTV News 3",
+      "name": "USA Today",
       "candidates": 1
     },
     {
@@ -2829,11 +2799,6 @@
       "group": "新闻频道",
       "name": "Weather News",
       "candidates": 4
-    },
-    {
-      "group": "新闻频道",
-      "name": "Weathernation",
-      "candidates": 1
     },
     {
       "group": "新闻频道",
@@ -2863,6 +2828,11 @@
     {
       "group": "新闻频道",
       "name": "万州新闻综合[1024*576]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "上虞新闻",
       "candidates": 1
     },
     {
@@ -2907,6 +2877,11 @@
     },
     {
       "group": "新闻频道",
+      "name": "余姚新闻",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
       "name": "佳木斯新闻综合频道[1920*1080]",
       "candidates": 1
     },
@@ -2928,11 +2903,21 @@
     {
       "group": "新闻频道",
       "name": "公共新闻频道",
-      "candidates": 2
+      "candidates": 3
     },
     {
       "group": "新闻频道",
       "name": "六合新闻综合",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "兰溪新闻",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "兰溪新闻综合频道 [720P] [720P] [720P] [720P]",
       "candidates": 1
     },
     {
@@ -2968,6 +2953,11 @@
     {
       "group": "新闻频道",
       "name": "句容新闻综合频道[1024*576]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "台州新闻综合频道[1920*1080]",
       "candidates": 1
     },
     {
@@ -3037,12 +3027,17 @@
     },
     {
       "group": "新闻频道",
-      "name": "岳阳新闻",
+      "name": "岳阳新闻综合广播[0*0]",
       "candidates": 1
     },
     {
       "group": "新闻频道",
-      "name": "岳阳新闻综合广播[0*0]",
+      "name": "嵊州新闻",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "嵊州新闻综合频道 [720P] [720P] [720P] [720P]",
       "candidates": 1
     },
     {
@@ -3067,22 +3062,27 @@
     },
     {
       "group": "新闻频道",
-      "name": "常州武进新闻",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
-      "name": "常德新闻",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
       "name": "平凉新闻综合[720*407]",
       "candidates": 1
     },
     {
       "group": "新闻频道",
+      "name": "平湖新闻",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "平湖新闻综合频道 [720P] [720P] [720P] [720P]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
       "name": "广元新闻综合广播[960*540]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "庆元新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
       "candidates": 1
     },
     {
@@ -3097,17 +3097,7 @@
     },
     {
       "group": "新闻频道",
-      "name": "张家界新闻",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
       "name": "德州新闻HD",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
-      "name": "怀化新闻",
       "candidates": 1
     },
     {
@@ -3123,6 +3113,11 @@
     {
       "group": "新闻频道",
       "name": "掏掏新闻",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "新昌新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
       "candidates": 1
     },
     {
@@ -3262,22 +3257,17 @@
     },
     {
       "group": "新闻频道",
+      "name": "永嘉新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
       "name": "永城新闻 [1080P] [1080P] [1080P] [1080P]",
       "candidates": 1
     },
     {
       "group": "新闻频道",
       "name": "永城新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
-      "name": "永州新闻",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
-      "name": "永州新闻综合",
       "candidates": 1
     },
     {
@@ -3382,12 +3372,17 @@
     },
     {
       "group": "新闻频道",
-      "name": "湘潭新闻综合频道[1280*720]",
+      "name": "湖州新闻综合频道[1280*720]",
       "candidates": 1
     },
     {
       "group": "新闻频道",
-      "name": "湘西新闻",
+      "name": "湖州新闻综合频道[1920*1080]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "湘潭新闻综合频道[1280*720]",
       "candidates": 1
     },
     {
@@ -3452,7 +3447,17 @@
     },
     {
       "group": "新闻频道",
+      "name": "绍兴新闻综合频道[1920*1080]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
       "name": "绩溪新闻综合[1024*576]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "缙云新闻综合频道 [720P] [720P] [720P] [720P]",
       "candidates": 1
     },
     {
@@ -3472,12 +3477,27 @@
     },
     {
       "group": "新闻频道",
+      "name": "菏泽新闻综合频道[1280*720]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "萧山新闻",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
       "name": "衡水新闻综合频道[1920*1080]",
       "candidates": 1
     },
     {
       "group": "新闻频道",
       "name": "西青新闻综合",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "诸暨新闻",
       "candidates": 1
     },
     {
@@ -3512,11 +3532,6 @@
     },
     {
       "group": "新闻频道",
-      "name": "郴州新闻",
-      "candidates": 1
-    },
-    {
-      "group": "新闻频道",
       "name": "郴州新闻综合",
       "candidates": 1
     },
@@ -3543,6 +3558,11 @@
     {
       "group": "新闻频道",
       "name": "长治新闻综合广播(幸福广播) FM94.3[0*0]",
+      "candidates": 1
+    },
+    {
+      "group": "新闻频道",
+      "name": "阜南新闻综合[1920*1080]",
       "candidates": 1
     },
     {
@@ -3647,11 +3667,6 @@
     },
     {
       "group": "财经频道",
-      "name": "Bloomberg TV SD",
-      "candidates": 1
-    },
-    {
-      "group": "财经频道",
       "name": "Bloomberg TV+",
       "candidates": 2
     },
@@ -3663,11 +3678,6 @@
     {
       "group": "财经频道",
       "name": "BNN Bloomberg CA",
-      "candidates": 1
-    },
-    {
-      "group": "财经频道",
-      "name": "CNBC SD",
       "candidates": 1
     },
     {
@@ -3941,11 +3951,6 @@
       "candidates": 1
     },
     {
-      "group": "美国频道",
-      "name": "Lifetime",
-      "candidates": 7
-    },
-    {
       "group": "韩国频道",
       "name": "ARIRANG阿里郎频道",
       "candidates": 8
@@ -4087,11 +4092,6 @@
     },
     {
       "group": "测试频道",
-      "name": "ADULT 7/24 | AMATOR CLUB",
-      "candidates": 1
-    },
-    {
-      "group": "测试频道",
       "name": "ADULT 7/24 | BLACKED",
       "candidates": 1
     },
@@ -4107,27 +4107,12 @@
     },
     {
       "group": "测试频道",
-      "name": "ADULT 7/24 | EVA DE VİL 5",
-      "candidates": 1
-    },
-    {
-      "group": "测试频道",
       "name": "ADULT 7/24 | EVA DE VİL 7",
       "candidates": 1
     },
     {
       "group": "测试频道",
-      "name": "ADULT 7/24 | MILFTY 4",
-      "candidates": 1
-    },
-    {
-      "group": "测试频道",
       "name": "ADULT 7/24 | MOFOS XX",
-      "candidates": 1
-    },
-    {
-      "group": "测试频道",
-      "name": "ADULT 7/24 | NATURAL 2",
       "candidates": 1
     },
     {
@@ -4157,7 +4142,7 @@
     },
     {
       "group": "测试频道",
-      "name": "ADULT 7/24 | PORNSTAR MELENA",
+      "name": "ADULT 7/24 | PORNSTAR REBECCA STİLLES",
       "candidates": 1
     },
     {
@@ -4192,6 +4177,11 @@
     },
     {
       "group": "测试频道",
+      "name": "ADULT 7/24 | SECRET WHİSPER 8",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
       "name": "ADULT 7/24 | SECRET WHİSPER 9",
       "candidates": 1
     },
@@ -4202,17 +4192,17 @@
     },
     {
       "group": "测试频道",
+      "name": "ADULT 7/24 | SEDUCTIVE 5",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
       "name": "ADULT 7/24 | SEDUCTIVE 8",
       "candidates": 1
     },
     {
       "group": "测试频道",
       "name": "ADULT 7/24 | SEDUCTIVE 10",
-      "candidates": 1
-    },
-    {
-      "group": "测试频道",
-      "name": "ADULT 7/24 | SUPREME RESOLUTION 2",
       "candidates": 1
     },
     {
@@ -4737,22 +4727,12 @@
     },
     {
       "group": "测试频道",
-      "name": "HOT",
-      "candidates": 1
-    },
-    {
-      "group": "测试频道",
       "name": "IBiZaTV(125仅限台湾)",
       "candidates": 1
     },
     {
       "group": "测试频道",
       "name": "Meiden van Holland",
-      "candidates": 1
-    },
-    {
-      "group": "测试频道",
-      "name": "Oldtimer",
       "candidates": 1
     },
     {
@@ -4788,6 +4768,11 @@
     {
       "group": "测试频道",
       "name": "PORNBOX 7",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "Pornbox - My Dirty Hobby",
       "candidates": 1
     },
     {
@@ -4992,7 +4977,52 @@
     },
     {
       "group": "测试频道",
-      "name": "X4 | A Girls Knows",
+      "name": "X4 | Asian",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | BigTittyGothEgg",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Cherie DeVille",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Cum Swapping Sis",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Ebony",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Eliza Ibarra",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Elsa Jean",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Emily Willis",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Emma Fiore",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Eva Lovia",
       "candidates": 1
     },
     {
@@ -5008,6 +5038,11 @@
     {
       "group": "测试频道",
       "name": "X4 | Msbreewc",
+      "candidates": 1
+    },
+    {
+      "group": "测试频道",
+      "name": "X4 | Pure Pleasure",
       "candidates": 1
     },
     {
@@ -5028,11 +5063,6 @@
     {
       "group": "测试频道",
       "name": "X4 | Team Skeet",
-      "candidates": 1
-    },
-    {
-      "group": "测试频道",
-      "name": "X4 | Tiktok",
       "candidates": 1
     },
     {
@@ -5156,8 +5186,9 @@
       "candidates": 1
     }
   ],
-  "missing_count": 950,
+  "missing_count": 956,
   "single_line_channels": [
+    "CETV-3",
     "CCTV-中学生",
     "中国交通",
     "中国电影频道",
@@ -5173,7 +5204,7 @@
     "now体育6",
     "now体育7",
     "now体育Plus",
-    "TVB J2",
+    "Now爆谷台",
     "TVB SUPER FREE",
     "TVB 生活台",
     "TVB 識嘆台",
@@ -5187,17 +5218,16 @@
     "无线财经",
     "香港佛陀",
     "台视新闻台",
+    "台视综合台",
     "台视财经",
     "民视影剧",
     "民视旅游台",
     "公视2",
-    "公视台语台",
     "公视戏剧",
     "TVBS精采台",
     "三立台湾台",
     "三立综合台",
     "东森戏剧台",
-    "八大戏剧台",
     "八大娱乐台",
     "MOMOTV",
     "东森幼幼",
@@ -5217,7 +5247,6 @@
     "寰宇财经",
     "影迷数位电影",
     "爱尔达影剧",
-    "纬来体育",
     "纬来日本",
     "纬来日本台",
     "纬来综合",
@@ -5227,16 +5256,17 @@
     "靖天卡通",
     "靖天卡通台",
     "靖天映画",
-    "靖天电影",
+    "靖天综合",
+    "靖天综合台",
     "靖天资讯台",
     "靖洋戏剧台",
     "非凡新闻台",
-    "龙华卡通",
     "龙祥时代",
     "澳视葡文",
     "河北4K",
     "苏州4K频道",
     "4k Travel",
+    "广东4K",
     "深圳财经生活",
     "珠海1",
     "汕头文旅",
@@ -5249,17 +5279,24 @@
     "东莞综合",
     "中山综合",
     "湛江新闻综合",
+    "茂名综合",
     "揭阳生活",
     "云浮综合",
-    "广东移动",
+    "岭南戏曲",
     "东方影视",
     "上海新闻",
     "上海纪实",
     "东方财经",
+    "江苏新闻",
     "江苏城市",
+    "江苏城市频道",
+    "江苏综艺",
     "江苏影视",
+    "江苏影视频道",
+    "江苏体育休闲",
     "南京教科",
     "南京教育科技",
+    "南京生活",
     "徐州公共",
     "徐州文艺影视",
     "徐州经济生活",
@@ -5267,15 +5304,12 @@
     "苏州新闻综合",
     "苏州生活资讯",
     "苏州电影娱乐",
-    "吴江新闻综合",
-    "宜兴新闻综合",
     "江苏公共新闻",
     "湖南电视剧",
     "湖南教育",
     "beIN SPORTS 1",
     "GAORASPORTSHD",
     "四海钓鱼",
-    "IHOT爱院线",
     "IPTV野外",
     "NewTV军旅剧场",
     "NewTV古装剧场",
@@ -5287,15 +5321,16 @@
     "城市剧场",
     "家庭理财",
     "峨眉电影",
+    "新视觉",
     "星影",
     "欧美影院",
     "武侠剧场",
     "精品剧场",
     "聚鲨环球精选",
     "资讯频道",
+    "优漫卡通",
     "动画",
     "少儿动漫",
-    "新动漫",
     "梦工厂动漫",
     "Animal Planet (Eng)",
     "Asia Food Network",
@@ -5303,16 +5338,12 @@
     "BBC Earth Lifestyle",
     "CI",
     "Curiosity Explora",
-    "Discovery Channel",
     "Discovery SCI",
-    "History Channel",
-    "Investigation Discovery",
     "RT Doc-Русский（俄语纪录）",
     "RT Documentary（英语纪录）",
     "上海新纪实",
     "上海新纪实频道[1920*1080]",
     "亚洲旅游 TLC Asia",
-    "全纪实",
     "兵团五师双河影",
     "国家地理",
     "奎屯汉语",
@@ -5335,7 +5366,6 @@
     "武城综艺影视 [1080P] [1080P] [1080P]",
     "泰州影视娱乐",
     "泰州影视娱乐频道[1920*1080]",
-    "湖州文化娱乐频道[1280*720]",
     "苏州电影娱乐信息",
     "苏州电影娱乐频道[1280*720]",
     "韩国综艺",
@@ -5350,16 +5380,16 @@
     "ABC News Australia",
     "ABC News Live",
     "AccuWeather",
-    "Atlanta News First",
     "Awaaz India",
     "BBC World News",
     "BTV新闻 [1080P] [1080P] [1080P] [1080P]",
+    "CBC News",
     "CBC News Network",
     "CBS HD",
     "CBS News 24/7",
-    "CBS News Detroit",
+    "CBS News Colorado",
+    "CBS News Philadelphia",
     "CBSN HD",
-    "CGNT 新闻频道",
     "CNN backup",
     "DW (Deutsch)",
     "Euronews Español",
@@ -5370,39 +5400,35 @@
     "India Today",
     "iNews 互動新闻台",
     "NBC News NOW",
-    "News 1 India",
     "News 24 Balkan",
     "Newsmax",
     "NEWSMAX2",
     "Newsmax TV",
     "NewsWorld (ニュース／報道)",
     "NHK Premium",
-    "NHK World",
     "One America News",
-    "Republic TV Bharat",
     "RT News",
     "RT News（英语国际）",
     "SABC News",
     "Sadhna Prime News",
+    "Scripps News",
     "Spectrum News+",
     "TRT World",
-    "TVB新闻台",
+    "WBTV News 3",
     "Weather SPY",
+    "Weathernation",
     "Wion",
     "WionNews",
-    "上虞新闻",
     "上饶新闻综合频道[1920*1080]",
     "东明新闻综合 [720P] [720P] [720P]",
     "东阳新闻 [720P] [720P] [720P]",
     "中国蓝新闻台 [1080P] [1080P] [1080P] [1080P]",
     "临朐新闻综合 [1080P] [1080P] [1080P]",
     "临潭新闻综合[1920*1080]",
+    "丽水新闻综合频道[1920*1080]",
     "井研新闻综合",
     "任城新闻综合 [1080P] [1080P] [1080P]",
     "伊拉克 Sharqiya News",
-    "余姚新闻",
-    "兰溪新闻",
-    "兰溪新闻综合频道 [720P] [720P] [720P] [720P]",
     "内江新闻综合频道[1280*720]",
     "凌云新闻综合[1920*1080]",
     "包头新闻综合频道[1920*1080]",
@@ -5410,29 +5436,22 @@
     "半岛新闻",
     "博山新闻 [720P] [720P] [720P]",
     "台儿庄新闻综合 [1080P] [1080P] [1080P]",
-    "台州新闻综合频道[1920*1080]",
     "周口新闻综合频道[1920*1080]",
+    "嘉兴新闻综合频道[1920*1080]",
     "天全新闻频道 [720P] [720P] [720P]",
     "安庆新闻综合[1280*720]",
     "定陶新闻 [720P] [720P] [720P]",
     "宝鸡经济资讯频道[1920*1080]",
-    "嵊州新闻",
-    "嵊州新闻综合频道 [720P] [720P] [720P] [720P]",
     "平度新闻综合 [1080P] [1080P] [1080P]",
-    "平湖新闻",
-    "平湖新闻综合频道 [720P] [720P] [720P] [720P]",
     "广德新闻 [1080P] [1080P] [1080P]",
     "广德新闻综合[1920*1080]",
-    "庆元新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
     "延安新闻综合频道[1280*720]",
     "张掖新闻综合[1920*1080]",
     "徐州新闻",
     "新余新闻综合频道[1920*1080]",
-    "新昌新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
     "新闻频道",
     "晋城新闻",
     "来宾新闻荟萃[1920*1080]",
-    "永嘉新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
     "泗洪新闻综合",
     "泰国 ASTV News 1",
     "泾县新闻 [1080P] [1080P] [1080P]",
@@ -5444,24 +5463,20 @@
     "淮北矿业新闻综合[1920*1080]",
     "渑池新闻综合 [2160P/HEVC] [HEVC] [2160P/HEVC]",
     "温州新闻综合频道[1280*720]",
-    "湖州新闻综合频道[1280*720]",
-    "湖州新闻综合频道[1920*1080]",
+    "温州新闻综合频道[1920*1080]",
     "溧阳新闻",
     "溧阳新闻综合",
     "滨海新闻",
-    "绍兴新闻综合频道[1920*1080]",
     "绥化新闻综合频道[1920*1080]",
-    "缙云新闻综合频道 [720P] [720P] [720P] [720P]",
+    "舟山新闻综合频道[1920*1080]",
     "英国BBC新闻 美国版",
-    "菏泽新闻综合频道[1280*720]",
-    "萧山新闻",
     "薛城新闻综合 [1080P] [1080P] [1080P]",
-    "诸暨新闻",
+    "衢州新闻综合频道[1920*1080]",
     "邵武新闻综合[1920*1080]",
+    "金华新闻综合频道[1920*1080]",
     "锦州新闻综合频道[1920*1080]",
     "镇江新闻综合频道",
     "长清新闻 [1080P] [1080P] [1080P]",
-    "阜南新闻综合[1920*1080]",
     "阳信新闻综合 [720P] [720P] [720P]",
     "青县新闻综合频道[1920*1080]",
     "鱼台新闻 [1080P] [1080P] [1080P]",
@@ -5491,9 +5506,8 @@
     "DREAMWORKS",
     "FOXHD",
     "HGTV",
+    "Lifetime",
     "Paramount Network",
-    "TLC旅游生活",
-    "BBC Lifestyle",
     "Sky News Weather",
     "CGN中文台",
     "KBS",
@@ -5549,6 +5563,7 @@
     "ADULT 6",
     "ADULT 7",
     "ADULT 7/24 | AFTER SCHOOL",
+    "ADULT 7/24 | AMATOR CLUB",
     "ADULT 7/24 | ANİSYİA 1",
     "ADULT 7/24 | ANİSYİA 2",
     "ADULT 7/24 | BABES 1",
@@ -5586,6 +5601,7 @@
     "ADULT 7/24 | EVA DE VİL 2",
     "ADULT 7/24 | EVA DE VİL 3",
     "ADULT 7/24 | EVA DE VİL 4",
+    "ADULT 7/24 | EVA DE VİL 5",
     "ADULT 7/24 | EVA DE VİL 6",
     "ADULT 7/24 | EVA DE VİL 8",
     "ADULT 7/24 | EVA DE VİL 9",
@@ -5606,6 +5622,7 @@
     "ADULT 7/24 | MILFTY 1",
     "ADULT 7/24 | MILFTY 2",
     "ADULT 7/24 | MILFTY 3",
+    "ADULT 7/24 | MILFTY 4",
     "ADULT 7/24 | MOM DRİPS 1",
     "ADULT 7/24 | MOM DRİPS 2",
     "ADULT 7/24 | MOM SHOT",
@@ -5615,6 +5632,7 @@
     "ADULT 7/24 | MYLF X TEAM SKEET 1",
     "ADULT 7/24 | MYLF X TEAM SKEET 2",
     "ADULT 7/24 | NATURAL 1",
+    "ADULT 7/24 | NATURAL 2",
     "ADULT 7/24 | NATURAL 3",
     "ADULT 7/24 | NATURAL 4",
     "ADULT 7/24 | PORN HOUSE 1",
@@ -5634,9 +5652,9 @@
     "ADULT 7/24 | PORNSTAR JASMINE JAE",
     "ADULT 7/24 | PORNSTAR JESSA RHODES",
     "ADULT 7/24 | PORNSTAR MADISON IVY",
+    "ADULT 7/24 | PORNSTAR MELENA",
     "ADULT 7/24 | PORNSTAR MIA MALKOVA",
     "ADULT 7/24 | PORNSTAR PETA JENSEN",
-    "ADULT 7/24 | PORNSTAR REBECCA STİLLES",
     "ADULT 7/24 | PORNSTAR SARAH VANDELLA",
     "ADULT 7/24 | PORNSTAR SUSY GALA",
     "ADULT 7/24 | POV 1",
@@ -5648,17 +5666,16 @@
     "ADULT 7/24 | REALITY KINGS 3",
     "ADULT 7/24 | REALITY KINGS 4",
     "ADULT 7/24 | SECRET WHİSPER 3",
-    "ADULT 7/24 | SECRET WHİSPER 8",
     "ADULT 7/24 | SEDUCTIVE 1",
     "ADULT 7/24 | SEDUCTIVE 2",
     "ADULT 7/24 | SEDUCTIVE 3",
     "ADULT 7/24 | SEDUCTIVE 4",
-    "ADULT 7/24 | SEDUCTIVE 5",
     "ADULT 7/24 | SEDUCTIVE 6",
     "ADULT 7/24 | SEDUCTIVE 7",
     "ADULT 7/24 | SEDUCTIVE 9",
     "ADULT 7/24 | SEX ART",
     "ADULT 7/24 | SUPREME RESOLUTION 1",
+    "ADULT 7/24 | SUPREME RESOLUTION 2",
     "ADULT 7/24 | SUPREME RESOLUTION 3",
     "ADULT 7/24 | SUPREME RESOLUTION 4",
     "ADULT 7/24 | TEEN ANAL 1",
@@ -5864,6 +5881,7 @@
     "Hard X",
     "Hitzefrei",
     "Holed",
+    "HOT",
     "Hot and Mean",
     "Hot Guys Fuck",
     "Hot Pleasure",
@@ -5888,6 +5906,7 @@
     "Naughty America",
     "NIGHT TV",
     "Nubiles",
+    "Oldtimer",
     "OX-AX",
     "Passie XXX",
     "PassionXXX",
@@ -5965,7 +5984,6 @@
     "Pornbox - Mom Teach Sex",
     "Pornbox - Must Not Fap",
     "Pornbox - My 18 Teens",
-    "Pornbox - My Dirty Hobby",
     "Pornbox - My Family Pies",
     "Pornbox - My Life In Miami",
     "Pornbox - My Pervy Family",
@@ -6035,6 +6053,7 @@
     "White Boxxx",
     "Wicked",
     "X4 | 404HotFound",
+    "X4 | A Girls Knows",
     "X4 | Abella Danger",
     "X4 | Adria Rae",
     "X4 | Adriana Chechik",
@@ -6060,7 +6079,6 @@
     "X4 | Anny Walker",
     "X4 | Aria Lee",
     "X4 | ASGmax",
-    "X4 | Asian",
     "X4 | Athena Faris",
     "X4 | Aunt Judys XXX",
     "X4 | Autumn Falls",
@@ -6075,7 +6093,6 @@
     "X4 | BFFs",
     "X4 | Big Ass",
     "X4 | Big Boobs",
-    "X4 | BigTittyGothEgg",
     "X4 | Black Money",
     "X4 | Blacks On Boys",
     "X4 | Blair Williams",
@@ -6097,7 +6114,6 @@
     "X4 | Carla Cute",
     "X4 | Casting",
     "X4 | Casting Couch",
-    "X4 | Cherie DeVille",
     "X4 | Chessie Rae",
     "X4 | Chole Temple",
     "X4 | Chuck Hunter",
@@ -6112,7 +6128,6 @@
     "X4 | Cuckold",
     "X4 | Cum4K",
     "X4 | Cum in Mouth",
-    "X4 | Cum Swapping Sis",
     "X4 | Cumshot",
     "X4 | Cutie Kim",
     "X4 | Czech Soles",
@@ -6130,20 +6145,14 @@
     "X4 | Dillion Harper",
     "X4 | Doghouse Digital",
     "X4 | Double Penetration",
-    "X4 | Ebony",
     "X4 | Egon Kowalski",
-    "X4 | Eliza Ibarra",
     "X4 | Elle Lee",
     "X4 | Elly Clutch",
-    "X4 | Elsa Jean",
     "X4 | Ema Karter",
     "X4 | Emanuelly Raquel",
-    "X4 | Emily Willis",
-    "X4 | Emma Fiore",
     "X4 | Emma Hix",
     "X4 | Estter Muniz",
     "X4 | Eva Elfie",
-    "X4 | Eva Lovia",
     "X4 | Exotic4K",
     "X4 | Family Dick",
     "X4 | Family Hookups",
@@ -6312,7 +6321,6 @@
     "X4 | Public",
     "X4 | Puffy Pink",
     "X4 | Pure Mature",
-    "X4 | Pure Pleasure",
     "X4 | Pussy Eating",
     "X4 | Pussy Licking",
     "X4 | QesasTop",
@@ -6360,6 +6368,7 @@
     "X4 | Thelexisstar",
     "X4 | Threesome",
     "X4 | Thundercock",
+    "X4 | Tiktok",
     "X4 | Tiny 4K",
     "X4 | Tonights Girlfriend",
     "X4 | Tru Kait",
@@ -6405,7 +6414,7 @@
     "白佩瑤 豐滿學生熱衷按摩性愛",
     "豐滿女大生愛麗絲实習後被操翻"
   ],
-  "single_line_count": 1246,
+  "single_line_count": 1225,
   "source_stats": [
     {
       "source": "https://raw.githubusercontent.com/jinzhe333/huashijie-share/main/huashijie.m3u",
@@ -6420,7 +6429,7 @@
     {
       "source": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "ok": true,
-      "channels": 66
+      "channels": 57
     },
     {
       "source": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
@@ -6470,22 +6479,22 @@
     {
       "source": "https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
       "ok": true,
-      "channels": 643
+      "channels": 637
     },
     {
       "source": "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u8",
       "ok": true,
-      "channels": 148
+      "channels": 151
     },
     {
       "source": "https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/Internet_iTV.m3u",
       "ok": true,
-      "channels": 292
+      "channels": 272
     },
     {
       "source": "https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/LiTV.m3u",
       "ok": true,
-      "channels": 158
+      "channels": 148
     },
     {
       "source": "https://raw.githubusercontent.com/iTCoffe/Collect-iTV/main/KuTV.m3u",
@@ -6670,7 +6679,7 @@
     {
       "source": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/live.txt",
       "ok": true,
-      "channels": 510
+      "channels": 492
     },
     {
       "source": "https://raw.githubusercontent.com/Wirili/IPTV/main/live.txt",
@@ -6694,8 +6703,9 @@
     },
     {
       "source": "https://www.iyouhun.com/tv/zb",
-      "ok": true,
-      "channels": 1500
+      "ok": false,
+      "error": "The read operation timed out",
+      "channels": 0
     },
     {
       "source": "https://live.fanmingming.cn/tv/m3u/ipv6.m3u",
@@ -6745,12 +6755,12 @@
     {
       "source": "https://raw.githubusercontent.com/BuddyChewChew/buddylive-combined/main/combined_playlist.m3u",
       "ok": true,
-      "channels": 39
+      "channels": 0
     },
     {
       "source": "https://raw.githubusercontent.com/BuddyChewChew/fast-channels/main/roku/roku.m3u",
       "ok": true,
-      "channels": 17
+      "channels": 18
     },
     {
       "source": "https://raw.githubusercontent.com/atsushi444/iptv/main/%EF%BC%88D%E5%A3%B3%20%EF%BC%89General.txt",
@@ -6765,7 +6775,7 @@
     {
       "source": "https://raw.githubusercontent.com/atsushi444/adult/main/playlist.m3u",
       "ok": true,
-      "channels": 55
+      "channels": 48
     },
     {
       "source": "https://raw.githubusercontent.com/l64142139/tv/refs/heads/main/APTV.m3u",
@@ -6775,34 +6785,34 @@
     {
       "source": "https://raw.githubusercontent.com/tianze889/vbd/refs/heads/main/zbdsj0515.txt",
       "ok": true,
-      "channels": 2508
+      "channels": 2331
     }
   ],
   "fail_reasons": {
-    "<urlopen error timed out>": 4116,
-    "直链内容非媒体数据（疑似错误页）": 1189,
-    "403（可能 UA/Referer 不对或源站拦截）": 992,
-    "<urlopen error [Errno 111] Connection refused>": 944,
-    "The read operation timed out": 886,
-    "HTTP 404": 729,
-    "<urlopen error [Errno 101] Network is unreachable>": 585,
-    "清单内容异常（疑似错误页）": 367,
-    "HTTP 429": 353,
-    "HTTP 503": 311,
-    "DNS 解析失败: [Errno -2] Name or service not known": 302,
-    "HTTP 401": 166,
-    "分片内容非媒体数据": 157,
-    "timed out": 148,
-    "HTTP 567": 112,
-    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate ": 88,
-    "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls ": 83,
-    "HTTP 502": 72,
-    "HTTP 500": 63,
-    "DNS 解析失败: [Errno -5] No address associated with hostname": 43
+    "<urlopen error timed out>": 3850,
+    "403（可能 UA/Referer 不对或源站拦截）": 1037,
+    "直链内容非媒体数据（疑似错误页）": 912,
+    "<urlopen error [Errno 111] Connection refused>": 803,
+    "The read operation timed out": 768,
+    "HTTP 404": 732,
+    "<urlopen error [Errno 101] Network is unreachable>": 500,
+    "清单内容异常（疑似错误页）": 400,
+    "timed out": 353,
+    "HTTP 429": 341,
+    "HTTP 503": 302,
+    "DNS 解析失败: [Errno -2] Name or service not known": 256,
+    "HTTP 401": 153,
+    "分片内容非媒体数据": 152,
+    "DNS 解析失败: ": 120,
+    "HTTP 567": 109,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate ": 89,
+    "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls ": 82,
+    "HTTP 502": 59,
+    "HTTP 500": 48
   },
-  "total_channels": 1619,
-  "candidate_channels": 2569,
-  "total_lines": 3030,
+  "total_channels": 1582,
+  "candidate_channels": 2538,
+  "total_lines": 2971,
   "sources": [
     "https://raw.githubusercontent.com/jinzhe333/huashijie-share/main/huashijie.m3u",
     "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
@@ -6885,9 +6895,9 @@
   "keyword": "",
   "min_resolution": {
     "口径": "测通活线未已证低于720P；默认5线央卫10线；无活线保底不可测线",
-    "已证>=720P线": 2816,
-    "分辨率未知测通线": 214,
-    "已证低于720P去掉线": 2255
+    "已证>=720P线": 2746,
+    "分辨率未知测通线": 225,
+    "已证低于720P去掉线": 2142
   },
   "hd_channels": [
     {
@@ -7416,21 +7426,21 @@
       "group": "中央",
       "name": "CCTV-4 欧洲",
       "resolutions": [
-        "1280x720",
-        "?x?"
+        "1920x1080",
+        "1280x720"
       ],
       "status": [
         "ok",
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "中央",
       "name": "CCTV-4 美洲",
       "resolutions": [
+        "1920x1080",
         "1280x720",
-        "?x?",
         "?x?"
       ],
       "status": [
@@ -7438,7 +7448,7 @@
         "ok",
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "中央",
@@ -7477,10 +7487,10 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
         "1280x720",
         "1280x720",
-        "1280x720",
+        "?x?",
+        "?x?",
         "?x?",
         "1920x1080"
       ],
@@ -7508,12 +7518,10 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
         "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -7531,8 +7539,8 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "?x?",
-        "?x?",
+        "1920x1080",
+        "1920x1080",
         "?x?"
       ],
       "status": [
@@ -7555,9 +7563,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
+        "?x?",
         "?x?"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -7573,14 +7583,14 @@
       "group": "中央",
       "name": "CGTN俄语",
       "resolutions": [
-        "?x?",
+        "1920x1080",
         "?x?"
       ],
       "status": [
         "ok",
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "中央",
@@ -7621,9 +7631,13 @@
         "1280x720",
         "1280x720",
         "1280x720",
+        "?x?",
+        "?x?",
         "?x?"
       ],
       "status": [
+        "ok",
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -7638,11 +7652,9 @@
       "group": "中央",
       "name": "CETV-3",
       "resolutions": [
-        "1280x720",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": true
@@ -7653,11 +7665,11 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1920x1080",
         "1280x720",
         "1280x720",
         "1280x720",
-        "1280x720",
+        "?x?",
+        "?x?",
         "?x?",
         "?x?",
         "?x?"
@@ -7711,7 +7723,7 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -7770,8 +7782,8 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720",
+        "1920x1080",
+        "1920x1080",
         "1280x720",
         "?x?"
       ],
@@ -7795,16 +7807,10 @@
       "resolutions": [
         "1280x720",
         "1280x720",
-        "1280x720",
-        "1280x720",
-        "1280x720",
         "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
-        "ok",
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -7825,7 +7831,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -7854,7 +7860,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -7911,8 +7917,8 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720"
+        "1920x1080",
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -7969,8 +7975,8 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
-        "1280x720"
+        "1280x720",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -8021,8 +8027,8 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720",
+        "1920x1080",
+        "1920x1080",
         "?x?"
       ],
       "status": [
@@ -8160,9 +8166,9 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1280x720",
-        "1280x720",
-        "1280x720",
+        "?x?",
         "?x?"
       ],
       "status": [
@@ -8184,11 +8190,9 @@
       "name": "CETV早教",
       "resolutions": [
         "1920x1080",
-        "1280x720",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok"
       ],
@@ -8198,12 +8202,12 @@
       "group": "中央",
       "name": "中国交通",
       "resolutions": [
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "中央",
@@ -8398,17 +8402,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
-        "1280x720",
-        "1280x720",
         "?x?",
         "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
-        "ok",
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -8540,8 +8538,8 @@
       "name": "浙江卫视",
       "resolutions": [
         "3840x2160",
-        "3840x2160",
-        "3840x2160",
+        "1920x1080",
+        "1920x1080",
         "1920x1080",
         "1920x1080",
         "1920x1080",
@@ -8655,8 +8653,8 @@
       "group": "卫视",
       "name": "山东卫视",
       "resolutions": [
-        "1920x1080",
-        "1920x1080",
+        "3840x2160",
+        "3840x2160",
         "1920x1080",
         "1920x1080",
         "1920x1080",
@@ -8836,7 +8834,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
+        "?x?",
         "?x?",
         "?x?"
       ],
@@ -8858,7 +8856,7 @@
       "group": "卫视",
       "name": "四川卫视",
       "resolutions": [
-        "3840x2160",
+        "1920x1080",
         "1920x1080",
         "1920x1080",
         "1920x1080",
@@ -8950,9 +8948,9 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720",
-        "1280x720",
+        "1920x1080",
+        "?x?",
+        "?x?",
         "?x?",
         "?x?"
       ],
@@ -9039,7 +9037,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
+        "1920x1080",
         "1280x720",
         "?x?"
       ],
@@ -9066,10 +9064,10 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720",
-        "1280x720",
-        "?x?",
+        "1920x1080",
+        "1920x1080",
+        "1920x1080",
+        "1920x1080",
         "?x?"
       ],
       "status": [
@@ -9097,7 +9095,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
+        "1280x720",
         "?x?",
         "?x?"
       ],
@@ -9155,7 +9153,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
+        "?x?",
         "?x?",
         "?x?"
       ],
@@ -9180,18 +9178,10 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1280x720",
         "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
-        "ok",
-        "ok",
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -9238,7 +9228,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
+        "1920x1080",
         "1280x720"
       ],
       "status": [
@@ -9264,9 +9254,9 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720",
-        "1280x720"
+        "?x?",
+        "?x?",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -9289,11 +9279,15 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720",
-        "?x?"
+        "1920x1080",
+        "1920x1080",
+        "1920x1080",
+        "1920x1080",
+        "1920x1080"
       ],
       "status": [
+        "ok",
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -9317,7 +9311,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
+        "1920x1080",
         "?x?"
       ],
       "status": [
@@ -9339,11 +9333,9 @@
       "name": "陕西农林卫视",
       "resolutions": [
         "?x?",
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok"
       ],
@@ -9472,9 +9464,11 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok"
@@ -9917,7 +9911,7 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -9930,11 +9924,9 @@
       "group": "香港频道",
       "name": "Now爆谷台",
       "resolutions": [
-        "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -9961,9 +9953,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -9991,9 +9985,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1280x720"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -10005,9 +10001,11 @@
       "group": "香港频道",
       "name": "TVB J2",
       "resolutions": [
+        "1920x1088",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -10227,11 +10225,9 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -10347,11 +10343,9 @@
         "1920x1080",
         "1920x1080",
         "1280x720",
-        "1280x720",
         "1280x720"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -10366,7 +10360,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
@@ -10393,13 +10387,9 @@
       "group": "台湾频道",
       "name": "台视综合台",
       "resolutions": [
-        "1920x1080",
-        "1280x720",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
-        "ok",
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -10472,11 +10462,9 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok"
@@ -10488,11 +10476,9 @@
       "name": "中视菁采台",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
-        "ok",
         "ok",
         "ok"
       ],
@@ -10523,11 +10509,9 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1280x720",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok"
@@ -10560,11 +10544,9 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
         "1280x720"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -10588,11 +10570,9 @@
       "name": "民视影剧台",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok",
         "ok"
       ],
@@ -10623,8 +10603,8 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1920x1080",
-        "1280x720",
+        "?x?",
+        "?x?",
         "?x?"
       ],
       "status": [
@@ -10652,11 +10632,9 @@
       "name": "民视第一台",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
-        "ok",
         "ok",
         "ok"
       ],
@@ -10683,11 +10661,9 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok"
@@ -10699,17 +10675,6 @@
       "name": "公视2",
       "resolutions": [
         "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "台湾频道",
-      "name": "公视台语台",
-      "resolutions": [
-        "1280x720"
       ],
       "status": [
         "ok"
@@ -10846,7 +10811,7 @@
       "group": "台湾频道",
       "name": "三立综合台",
       "resolutions": [
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok"
@@ -10860,11 +10825,9 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -10896,9 +10859,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080"
+        "1920x1080",
+        "1280x720"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -10913,9 +10878,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
+        "1280x720",
         "?x?"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -10987,7 +10954,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -11003,9 +10970,11 @@
       "name": "中天娱乐",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -11043,9 +11012,11 @@
       "group": "台湾频道",
       "name": "八大戏剧台",
       "resolutions": [
+        "1920x1080",
         "1280x720"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -11068,7 +11039,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok",
@@ -11154,7 +11125,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
+        "1280x720",
         "1920x1080"
       ],
       "status": [
@@ -11290,7 +11261,7 @@
       "name": "博斯网球",
       "resolutions": [
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -11340,7 +11311,7 @@
       "name": "博斯高球2",
       "resolutions": [
         "1920x1080",
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok",
@@ -11531,9 +11502,15 @@
       "group": "台湾频道",
       "name": "纬来体育",
       "resolutions": [
+        "1920x1080",
+        "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
+        "ok",
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -11543,10 +11520,14 @@
       "name": "纬来体育台",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
         "?x?",
-        "?x?"
+        "1920x1080",
+        "1920x1080"
       ],
       "status": [
+        "ok",
+        "ok",
         "ok",
         "ok",
         "ok"
@@ -11582,9 +11563,11 @@
         "1920x1080",
         "1920x1080",
         "1280x720",
+        "1280x720",
         "?x?"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -11768,6 +11751,30 @@
       "group": "台湾频道",
       "name": "靖天电影",
       "resolutions": [
+        "1920x1080",
+        "1920x1080"
+      ],
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "台湾频道",
+      "name": "靖天综合",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "台湾频道",
+      "name": "靖天综合台",
+      "resolutions": [
         "1920x1080"
       ],
       "status": [
@@ -11802,9 +11809,11 @@
       "name": "非凡新闻",
       "resolutions": [
         "1920x1080",
+        "1280x720",
         "1280x720"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -11844,9 +11853,11 @@
       "group": "台湾频道",
       "name": "龙华卡通",
       "resolutions": [
+        "1280x720",
         "1280x720"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -11875,9 +11886,11 @@
       "name": "龙华日韩",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -11977,9 +11990,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -11992,9 +12007,11 @@
       "name": "澳门莲花",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -12034,13 +12051,13 @@
       "group": "4K频道",
       "name": "CCTV-4K",
       "resolutions": [
+        "3840x2160",
         "1920x1080",
         "1920x1080",
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "?x?",
+        "1920x1080",
         "?x?",
         "?x?",
         "?x?"
@@ -12066,13 +12083,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720",
-        "1280x720",
+        "1920x1080",
+        "1920x1080",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -12088,7 +12103,7 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -12177,11 +12192,9 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok"
@@ -12192,13 +12205,9 @@
       "group": "4K频道",
       "name": "广东4K",
       "resolutions": [
-        "3840x2160",
-        "1280x720",
-        "1280x720"
+        "3840x2160"
       ],
       "status": [
-        "ok",
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -12222,10 +12231,12 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1920x1080",
-        "1920x1080"
+        "?x?",
+        "?x?",
+        "?x?"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -12298,7 +12309,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -12351,7 +12362,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok",
@@ -12386,11 +12397,9 @@
       "name": "深圳少儿",
       "resolutions": [
         "1920x1080",
-        "1280x720",
-        "?x?"
+        "1280x720"
       ],
       "status": [
-        "ok",
         "ok",
         "ok"
       ],
@@ -12430,10 +12439,12 @@
       "group": "广东地方频道",
       "name": "深圳都市",
       "resolutions": [
-        "1920x1080",
-        "1280x720"
+        "1280x720",
+        "?x?",
+        "?x?"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -12443,29 +12454,27 @@
       "group": "广东地方频道",
       "name": "深圳龙岗",
       "resolutions": [
-        "?x?",
-        "?x?",
-        "?x?",
+        "1920x1080",
+        "1920x1080",
         "?x?"
       ],
       "status": [
         "ok",
         "ok",
-        "ok",
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "广东地方频道",
       "name": "珠海1",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "广东地方频道",
@@ -12483,7 +12492,7 @@
       "name": "汕头新闻综合",
       "resolutions": [
         "1920x1080",
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok",
@@ -12495,8 +12504,8 @@
       "group": "广东地方频道",
       "name": "汕头经济",
       "resolutions": [
-        "1920x1080",
-        "1920x1080",
+        "?x?",
+        "?x?",
         "?x?",
         "?x?",
         "?x?"
@@ -12508,17 +12517,17 @@
         "ok",
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "广东地方频道",
       "name": "汕头综合",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080"
+        "?x?",
+        "?x?",
+        "?x?",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -12533,27 +12542,16 @@
       "group": "广东地方频道",
       "name": "佛山公共",
       "resolutions": [
-        "1920x1080"
+        "?x?"
       ],
       "status": [
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "广东地方频道",
       "name": "佛山南海",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "广东地方频道",
-      "name": "佛山综合",
       "resolutions": [
         "?x?"
       ],
@@ -12564,10 +12562,21 @@
     },
     {
       "group": "广东地方频道",
+      "name": "佛山综合",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "广东地方频道",
       "name": "佛山顺德",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
+        "?x?",
         "?x?"
       ],
       "status": [
@@ -12615,7 +12624,7 @@
       "name": "汕尾新闻综合",
       "resolutions": [
         "1920x1080",
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -12628,7 +12637,7 @@
       "name": "汕尾综合",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
+        "?x?",
         "?x?",
         "?x?"
       ],
@@ -12709,11 +12718,9 @@
       "group": "广东地方频道",
       "name": "茂名综合",
       "resolutions": [
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": true
@@ -12723,7 +12730,7 @@
       "name": "肇庆综合",
       "resolutions": [
         "1920x1080",
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -12749,10 +12756,10 @@
       "name": "潮州民生",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080"
+        "?x?",
+        "?x?",
+        "?x?",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -12769,7 +12776,7 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1920x1080",
+        "?x?",
         "?x?",
         "?x?"
       ],
@@ -12798,8 +12805,8 @@
       "name": "揭阳综合",
       "resolutions": [
         "1920x1080",
-        "?x?",
-        "?x?",
+        "1920x1080",
+        "1920x1080",
         "?x?",
         "?x?"
       ],
@@ -12827,14 +12834,12 @@
       "group": "广东地方频道",
       "name": "岭南戏曲",
       "resolutions": [
-        "1280x720",
-        "1280x720"
+        "?x?"
       ],
       "status": [
-        "ok",
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "广东地方频道",
@@ -12876,24 +12881,13 @@
     },
     {
       "group": "广东地方频道",
-      "name": "广东移动",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "广东地方频道",
       "name": "广东经济科教",
       "resolutions": [
         "1920x1080",
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok",
@@ -12908,7 +12902,7 @@
       "group": "上海地方频道",
       "name": "东方影视",
       "resolutions": [
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok"
@@ -12919,8 +12913,8 @@
       "group": "上海地方频道",
       "name": "上海第一财经",
       "resolutions": [
-        "1920x1080",
-        "1920x1080",
+        "?x?",
+        "?x?",
         "?x?",
         "?x?",
         "?x?"
@@ -12932,13 +12926,13 @@
         "ok",
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "上海地方频道",
       "name": "第一财经",
       "resolutions": [
-        "1280x720",
+        "1920x1080",
         "?x?",
         "?x?",
         "?x?"
@@ -12955,7 +12949,7 @@
       "group": "上海地方频道",
       "name": "上海新闻",
       "resolutions": [
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok"
@@ -12978,7 +12972,7 @@
       "name": "上海都市",
       "resolutions": [
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -13004,7 +12998,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -13018,15 +13012,9 @@
       "group": "江苏地方频道",
       "name": "江苏新闻",
       "resolutions": [
-        "?x?",
-        "?x?",
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
-        "ok",
-        "ok",
         "ok"
       ],
       "fallback": true
@@ -13046,11 +13034,9 @@
       "group": "江苏地方频道",
       "name": "江苏城市频道",
       "resolutions": [
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": true
@@ -13059,14 +13045,12 @@
       "group": "江苏地方频道",
       "name": "江苏综艺",
       "resolutions": [
-        "1920x1080",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "江苏地方频道",
@@ -13083,44 +13067,23 @@
       "group": "江苏地方频道",
       "name": "江苏影视频道",
       "resolutions": [
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": true
     },
     {
       "group": "江苏地方频道",
-      "name": "江苏教育",
-      "resolutions": [
-        "1920x1080",
-        "?x?",
-        "?x?"
-      ],
-      "status": [
-        "ok",
-        "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "江苏地方频道",
       "name": "江苏体育休闲",
       "resolutions": [
-        "1920x1080",
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
-        "ok",
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "江苏地方频道",
@@ -13159,6 +13122,17 @@
     },
     {
       "group": "江苏地方频道",
+      "name": "南京生活",
+      "resolutions": [
+        "?x?"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": true
+    },
+    {
+      "group": "江苏地方频道",
       "name": "徐州公共",
       "resolutions": [
         "1920x1080"
@@ -13172,7 +13146,7 @@
       "group": "江苏地方频道",
       "name": "徐州文艺影视",
       "resolutions": [
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok"
@@ -13183,7 +13157,7 @@
       "group": "江苏地方频道",
       "name": "徐州经济生活",
       "resolutions": [
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok"
@@ -13265,36 +13239,10 @@
       "name": "镇江新闻综合",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
         "ok",
-        "ok",
-        "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "江苏地方频道",
-      "name": "吴江新闻综合",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "江苏地方频道",
-      "name": "宜兴新闻综合",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
         "ok"
       ],
       "fallback": false
@@ -13346,8 +13294,8 @@
       "group": "湖南地方频道",
       "name": "湖南电影",
       "resolutions": [
-        "1920x1080",
-        "1920x1080"
+        "1280x720",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -13381,11 +13329,11 @@
       "group": "湖南地方频道",
       "name": "湖南快乐垂钓",
       "resolutions": [
-        "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080"
+        "?x?",
+        "?x?",
+        "?x?",
+        "?x?",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -13394,7 +13342,7 @@
         "ok",
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "体育频道",
@@ -13412,7 +13360,7 @@
       "name": "beIN SPORTS 2",
       "resolutions": [
         "1920x1080",
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -13438,7 +13386,7 @@
       "name": "EUROSPORT",
       "resolutions": [
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -13476,8 +13424,8 @@
       "group": "体育频道",
       "name": "五星体育频道",
       "resolutions": [
-        "1280x720",
-        "1280x720",
+        "1920x1080",
+        "1920x1080",
         "1280x720",
         "?x?",
         "?x?"
@@ -13526,7 +13474,7 @@
       "name": "睛彩篮球",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
+        "?x?",
         "?x?",
         "?x?",
         "?x?"
@@ -13545,7 +13493,7 @@
       "name": "足球",
       "resolutions": [
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -13560,11 +13508,9 @@
         "1920x1080",
         "1280x720",
         "?x?",
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -13625,17 +13571,6 @@
         "ok",
         "ok",
         "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "影视频道",
-      "name": "IHOT爱院线",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
         "ok"
       ],
       "fallback": false
@@ -13703,9 +13638,11 @@
       "resolutions": [
         "1920x1080",
         "1280x720",
+        "1280x720",
         "1280x720"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok"
@@ -13768,7 +13705,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -13784,7 +13721,7 @@
       "name": "喜剧影院",
       "resolutions": [
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -13851,38 +13788,6 @@
     },
     {
       "group": "影视频道",
-      "name": "平湖民生休闲",
-      "resolutions": [
-        "1280x720",
-        "1280x720",
-        "1280x720"
-      ],
-      "status": [
-        "ok",
-        "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "影视频道",
-      "name": "开化国家公园",
-      "resolutions": [
-        "1280x720",
-        "1280x720",
-        "1280x720",
-        "1280x720"
-      ],
-      "status": [
-        "ok",
-        "ok",
-        "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "影视频道",
       "name": "文物宝库",
       "resolutions": [
         "1920x1080",
@@ -13900,11 +13805,9 @@
       "group": "影视频道",
       "name": "新视觉",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -13928,7 +13831,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -13966,13 +13869,9 @@
       "name": "法治天地",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
-        "?x?",
-        "?x?"
+        "1920x1080"
       ],
       "status": [
-        "ok",
-        "ok",
         "ok",
         "ok"
       ],
@@ -13982,22 +13881,20 @@
       "group": "影视频道",
       "name": "淘剧场",
       "resolutions": [
-        "?x?",
-        "?x?",
-        "?x?"
+        "1920x1080",
+        "1920x1080"
       ],
       "status": [
         "ok",
-        "ok",
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "影视频道",
       "name": "淘娱乐",
       "resolutions": [
-        "?x?",
+        "1920x1080",
         "?x?",
         "?x?"
       ],
@@ -14006,17 +13903,17 @@
         "ok",
         "ok"
       ],
-      "fallback": true
+      "fallback": false
     },
     {
       "group": "影视频道",
       "name": "淘电影",
       "resolutions": [
         "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080",
-        "1920x1080"
+        "?x?",
+        "?x?",
+        "?x?",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -14032,8 +13929,8 @@
       "name": "游戏风云",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
         "1280x720",
-        "?x?",
         "?x?",
         "?x?"
       ],
@@ -14051,7 +13948,7 @@
       "name": "睛彩广场舞",
       "resolutions": [
         "1920x1080",
-        "?x?",
+        "1920x1080",
         "?x?",
         "?x?",
         "?x?"
@@ -14105,13 +14002,9 @@
       "name": "茶频道",
       "resolutions": [
         "?x?",
-        "?x?",
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
-        "ok",
         "ok",
         "ok"
       ],
@@ -14151,27 +14044,19 @@
       "group": "少儿频道",
       "name": "优漫卡通",
       "resolutions": [
-        "1280x720",
-        "1280x720",
-        "?x?",
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
-        "ok",
-        "ok",
-        "ok",
         "ok"
       ],
-      "fallback": false
+      "fallback": true
     },
     {
       "group": "少儿频道",
       "name": "动漫秀场",
       "resolutions": [
         "1920x1080",
-        "?x?"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -14195,11 +14080,13 @@
       "name": "嘉佳卡通",
       "resolutions": [
         "1920x1080",
-        "1280x720",
-        "1280x720",
+        "?x?",
+        "?x?",
+        "?x?",
         "?x?"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -14220,17 +14107,6 @@
     },
     {
       "group": "少儿频道",
-      "name": "新动漫",
-      "resolutions": [
-        "?x?"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": true
-    },
-    {
-      "group": "少儿频道",
       "name": "梦工厂动漫",
       "resolutions": [
         "1920x1080"
@@ -14245,10 +14121,12 @@
       "name": "金鹰卡通",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
         "?x?",
         "?x?"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok"
@@ -14370,17 +14248,6 @@
     },
     {
       "group": "纪实频道",
-      "name": "Discovery Channel",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "纪实频道",
       "name": "Discovery SCI",
       "resolutions": [
         "1920x1080"
@@ -14395,32 +14262,14 @@
       "name": "History",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
         "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "纪实频道",
-      "name": "History Channel",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "纪实频道",
-      "name": "Investigation Discovery",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
+        "ok",
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -14512,17 +14361,6 @@
     },
     {
       "group": "纪实频道",
-      "name": "全纪实",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "纪实频道",
       "name": "兵团五师双河影",
       "resolutions": [
         "1280x720"
@@ -14551,8 +14389,8 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
-        "1280x720",
-        "1280x720",
+        "1920x1080",
+        "1920x1080",
         "?x?"
       ],
       "status": [
@@ -14580,9 +14418,11 @@
       "name": "国家地理野生",
       "resolutions": [
         "1920x1080",
+        "1280x720",
         "1280x720"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -14658,8 +14498,8 @@
       "group": "纪实频道",
       "name": "求索纪录",
       "resolutions": [
-        "1280x720",
-        "?x?"
+        "1920x1080",
+        "1280x720"
       ],
       "status": [
         "ok",
@@ -14685,11 +14525,9 @@
         "1920x1080",
         "1920x1080",
         "?x?",
-        "?x?",
         "?x?"
       ],
       "status": [
-        "ok",
         "ok",
         "ok",
         "ok",
@@ -14748,8 +14586,8 @@
       "name": "生活时尚",
       "resolutions": [
         "1920x1080",
-        "1280x720",
-        "1280x720"
+        "1920x1080",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -14862,17 +14700,6 @@
       "name": "泰州影视娱乐频道[1920*1080]",
       "resolutions": [
         "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "娱乐频道",
-      "name": "湖州文化娱乐频道[1280*720]",
-      "resolutions": [
-        "1280x720"
       ],
       "status": [
         "ok"
@@ -15016,21 +14843,6 @@
       "fallback": true
     },
     {
-      "group": "生活频道",
-      "name": "龙游生活娱乐",
-      "resolutions": [
-        "1280x720",
-        "1280x720",
-        "1280x720"
-      ],
-      "status": [
-        "ok",
-        "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
       "group": "新闻频道",
       "name": "ABC News",
       "resolutions": [
@@ -15080,22 +14892,13 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
+        "1280x720",
         "1280x720"
       ],
       "status": [
         "ok",
         "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "Atlanta News First",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -15117,9 +14920,11 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok"
@@ -15152,11 +14957,9 @@
       "group": "新闻频道",
       "name": "CBC News",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -15196,7 +14999,18 @@
     },
     {
       "group": "新闻频道",
-      "name": "CBS News Detroit",
+      "name": "CBS News Colorado",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新闻频道",
+      "name": "CBS News Philadelphia",
       "resolutions": [
         "1920x1080"
       ],
@@ -15218,24 +15032,17 @@
     },
     {
       "group": "新闻频道",
-      "name": "CGNT 新闻频道",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
       "name": "CNA",
       "resolutions": [
         "1920x1080",
         "1920x1080",
+        "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
+        "ok",
         "ok",
         "ok",
         "ok"
@@ -15249,9 +15056,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
+        "1280x720",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -15416,17 +15225,6 @@
     },
     {
       "group": "新闻频道",
-      "name": "News 1 India",
-      "resolutions": [
-        "?x?"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": true
-    },
-    {
-      "group": "新闻频道",
       "name": "NEWS 24",
       "resolutions": [
         "1920x1080",
@@ -15521,9 +15319,11 @@
       "group": "新闻频道",
       "name": "NHK World",
       "resolutions": [
-        "1920x1080"
+        "1920x1080",
+        "?x?"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -15538,17 +15338,6 @@
         "ok"
       ],
       "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "Republic TV Bharat",
-      "resolutions": [
-        "?x?"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": true
     },
     {
       "group": "新闻频道",
@@ -15596,6 +15385,17 @@
     },
     {
       "group": "新闻频道",
+      "name": "Scripps News",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新闻频道",
       "name": "Sky News",
       "resolutions": [
         "1920x1080",
@@ -15637,9 +15437,9 @@
     },
     {
       "group": "新闻频道",
-      "name": "TVB新闻台",
+      "name": "WBTV News 3",
       "resolutions": [
-        "1920x1080"
+        "1280x720"
       ],
       "status": [
         "ok"
@@ -15649,6 +15449,17 @@
     {
       "group": "新闻频道",
       "name": "Weather SPY",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "新闻频道",
+      "name": "Weathernation",
       "resolutions": [
         "1280x720"
       ],
@@ -15671,17 +15482,6 @@
     {
       "group": "新闻频道",
       "name": "WionNews",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "上虞新闻",
       "resolutions": [
         "1920x1080"
       ],
@@ -15760,11 +15560,9 @@
       "group": "新闻频道",
       "name": "丽水新闻综合频道[1920*1080]",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -15809,39 +15607,6 @@
       "name": "伊拉克 Sharqiya News",
       "resolutions": [
         "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "余姚新闻",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "兰溪新闻",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "兰溪新闻综合频道 [720P] [720P] [720P] [720P]",
-      "resolutions": [
-        "1280x720"
       ],
       "status": [
         "ok"
@@ -15940,17 +15705,6 @@
     },
     {
       "group": "新闻频道",
-      "name": "台州新闻综合频道[1920*1080]",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
       "name": "周口新闻综合频道[1920*1080]",
       "resolutions": [
         "1920x1080"
@@ -15964,11 +15718,9 @@
       "group": "新闻频道",
       "name": "嘉兴新闻综合频道[1920*1080]",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -16038,53 +15790,9 @@
     },
     {
       "group": "新闻频道",
-      "name": "嵊州新闻",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "嵊州新闻综合频道 [720P] [720P] [720P] [720P]",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
       "name": "平度新闻综合 [1080P] [1080P] [1080P]",
       "resolutions": [
         "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "平湖新闻",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "平湖新闻综合频道 [720P] [720P] [720P] [720P]",
-      "resolutions": [
-        "1280x720"
       ],
       "status": [
         "ok"
@@ -16105,17 +15813,6 @@
     {
       "group": "新闻频道",
       "name": "广德新闻综合[1920*1080]",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "庆元新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
       "resolutions": [
         "1920x1080"
       ],
@@ -16170,17 +15867,6 @@
     },
     {
       "group": "新闻频道",
-      "name": "新昌新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
       "name": "新闻综合",
       "resolutions": [
         "1920x1080",
@@ -16221,17 +15907,6 @@
     {
       "group": "新闻频道",
       "name": "来宾新闻荟萃[1920*1080]",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "永嘉新闻综合频道 [1080P] [1080P] [1080P] [1080P]",
       "resolutions": [
         "1920x1080"
       ],
@@ -16365,30 +16040,6 @@
       "group": "新闻频道",
       "name": "温州新闻综合频道[1920*1080]",
       "resolutions": [
-        "1920x1080",
-        "1920x1080"
-      ],
-      "status": [
-        "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "湖州新闻综合频道[1280*720]",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "湖州新闻综合频道[1920*1080]",
-      "resolutions": [
         "1920x1080"
       ],
       "status": [
@@ -16431,17 +16082,6 @@
     },
     {
       "group": "新闻频道",
-      "name": "绍兴新闻综合频道[1920*1080]",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
       "name": "绥化新闻综合频道[1920*1080]",
       "resolutions": [
         "?x?"
@@ -16453,24 +16093,11 @@
     },
     {
       "group": "新闻频道",
-      "name": "缙云新闻综合频道 [720P] [720P] [720P] [720P]",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
       "name": "舟山新闻综合频道[1920*1080]",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -16480,28 +16107,6 @@
       "name": "英国BBC新闻 美国版",
       "resolutions": [
         "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "菏泽新闻综合频道[1280*720]",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "萧山新闻",
-      "resolutions": [
-        "1280x720"
       ],
       "status": [
         "ok"
@@ -16522,19 +16127,6 @@
     {
       "group": "新闻频道",
       "name": "衢州新闻综合频道[1920*1080]",
-      "resolutions": [
-        "1920x1080",
-        "1920x1080"
-      ],
-      "status": [
-        "ok",
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "诸暨新闻",
       "resolutions": [
         "1920x1080"
       ],
@@ -16558,11 +16150,9 @@
       "group": "新闻频道",
       "name": "金华新闻综合频道[1920*1080]",
       "resolutions": [
-        "1920x1080",
         "1920x1080"
       ],
       "status": [
-        "ok",
         "ok"
       ],
       "fallback": false
@@ -16605,17 +16195,6 @@
     {
       "group": "新闻频道",
       "name": "长清新闻 [1080P] [1080P] [1080P]",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "新闻频道",
-      "name": "阜南新闻综合[1920*1080]",
       "resolutions": [
         "1920x1080"
       ],
@@ -16928,8 +16507,8 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1920x1080",
-        "1920x1080"
+        "?x?",
+        "?x?"
       ],
       "status": [
         "ok",
@@ -16947,9 +16526,11 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok",
@@ -16962,9 +16543,11 @@
       "name": "CHU",
       "resolutions": [
         "1920x1080",
-        "?x?"
+        "1920x1080",
+        "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -17033,7 +16616,7 @@
         "1920x1080",
         "1920x1080",
         "1920x1080",
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok",
@@ -17111,9 +16694,11 @@
       "name": "CARTOONNETWORK",
       "resolutions": [
         "1920x1080",
-        "1920x1080"
+        "1920x1080",
+        "1280x720"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -17125,9 +16710,11 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok"
@@ -17209,9 +16796,11 @@
       "name": "HBO",
       "resolutions": [
         "1920x1080",
-        "1920x1080"
+        "1920x1080",
+        "1280x720"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -17236,9 +16825,11 @@
       "resolutions": [
         "1920x1080",
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok",
         "ok"
@@ -17250,9 +16841,11 @@
       "name": "HBO Signature",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -17271,12 +16864,25 @@
     },
     {
       "group": "美国频道",
+      "name": "Lifetime",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "美国频道",
       "name": "MTV",
       "resolutions": [
+        "1920x1080",
         "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -17300,9 +16906,11 @@
       "name": "Nickelodeon",
       "resolutions": [
         "1920x1080",
-        "1920x1080"
+        "1920x1080",
+        "1280x720"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -17323,9 +16931,11 @@
       "group": "美国频道",
       "name": "TLC旅游生活",
       "resolutions": [
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -17334,9 +16944,11 @@
       "group": "英国频道",
       "name": "BBC Lifestyle",
       "resolutions": [
+        "1280x720",
         "1280x720"
       ],
       "status": [
+        "ok",
         "ok"
       ],
       "fallback": false
@@ -17398,9 +17010,11 @@
       "name": "KBSWORLD",
       "resolutions": [
         "1920x1080",
+        "1920x1080",
         "1920x1080"
       ],
       "status": [
+        "ok",
         "ok",
         "ok"
       ],
@@ -17970,7 +17584,7 @@
       "group": "测试频道",
       "name": "ADULT 5",
       "resolutions": [
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok"
@@ -18012,6 +17626,17 @@
     },
     {
       "group": "测试频道",
+      "name": "ADULT 7/24 | AMATOR CLUB",
+      "resolutions": [
+        "1280x720"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
       "name": "ADULT 7/24 | ANİSYİA 1",
       "resolutions": [
         "1920x1080"
@@ -18025,7 +17650,7 @@
       "group": "测试频道",
       "name": "ADULT 7/24 | ANİSYİA 2",
       "resolutions": [
-        "1280x720"
+        "3840x2160"
       ],
       "status": [
         "ok"
@@ -18419,6 +18044,17 @@
     },
     {
       "group": "测试频道",
+      "name": "ADULT 7/24 | EVA DE VİL 5",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
       "name": "ADULT 7/24 | EVA DE VİL 6",
       "resolutions": [
         "1920x1080"
@@ -18639,6 +18275,17 @@
     },
     {
       "group": "测试频道",
+      "name": "ADULT 7/24 | MILFTY 4",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
       "name": "ADULT 7/24 | MOM DRİPS 1",
       "resolutions": [
         "1920x1080"
@@ -18652,7 +18299,7 @@
       "group": "测试频道",
       "name": "ADULT 7/24 | MOM DRİPS 2",
       "resolutions": [
-        "1280x720"
+        "1920x1080"
       ],
       "status": [
         "ok"
@@ -18728,6 +18375,17 @@
     {
       "group": "测试频道",
       "name": "ADULT 7/24 | NATURAL 1",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "ADULT 7/24 | NATURAL 2",
       "resolutions": [
         "1920x1080"
       ],
@@ -18947,6 +18605,17 @@
     },
     {
       "group": "测试频道",
+      "name": "ADULT 7/24 | PORNSTAR MELENA",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
       "name": "ADULT 7/24 | PORNSTAR MIA MALKOVA",
       "resolutions": [
         "1920x1080"
@@ -18961,17 +18630,6 @@
       "name": "ADULT 7/24 | PORNSTAR PETA JENSEN",
       "resolutions": [
         "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
-      "name": "ADULT 7/24 | PORNSTAR REBECCA STİLLES",
-      "resolutions": [
-        "1920x1080"
       ],
       "status": [
         "ok"
@@ -19101,17 +18759,6 @@
     },
     {
       "group": "测试频道",
-      "name": "ADULT 7/24 | SECRET WHİSPER 8",
-      "resolutions": [
-        "1280x720"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
       "name": "ADULT 7/24 | SEDUCTIVE 1",
       "resolutions": [
         "1920x1080"
@@ -19146,17 +18793,6 @@
     {
       "group": "测试频道",
       "name": "ADULT 7/24 | SEDUCTIVE 4",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
-      "name": "ADULT 7/24 | SEDUCTIVE 5",
       "resolutions": [
         "1280x720"
       ],
@@ -19213,7 +18849,18 @@
       "group": "测试频道",
       "name": "ADULT 7/24 | SUPREME RESOLUTION 1",
       "resolutions": [
-        "4096x2160"
+        "3840x2160"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "ADULT 7/24 | SUPREME RESOLUTION 2",
+      "resolutions": [
+        "2560x1440"
       ],
       "status": [
         "ok"
@@ -19235,7 +18882,7 @@
       "group": "测试频道",
       "name": "ADULT 7/24 | SUPREME RESOLUTION 4",
       "resolutions": [
-        "3840x2160"
+        "4096x2160"
       ],
       "status": [
         "ok"
@@ -21516,6 +21163,17 @@
     },
     {
       "group": "测试频道",
+      "name": "HOT",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
       "name": "Hot and Mean",
       "resolutions": [
         "1920x1080"
@@ -21785,6 +21443,17 @@
       "name": "Nubiles",
       "resolutions": [
         "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
+      "name": "Oldtimer",
+      "resolutions": [
+        "1280x720"
       ],
       "status": [
         "ok"
@@ -22640,17 +22309,6 @@
     },
     {
       "group": "测试频道",
-      "name": "Pornbox - My Dirty Hobby",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
       "name": "Pornbox - My Family Pies",
       "resolutions": [
         "1920x1080"
@@ -23436,6 +23094,17 @@
     },
     {
       "group": "测试频道",
+      "name": "X4 | A Girls Knows",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
       "name": "X4 | Abella Danger",
       "resolutions": [
         "1920x1080"
@@ -23570,7 +23239,7 @@
       "group": "测试频道",
       "name": "X4 | Allinika",
       "resolutions": [
-        "1922x1080"
+        "1920x1080"
       ],
       "status": [
         "ok"
@@ -23726,17 +23395,6 @@
     },
     {
       "group": "测试频道",
-      "name": "X4 | Asian",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
       "name": "X4 | Athena Faris",
       "resolutions": [
         "1920x1080"
@@ -23881,17 +23539,6 @@
     {
       "group": "测试频道",
       "name": "X4 | Big Boobs",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
-      "name": "X4 | BigTittyGothEgg",
       "resolutions": [
         "1920x1080"
       ],
@@ -24146,17 +23793,6 @@
     },
     {
       "group": "测试频道",
-      "name": "X4 | Cherie DeVille",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
       "name": "X4 | Chessie Rae",
       "resolutions": [
         "1920x1080"
@@ -24301,17 +23937,6 @@
     {
       "group": "测试频道",
       "name": "X4 | Cum in Mouth",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
-      "name": "X4 | Cum Swapping Sis",
       "resolutions": [
         "1920x1080"
       ],
@@ -24509,29 +24134,7 @@
     },
     {
       "group": "测试频道",
-      "name": "X4 | Ebony",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
       "name": "X4 | Egon Kowalski",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
-      "name": "X4 | Eliza Ibarra",
       "resolutions": [
         "1920x1080"
       ],
@@ -24564,17 +24167,6 @@
     },
     {
       "group": "测试频道",
-      "name": "X4 | Elsa Jean",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
       "name": "X4 | Ema Karter",
       "resolutions": [
         "1920x1080"
@@ -24587,28 +24179,6 @@
     {
       "group": "测试频道",
       "name": "X4 | Emanuelly Raquel",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
-      "name": "X4 | Emily Willis",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
-      "name": "X4 | Emma Fiore",
       "resolutions": [
         "1920x1080"
       ],
@@ -24642,17 +24212,6 @@
     {
       "group": "测试频道",
       "name": "X4 | Eva Elfie",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
-      "name": "X4 | Eva Lovia",
       "resolutions": [
         "1920x1080"
       ],
@@ -25391,7 +24950,7 @@
       "group": "测试频道",
       "name": "X4 | Layla Ray",
       "resolutions": [
-        "1920x1080"
+        "2160x1080"
       ],
       "status": [
         "ok"
@@ -25798,7 +25357,7 @@
       "group": "测试频道",
       "name": "X4 | MihaNika69",
       "resolutions": [
-        "1920x1080"
+        "1922x1080"
       ],
       "status": [
         "ok"
@@ -26511,17 +26070,6 @@
     },
     {
       "group": "测试频道",
-      "name": "X4 | Pure Pleasure",
-      "resolutions": [
-        "1920x1080"
-      ],
-      "status": [
-        "ok"
-      ],
-      "fallback": false
-    },
-    {
-      "group": "测试频道",
       "name": "X4 | Pussy Eating",
       "resolutions": [
         "1920x1080"
@@ -27039,6 +26587,17 @@
     },
     {
       "group": "测试频道",
+      "name": "X4 | Tiktok",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "status": [
+        "ok"
+      ],
+      "fallback": false
+    },
+    {
+      "group": "测试频道",
       "name": "X4 | Tiny 4K",
       "resolutions": [
         "1920x1080"
@@ -27528,85 +27087,85 @@
   ],
   "group_diff": {
     "中央": {
-      "lines": 8
+      "lines": -3
     },
     "卫视": {
-      "lines": 9
+      "lines": -6
     },
     "香港频道": {
-      "lines": 8
-    },
-    "台湾频道": {
-      "lines": 24
-    },
-    "澳门频道": {
-      "lines": 0
-    },
-    "4K频道": {
       "lines": 2
     },
+    "台湾频道": {
+      "lines": 4
+    },
+    "澳门频道": {
+      "lines": 2
+    },
+    "4K频道": {
+      "lines": -4
+    },
     "广东地方频道": {
-      "lines": 16
+      "lines": -3
     },
     "上海地方频道": {
       "lines": 0
     },
     "江苏地方频道": {
-      "lines": -2
+      "lines": -14
     },
     "湖南地方频道": {
       "lines": 0
     },
     "体育频道": {
-      "lines": 3
+      "lines": -1
     },
     "影视频道": {
-      "lines": 10
+      "lines": -13
     },
     "少儿频道": {
-      "lines": 6
+      "lines": -3
     },
     "纪实频道": {
-      "lines": 3
+      "lines": -2
     },
     "时尚频道": {
       "lines": 0
     },
     "娱乐频道": {
-      "lines": 0
+      "lines": -1
     },
     "生活频道": {
-      "lines": 5
+      "lines": -3
     },
     "教育频道": {
       "lines": 0
     },
     "新闻频道": {
-      "lines": 15
+      "lines": -22
     },
     "财经频道": {
       "lines": 0
     },
     "音乐频道": {
-      "lines": 1
+      "lines": 0
     },
     "新加坡频道": {
-      "lines": 0
+      "lines": 2
     },
     "马来西亚频道": {
       "lines": 0
     },
     "美国频道": {
-      "lines": -1
+      "lines": 9
     },
     "英国频道": {
-      "lines": 0
+      "lines": 1
     },
     "日本频道": {
       "lines": 0
     },
     "韩国频道": {
-      "lines": 0
+      "lines": 1
     },
     "泰国频道": {
       "lines": 0
@@ -27726,7 +27285,7 @@
       "lines": 0
     },
     "测试频道": {
-      "lines": 11
+      "lines": -5
     }
   },
   "source_health": {
@@ -27774,7 +27333,7 @@
     "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u": 0,
     "https://raw.githubusercontent.com/vinkerq/iptv-api/refs/heads/master/iptv.txt": 0,
     "https://raw.githubusercontent.com/gaotianliuyun/gao/master/list.txt": 0,
-    "https://www.iyouhun.com/tv/zb": 0,
+    "https://www.iyouhun.com/tv/zb": 1,
     "https://ds65.tv1288.xyz": 2,
     "https://iptv.445569.xyz/live.m3u": 6,
     "http://www.52top.com.cn:678/downloads/migu.txt": 9,
